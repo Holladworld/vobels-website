@@ -42,7 +42,6 @@
   p, li { line-height: 1.65; }
   img, picture, video { max-width: 100%; height: auto; }
   a, button { -webkit-tap-highlight-color: transparent; }
-  button, a { min-height: 44px; }
 }
 
 :root {
@@ -92,7 +91,7 @@
   label, .label { font-size: .875rem; font-weight: 500; }
   p, h1, h2, h3, h4, h5, h6 { overflow-wrap: break-word; max-width: 100%; }
   section, .section { padding-top: clamp(2rem, 6vw, 4rem); padding-bottom: clamp(2rem, 6vw, 4rem); }
-  button, a, .clickable { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+  button, .clickable { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
   img, picture, video { display: block; }
   .container { padding-left: clamp(1rem, 5vw, 2rem); padding-right: clamp(1rem, 5vw, 2rem); }
   @media (max-width: 640px) {
@@ -544,7 +543,13 @@
 .vobels-site main h3 { font-size:clamp(1.25rem,2.2vw,1.75rem); font-weight:650; line-height:1.22; }
 .vobels-site main :is(p,li,label,small) { font-family:var(--font-sans)!important; }
 .vobels-site main :is(p,li) { line-height:1.7; }
-.vobels-site main :is(a,button,input[type="submit"]) { font-family:var(--font-sans); }
+.vobels-site main :is(a,button,input[type="submit"]) { font-family:var(--font-sans)!important; }
+.vobels-site main :is(.vobels-button,a.btn,a.button,button.btn,button.button,input[type="submit"],button[type="submit"],.product-button,.product-card__cta,.vobels-flipbook__button,.vobels-flipbook__primary,.vobels-flipbook__cta-button) {
+  display:inline-flex; min-height:48px; align-items:center; justify-content:center;
+  text-align:center; vertical-align:middle; line-height:1.2; white-space:normal;
+}
+.vobels-site main :is(h1,h2,h3,h4,h5,h6) { font-family:var(--font-display)!important; }
+.vobels-site main :is(p,li,label,small) { font-family:var(--font-sans)!important; }
 .vobels-site main :is(a.bg-black,a[class*="bg-black"],button.bg-black,button[class*="bg-black"],.product-button,.product-card__cta,.vobels-flipbook__button,.vobels-flipbook__primary,.vobels-flipbook__cta-button) {
   border-radius:2px!important; background:#5D2A86!important; border:1px solid #5D2A86!important;
   color:#fff!important; font:700 12px/1.2 var(--font-sans)!important; letter-spacing:.02em;
