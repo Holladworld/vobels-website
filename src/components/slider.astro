@@ -36,16 +36,11 @@ const slides = [
       </article>
     ))}
   </div>
-  <div class="vobels-banner__navigation" aria-label="Banner controls">
-    <span class="vobels-banner__count"><span id="vobels-banner-current">01</span> / 04</span>
-    <button type="button" id="vobels-banner-prev" aria-label="Previous service">Previous</button>
-    <button type="button" id="vobels-banner-next" aria-label="Next service">Next</button>
-  </div>
 </section>
 
 <style>
   .vobels-banner {
-    position:relative; display:flex; align-items:center; justify-content:space-between; gap:20px;
+    position:relative; display:block;
     min-height:112px; margin:0 0 clamp(54px,7vw,84px); padding:16px clamp(18px,3vw,30px);
     overflow:hidden; background:#21191f; color:#fff;
   }
@@ -62,66 +57,13 @@ const slides = [
   }
   .vobels-banner__slide.is-active { position:relative; opacity:1; visibility:visible; }
   .vobels-banner__copy,.vobels-banner__index { position:relative; z-index:1; }
-  .vobels-banner__label { color:#5D2A86; font:700 8px/1.4 var(--font-sans); letter-spacing:.15em; }
+  .vobels-banner__label { color:#ffffff; font:700 8px/1.4 var(--font-sans); letter-spacing:.15em; }
   .vobels-banner__slide h2 {
     margin:6px 0 0; color:#fff; font:700 clamp(1.15rem,2.4vw,1.75rem)/1.15 var(--font-display);
     letter-spacing:-.045em;
   }
   .vobels-banner__action { display:block; margin-top:5px; color:rgba(255,255,255,.76); font-size:10px; }
-  .vobels-banner__index { align-self:flex-end; color:#dfc8f0; font:600 10px/1 var(--font-sans); white-space:nowrap; }
-  .vobels-banner__navigation { display:flex; flex:0 0 auto; align-items:center; gap:7px; }
-  .vobels-banner__count { margin-right:4px; color:rgba(255,255,255,.7); font:600 9px/1 var(--font-sans); }
-  .vobels-banner__navigation button {
-    display:flex; width:32px; min-width:32px; min-height:32px; height:32px;
-    align-items:center; justify-content:center; border:1px solid rgba(255,255,255,.45);
-    background:rgba(0,0,0,.5); color:#fff; font-size:14px; cursor:pointer;
-  }
-  .vobels-banner__navigation button:hover { border-color:#dfc8f0; color:#dfc8f0; }
-  .vobels-banner__navigation button:focus-visible { outline:2px solid #dfc8f0; outline-offset:3px; }
-  @media(max-width:640px) {
-    .vobels-banner { min-height:106px; gap:8px; padding:10px; }
-    .vobels-banner__slides { min-height:82px; }
-    .vobels-banner__slide { padding:12px 14px; }
-    .vobels-banner__slide h2 { font-size:clamp(1rem,4.3vw,1.3rem); }
-    .vobels-banner__action { font-size:9px; }
-    .vobels-banner__index,.vobels-banner__count { display:none; }
-    .vobels-banner__navigation { flex-direction:column; gap:4px; }
-    .vobels-banner__navigation button { width:28px; min-width:28px; min-height:28px; height:28px; }
-  }
-  @media(prefers-reduced-motion:reduce) { .vobels-banner__slide { transition:none; } }
-</style>
+  .vobels-banner__index { align-self:flex-end; color:#ffffff; font:600 10px/1 var(--font-sans); white-space:nowrap; }
 
-<script>
-  const root = document.querySelector(".vobels-banner");
-  if (root && !root.hasAttribute("data-initialized")) {
-    root.setAttribute("data-initialized", "true");
-    const slides = Array.from(root.querySelectorAll(".vobels-banner__slide"));
-    const previous = root.querySelector("#vobels-banner-prev");
-    const next = root.querySelector("#vobels-banner-next");
-    const current = root.querySelector("#vobels-banner-current");
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let active = 0;
-    let timer;
-    const show = (index) => {
-      active = (index + slides.length) % slides.length;
-      slides.forEach((slide, i) => {
-        const selected = i === active;
-        slide.classList.toggle("is-active", selected);
-        slide.setAttribute("aria-hidden", selected ? "false" : "true");
-      });
-      if (current) current.textContent = String(active + 1).padStart(2, "0");
-    };
-    const stop = () => window.clearInterval(timer);
-    const start = () => {
-      stop();
-      if (!reducedMotion) timer = window.setInterval(() => show(active + 1), 4500);
-    };
-    previous?.addEventListener("click", () => { show(active - 1); start(); });
-    next?.addEventListener("click", () => { show(active + 1); start(); });
-    root.addEventListener("mouseenter", stop);
-    root.addEventListener("mouseleave", start);
-    root.addEventListener("focusin", stop);
-    root.addEventListener("focusout", (event) => { if (!root.contains(event.relatedTarget)) start(); });
-    start();
-  }
+
 </script>
