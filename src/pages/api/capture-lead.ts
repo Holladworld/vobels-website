@@ -18,7 +18,7 @@ export const POST: APIRoute = async ({ request }) => {
       return json({ success: false, error: "Please provide a valid email address." }, 400);
     }
 
-    const webhookUrl = env.VOBELS_ENQUIRY_WEBHOOK_URL;
+    const webhookUrl = env.GOOGLE_SHEET_URL;
     const secret = env.VOBELS_ENQUIRY_SECRET;
     if (!webhookUrl || !secret) {
       return json({ success: false, error: "Our enquiry service is temporarily unavailable." }, 503);
