@@ -59,7 +59,6 @@
 
 .vobels-site { background: var(--vobels-paper); color: var(--vobels-ink); }
 .vobels-home { overflow: clip; }
-.vobels-home section { padding-top: 0; padding-bottom: 0; }
 .vobels-site .font-display { font-family: var(--font-display); }
 
 /* Retain the responsive helpers used by existing service and content pages. */
