@@ -1,76 +1,60 @@
-import type { APIRoute } from 'astro';
+import type { APIRoute } from "astro";
 import { env } from "cloudflare:workers";
+
+const json = (body: Record<string, unknown>, status = 200) =>
+  new Response(JSON.stringify(body), {
+    status,
+    headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" },
+  });
 
 export const POST: APIRoute = async ({ request }) => {
   try {
-    const body = await request.json();
-
-    // GET ENV VARIABLE FROM CLOUDFLARE
-    const sheetUrl = env.GOOGLE_SHEET_URL;
-
-    console.log("SHEET URL EXISTS:", !!sheetUrl);
-
-    if (!sheetUrl) {
-      throw new Error("GOOGLE_SHEET_URL environment variable is missing");
+    if (!(request.headers.get("content-type") || "").toLowerCase().includes("application/json")) {
+      return json({ success: false, error: "Unsupported submission format." }, 415);
+    }
+    const body = await request.json() as Record<string, unknown>;
+    const email = typeof body.email === "string" ? body.email.trim().toLowerCase().slice(0, 254) : "";
+    if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {
+      return json({ success: false, error: "Please provide a valid email address." }, 400);
     }
 
-    // SEND DATA TO GOOGLE SHEETS
-    const response = await fetch(sheetUrl, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json'
+    const webhookUrl = env.VOBELS_ENQUIRY_WEBHOOK_URL;
+    const secret = env.VOBELS_ENQUIRY_SECRET;
+    if (!webhookUrl || !secret) {
+      return json({ success: false, error: "Our enquiry service is temporarily unavailable." }, 503);
+    }
+
+    const payload = {
+      kind: "campaign",
+      service: "Website lead capture",
+      name: "Website lead",
+      email,
+      phone: "",
+      message: "",
+      fields: {
+        businessType: typeof body.businessType === "string" ? body.businessType.slice(0, 120) : "",
+        shareCapital: typeof body.shareCapital === "string" || typeof body.shareCapital === "number" ? String(body.shareCapital).slice(0, 80) : "",
+        source: typeof body.source === "string" ? body.source.slice(0, 120) : "website",
       },
-      body: JSON.stringify({
-        action: "SAVE_LEAD",
-        payload: {
-          email: body.email,
-          businessType: body.businessType || "Not specified",
-          shareCapital: body.shareCapital || "Not specified",
-          source: body.source || "growth_popup",
-          timestamp: new Date().toISOString()
-        }
-      })
+      pageUrl: typeof body.pageUrl === "string" ? body.pageUrl.slice(0, 1000) : "",
+      submittedAt: new Date().toISOString(),
+    };
+
+    const response = await fetch(webhookUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "CREATE_ENQUIRY", token: secret, payload }),
+      redirect: "follow",
     });
+    if (!response.ok) return json({ success: false, error: "We couldn't save your details. Please try again." }, 502);
 
-    console.log("STATUS:", response.status);
-
-    const rawText = await response.text();
-
-    console.log("RAW RESPONSE:", rawText);
-
-    let result;
-
-    try {
-      result = JSON.parse(rawText);
-    } catch (e) {
-      throw new Error(`Invalid JSON response: ${rawText}`);
+    const result = await response.json() as { success?: boolean; saved?: boolean };
+    if (result.success !== true || result.saved !== true) {
+      return json({ success: false, error: "We couldn't confirm that your details were saved." }, 502);
     }
-
-    if (result.success) {
-      return new Response(JSON.stringify({
-        success: true
-      }), {
-        status: 200,
-        headers: {
-          'Content-Type': 'application/json'
-        }
-      });
-    }
-
-    throw new Error(result.error || "Failed to save lead");
-
-  } catch (error: any) {
-
-    console.error("CAPTURE LEAD ERROR:", error);
-
-    return new Response(JSON.stringify({
-      success: false,
-      error: error.message || "Failed to save lead"
-    }), {
-      status: 500,
-      headers: {
-        'Content-Type': 'application/json'
-      }
-    });
+    return json({ success: true });
+  } catch (error) {
+    console.error("Campaign lead capture failed:", error instanceof Error ? error.message : "Unknown error");
+    return json({ success: false, error: "Unable to save your details. Please try again." }, 500);
   }
 };
