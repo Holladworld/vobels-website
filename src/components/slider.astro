@@ -1,9 +1,9 @@
 ---
 const slides = [
-  { title: "Register your CAC.", action: "Business registration", href: "/service/formation" },
-  { title: "Let us manage your website.", action: "Website management", href: "https://hostsuite.vobels.com.ng" },
-  { title: "Renew your domain on time.", action: "Domain support", href: "https://hostsuite.vobels.com.ng" },
-  { title: "Keep your business compliance in order.", action: "Business operations", href: "https://bizos-suite.pages.dev" },
+  { title: "Register your CAC.", action: "Business registration services", href: "/service/formation" },
+  { title: "Let us manage your website.", action: "Website management services", href: "/service/technology" },
+  { title: "Keep your website and domain in good shape.", action: "Domain support", href: "https://hostsuite.vobels.com.ng" },
+  { title: "Bring order to your business operations.", action: "Business operations services", href: "/service/operations" },
   { title: "Build a brand people remember.", action: "Branding services", href: "/service/identity" }
 ];
 ---
@@ -15,7 +15,7 @@ const slides = [
         <span class="vobels-banner__label">HOW WE CAN HELP</span>
         <h2>{slide.title}</h2>
         <a class="vobels-banner__action" href={slide.href} tabindex={index === 0 ? 0 : -1}>
-          {slide.action}<span aria-hidden="true">↗</span>
+          {slide.action}
         </a>
       </article>
     ))}
