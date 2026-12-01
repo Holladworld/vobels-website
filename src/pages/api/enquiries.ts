@@ -27,7 +27,7 @@ export const POST: APIRoute = async ({ request, url }) => {
     // Quietly accept honeypot submissions without forwarding them to the data store.
     if (clean(fields.website, 200)) return json({ success: true });
 
-    const rateDb = (env as unknown as { VOBELS_DB?: Parameters<typeof enforceRateLimit>[0] }).VOBELS_DB;
+    const rateDb = (env as unknown as { VOBELS_DB?: any }).VOBELS_DB;
     if (!rateDb) return json({ success: false, error: "Our enquiry service is temporarily unavailable." }, 503);
     const rate = await enforceRateLimit(rateDb, "enquiry", request.headers.get("cf-connecting-ip") || "unknown", 8, 900);
     if (!rate.allowed) {
