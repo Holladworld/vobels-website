@@ -8,7 +8,6 @@ interface ImportMetaEnv {
   readonly VOBELS_ADMIN_EMAIL: string;
   readonly VOBELS_ADMIN_PASSWORD: string;
   readonly VOBELS_ADMIN_SESSION_SECRET: string;
-  readonly VOBELS_ENQUIRY_WEBHOOK_URL: string;
   readonly VOBELS_ENQUIRY_SECRET: string;
   readonly VOBELS_WHATSAPP_NUMBER: string;
 }
