@@ -37,9 +37,6 @@ export const POST: APIRoute = async ({ request }) => {
       const payload = {
         action: "SAVE_TRANSACTION",
         payload: {
-          adminEmail: env.VOBELS_ADMIN_EMAIL,
-          adminPass: env.VOBELS_ADMIN_PASSWORD,
-
           transaction: {
             Date: new Date().toLocaleDateString('en-GB'),
 
