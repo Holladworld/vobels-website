@@ -41,11 +41,11 @@ export const POST: APIRoute = async ({ request }) => {
     });
     if (!response.ok) return json({ success: false, error: "We couldn't save your details. Please try again." }, 502);
 
-    const result = await response.json() as { success?: boolean; saved?: boolean };
+    const result = await response.json() as { success?: boolean; saved?: boolean; emailStatus?: string };
     if (result.success !== true || result.saved !== true) {
       return json({ success: false, error: "We couldn't confirm that your details were saved." }, 502);
     }
-    return json({ success: true });
+    return json({ success: true, emailStatus: result.emailStatus || "UNKNOWN" });
   } catch (error) {
     console.error("Campaign lead capture failed:", error instanceof Error ? error.message : "Unknown error");
     return json({ success: false, error: "Unable to save your details. Please try again." }, 500);
