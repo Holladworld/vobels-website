@@ -1,5 +1,6 @@
 import type { APIRoute } from "astro";
 import { env } from "cloudflare:workers";
+import { createAdminSession } from "@/lib/admin-auth";
 
 export const POST: APIRoute = async ({ request, cookies }) => {
   try {
@@ -27,7 +28,7 @@ export const POST: APIRoute = async ({ request, cookies }) => {
       );
     }
 
-    cookies.set("admin_session", "vobels-auth", {
+    cookies.set("admin_session", await createAdminSession(sessionSecret), {
       path: "/",
       httpOnly: true,
       secure: true,
