@@ -911,11 +911,11 @@ function testAuth() {
   Logger.log("Sheet accessed: " + ss.getName());
   
   // Test email access
-  MailApp.sendEmail({
-    to: Session.getActiveUser().getEmail(),
-    subject: "Test Email",
-    body: "If you receive this, email permissions work!"
-  });
+  GmailApp.sendEmail(
+    Session.getActiveUser().getEmail(),
+    "Test Email",
+    "If you receive this, email permissions work!"
+  );
   
   Logger.log("Test complete");
 }
@@ -985,7 +985,7 @@ function createWebsiteEnquiry(data) {
       "Details: " + JSON.stringify(data.fields || {}),
       "Page: " + websiteText(data.pageUrl, 1000)
     ].join("\n");
-    MailApp.sendEmail(notifyTo, subject, notification);
+    GmailApp.sendEmail(notifyTo, subject, notification);
     notificationStatus = "SENT";
   } catch (mailError) {
     Logger.log("Enquiry saved; notification failed: " + mailError);
