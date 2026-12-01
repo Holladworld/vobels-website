@@ -63,6 +63,7 @@ const services = [
     isCustom: true
   }
 ];
+import EnquiryFormHandler from "@/components/enquiry-form-handler.astro";
 ---
 
 <Layout title="Global Business Access | Vobels">
@@ -234,7 +235,7 @@ const services = [
         <p class="text-zinc-500 mt-2">Tell us about your international business needs.</p>
       </div>
 
-      <form action="https://formspree.io/f/YOUR_ID" method="POST" class="space-y-6">
+      <form data-vobels-enquiry="service" data-service="global" method="POST" class="space-y-6">
         <div class="grid md:grid-cols-2 gap-6">
           <div>
             <label class="block text-xs font-bold uppercase mb-2">Service Needed</label>
@@ -329,4 +330,5 @@ const services = [
       </a>
     </div>
   </Container>
+  <EnquiryFormHandler />
 </Layout>
