@@ -37,7 +37,8 @@ The D1 database is a prerequisite for admin login, dynamic blog publishing, and 
 Rate limits currently use a shared fixed window keyed by a SHA-256 hash of the Cloudflare client IP; raw IP addresses are not stored:
 - Admin login: 5 attempts per 15 minutes.
 - Public enquiries: 8 submissions per 15 minutes.
-- Oversized enquiry JSON is rejected while streaming, including when Content-Length is absent.
+- E-book/marketing signups: 5 submissions per 15 minutes.
+- Oversized enquiry JSON is rejected while streaming, including when Content-Length is absent; marketing signup JSON is capped at 5 KB.
 
 ## Cloudflare variables
 
