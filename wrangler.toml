@@ -15,3 +15,10 @@ invocation_logs = true
 
 [observability.traces]
 enabled = false
+
+# Preview deployments currently reuse the existing D1 database.
+# This is temporary for login/integration verification; isolate Preview data before broader testing.
+[[previews.d1_databases]]
+binding = "VOBELS_DB"
+database_name = "Vobels-website-data"
+database_id = "ae2e5e13-7ea3-450e-a704-ee577f02189b"
