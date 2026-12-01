@@ -33,7 +33,7 @@ function createEnquiry(data) {
   if (name.length < 2 || (!email && !phone)) {
     return output({ success: false, error: "Name and a contact method are required" });
   }
-  if (email && !/^[^\s@]+@[^\s@]+\\.[^\s@]+$/.test(email)) {
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return output({ success: false, error: "Invalid email address" });
   }
 
@@ -93,7 +93,7 @@ function createEnquiry(data) {
 
 function subscribeMarketing(data) {
   var email = text(data.email, 254).toLowerCase();
-  if (!email || !/^[^\s@]+@[^\s@]+\\.[^\s@]+$/.test(email)) {
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return output({ success: false, error: "A valid email address is required" });
   }
   var lock = LockService.getScriptLock();
