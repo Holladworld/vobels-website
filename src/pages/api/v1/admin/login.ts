@@ -9,7 +9,22 @@ export const POST: APIRoute = async ({ request, cookies }) => {
     const email = form.get("email")?.toString();
     const password = form.get("password")?.toString();
 
+    const sessionSecret = env.VOBELS_ADMIN_SESSION_SECRET;
+    if (!sessionSecret) {
+      return new Response(
+        JSON.stringify({ ok: false, message: "Admin authentication is not configured." }),
+        {
+          status: 503,
+          headers: {
+            "Content-Type": "application/json",
+            "Cache-Control": "no-store"
+          }
+        }
+      );
+    }
+
     const isValid =
+      Boolean(env.VOBELS_ADMIN_EMAIL && env.VOBELS_ADMIN_PASSWORD) &&
       email === env.VOBELS_ADMIN_EMAIL &&
       password === env.VOBELS_ADMIN_PASSWORD;
 
