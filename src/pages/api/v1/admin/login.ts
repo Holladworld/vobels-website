@@ -5,6 +5,21 @@ import { enforceRateLimit } from "@/lib/rate-limit";
 
 export const POST: APIRoute = async ({ request, cookies }) => {
   try {
+    const rateDb = (env as unknown as { VOBELS_DB?: any }).VOBELS_DB;
+    if (!rateDb) {
+      return new Response(JSON.stringify({ ok: false, message: "Admin security storage is not configured." }), {
+        status: 503,
+        headers: { "Content-Type": "application/json", "Cache-Control": "no-store" },
+      });
+    }
+    const rate = await enforceRateLimit(rateDb, "admin-login", request.headers.get("cf-connecting-ip") || "unknown", 5, 900);
+    if (!rate.allowed) {
+      return new Response(JSON.stringify({ ok: false, message: "Too many login attempts. Please wait before trying again." }), {
+        status: 429,
+        headers: { "Content-Type": "application/json", "Cache-Control": "no-store", "Retry-After": String(rate.retryAfter) },
+      });
+    }
+
     const form = await request.formData();
 
     const email = form.get("email")?.toString();
