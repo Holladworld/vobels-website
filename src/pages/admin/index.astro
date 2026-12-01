@@ -55,6 +55,8 @@ try {
       const checks = result.checks || {};
       resultText.textContent = [
         `D1 database: ${checks.database ? "Connected" : "Not ready"}`,
+        `Blog storage: ${checks.blogStorage ? "Ready" : "Migration missing"}`,
+        `Rate limiting: ${checks.rateLimits ? "Ready" : "Migration missing"}`,
         `Apps Script: ${checks.appsScript ? "Connected" : "Not ready"}`,
         `Spreadsheet: ${checks.spreadsheet ? "Accessible" : "Not ready"}`,
         `Gmail authorization: ${checks.gmail ? "Available" : "Not ready"}`,
