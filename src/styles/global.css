@@ -571,8 +571,27 @@
 .vobels-site main :is(a,button)[class*='bg-black'] { background:#5D2A86!important; border-color:#5D2A86!important; color:#fff!important; }
 .vobels-site main :is(a,button)[class*='bg-black']:hover { background:#43205f!important; border-color:#43205f!important; }
 /* Keep all public page accents within the single approved purple. */
-.vobels-site main [style*="color:"],.vobels-site main [class*="text-purple-"],.vobels-site main [class*="text-indigo-"],.vobels-site main [class*="text-violet-"] { }
+
 .vobels-site main :is(.text-purple-600,.text-purple-700,.text-indigo-600,.text-violet-600) { color:#5D2A86!important; }
 .vobels-site main :is(.bg-purple-50,.bg-purple-100,.bg-indigo-50,.bg-violet-50) { background:#fff!important; }
 .vobels-site main :is(.bg-purple-600,.bg-indigo-600,.bg-violet-600) { background:#5D2A86!important; }
 .vobels-site main :is(.border-purple-100,.border-purple-200,.border-indigo-100,.border-violet-100) { border-color:#e5e5e5!important; }
+
+
+/* Bring legacy page-specific surfaces and actions into the same brand system. */
+.vobels-site main :is(.vobels-calculator-guide,.vobels-calculator-help,.vobels-journal__card>a,.vobels-journal__empty,.products-hero,.product-lineup,.flipbook-feature__visual,.services-overview,.working-section,.vobels-academy .academy-card--upskill) { background:#fff!important; }
+.vobels-site main :is(.platform-label,.platform-wordmark span,.vobels-services .eyebrow--light,.platform-secondary:hover,.vobels-banner__label,.vobels-banner__index,.vobels-banner__navigation button:hover,.vobels-banner__navigation button:focus-visible) { color:#5D2A86!important; }
+.vobels-site main :is(.platform-actions .light-action,.text-action,.service-card__link,.calculator-link,.platform-secondary,.featured-product__diagnostic,.vobels-text-link,.vobels-package__link) {
+  display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:48px;
+  padding:0 20px; border:1px solid #5D2A86; border-radius:2px!important;
+  background:#5D2A86; color:#fff!important; font:700 12px/1.2 var(--font-sans)!important;
+  letter-spacing:.02em; text-decoration:none; transition:background .2s ease,border-color .2s ease,color .2s ease;
+}
+.vobels-site main :is(.platform-actions .light-action,.text-action,.service-card__link,.calculator-link,.platform-secondary,.featured-product__diagnostic,.vobels-text-link,.vobels-package__link):hover {
+  background:#43205f!important; border-color:#43205f!important; color:#fff!important;
+}
+.vobels-site main :is(.platform-tags,.service-card__description,.services-intro__bottom>p,.platform-panel__content>p:not(.platform-label):not(.platform-wordmark),.working-steps p) { color:inherit; }
+.vobels-site main :is(.vobels-calculator-guide,.vobels-calculator-help) { border-color:#e5e5e5!important; }
+.vobels-site main :is(.products-hero,.product-lineup,.flipbook-feature__visual,.services-overview,.working-section) { background:#fff!important; }
+.vobels-site main :is(.platform-label,.platform-wordmark span) { color:#5D2A86!important; }
+.vobels-site main :is(.platform-panel,.services-contact,.products-contact) { background:#000!important; }
