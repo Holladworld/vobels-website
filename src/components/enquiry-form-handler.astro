@@ -1,0 +1,84 @@
+---
+---
+<script>
+  const forms = document.querySelectorAll<HTMLFormElement>("form[data-vobels-enquiry]");
+
+  forms.forEach((form) => {
+    if (form.dataset.enquiryBound === "true") return;
+    form.dataset.enquiryBound = "true";
+
+    const honeypot = document.createElement("input");
+    honeypot.type = "text";
+    honeypot.name = "website";
+    honeypot.tabIndex = -1;
+    honeypot.autocomplete = "off";
+    honeypot.setAttribute("aria-hidden", "true");
+    honeypot.style.cssText = "position:absolute;left:-10000px;width:1px;height:1px;opacity:0";
+    form.append(honeypot);
+
+    const status = document.createElement("p");
+    status.className = "mt-4 text-sm";
+    status.setAttribute("role", "status");
+    status.setAttribute("aria-live", "polite");
+    form.append(status);
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+
+      const submit = form.querySelector<HTMLButtonElement>('button[type="submit"],input[type="submit"]');
+      const originalText = submit instanceof HTMLInputElement ? submit.value : submit?.textContent;
+      if (submit) {
+        submit.disabled = true;
+        if (submit instanceof HTMLInputElement) submit.value = "Sending…";
+        else submit.textContent = "Sending…";
+      }
+      status.textContent = "Sending your enquiry…";
+      status.className = "mt-4 text-sm text-zinc-500";
+
+      const data = new FormData(form);
+      const fields: Record<string, string> = {};
+      data.forEach((value, key) => {
+        if (typeof value === "string") fields[key] = value;
+      });
+
+      const name = fields.name || fields.client_name || fields.full_name || "";
+      const email = fields.email || "";
+      const phone = fields.phone || fields.whatsapp || fields.contact || "";
+      const message = fields.message || "";
+
+      try {
+        const response = await fetch("/api/enquiries", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            kind: form.dataset.vobelsEnquiry || "service",
+            service: form.dataset.service || document.title,
+            name,
+            email,
+            phone,
+            message,
+            fields,
+            pageUrl: window.location.href,
+            referrer: document.referrer,
+          }),
+        });
+        const result = await response.json();
+        if (!response.ok || result.success !== true) throw new Error(result.error || "We couldn't send your enquiry.");
+
+        status.textContent = "Thank you. Your enquiry has been saved and our team will follow up.";
+        status.className = "mt-4 text-sm text-green-700";
+        form.reset();
+      } catch (error) {
+        status.textContent = error instanceof Error ? error.message : "We couldn't send your enquiry. Please try again.";
+        status.className = "mt-4 text-sm text-red-600";
+      } finally {
+        if (submit) {
+          submit.disabled = false;
+          if (submit instanceof HTMLInputElement) submit.value = originalText || "Submit";
+          else submit.textContent = originalText || "Submit";
+        }
+      }
+    });
+  });
+</script>
