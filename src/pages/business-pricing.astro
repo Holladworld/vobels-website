@@ -30,7 +30,7 @@ const services = {
       },
       { 
         name: "LTD Registration (₦1M Share Capital) + TaxPromax Activation", 
-        price: 75000, 
+        price: 70000, 
         currency: "NGN",
         id: "CAC_LTD_TAX",
         documents: ["Certificate of Incorporation", "Status Report", "MEMART", "TIN CERTIFICATE", "NRS TIN (onboarded on TaxPromax)"]
@@ -513,7 +513,7 @@ const bannerImages = [
     <div class="mt-20 text-center mb-12">
       <h1 class="text-4xl md:text-5xl font-black text-black tracking-tighter">Service Pricing</h1>
       <p class="mt-4 text-zinc-500 max-w-2xl mx-auto">
-        Transparent fixed pricing for our core services. Select any service to make payment.
+        Clear pricing for individual services. Choose a service to continue with an enquiry.
       </p>
     </div>
 
@@ -560,7 +560,7 @@ const bannerImages = [
                     class="pay-btn hidden block text-center bg-black text-white py-2 rounded-lg transition-all text-sm font-medium hover:bg-zinc-800 mt-2"
                     data-base-name={item.name}
                   >
-                    Pay for this service
+                    Continue with this service
                   </a>
                 </div>
               ) : (
@@ -585,10 +585,10 @@ const bannerImages = [
                   )}
                   
                   <a 
-                    href={item.isVariable ? "/contact" : `/service-payment?service=${item.id}&amount=${typeof item.price === 'number' ? item.price : 0}&currency=${item.currency}&name=${encodeURIComponent(item.name)}`}
+                    href={`/contact?serviceName=${encodeURIComponent(item.name)}&amount=${typeof item.price === 'number' ? item.price : '' }&currency=${item.currency}`}
                     class={`block text-center py-2 rounded-lg transition-all text-sm font-medium ${item.isVariable ? 'bg-zinc-600 hover:bg-zinc-700 text-white' : 'bg-black hover:bg-zinc-800 text-white'}`}
                   >
-                    {item.isVariable ? "Request Quote" : "Pay for this service"}
+                    {item.isVariable ? "Request Quote" : "Continue with this service"}
                   </a>
                 </>
               )}
@@ -733,7 +733,7 @@ const bannerImages = [
       if (price && payBtn) {
         payBtn.classList.remove('hidden');
         const fullName = `${serviceName} - ${categoryName}`;
-        payBtn.setAttribute('href', `/service-payment?service=${serviceId}&amount=${price}&currency=NGN&name=${encodeURIComponent(fullName)}`);
+        payBtn.setAttribute('href', `/contact?serviceName=${encodeURIComponent(fullName)}&amount=${price}&currency=NGN`);
         if (descEl) {
           descEl.textContent = selectedOption.getAttribute('data-description') || '';
         }
