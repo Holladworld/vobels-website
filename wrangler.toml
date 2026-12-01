@@ -3,6 +3,14 @@ compatibility_date = "2025-01-01"
 compatibility_flags = ["nodejs_compat"]
 
 # Don't specify 'main' - let Cloudflare handle it
+
+# After creating the D1 database, uncomment this binding and replace the
+# database_id with the exact ID returned by Cloudflare. Keep the same binding
+# on the production and preview Worker environments.
+# [[d1_databases]]
+# binding = "VOBELS_DB"
+# database_name = "vobels-website-data"
+# database_id = "REPLACE_WITH_CLOUDFLARE_D1_DATABASE_ID"
 [observability.logs]
 enabled = true
 invocation_logs = true
