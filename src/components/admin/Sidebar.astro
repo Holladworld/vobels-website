@@ -32,16 +32,16 @@ const { current = "" } = Astro.props;
     </a>
 
     <a href="/admin/customers"
-      class="block px-3 py-2 rounded hover:bg-gray-800">
+      class={`block px-3 py-2 rounded ${current === "customers" ? "bg-gray-800" : "hover:bg-gray-800"}`}>
       Customers
     </a>
 
   </nav>
 
   <div class="p-4 border-t border-gray-800">
-    <a href="/api/v1/admin/logout" class="text-red-400 text-sm">
-      Logout
-    </a>
+    <form action="/api/v1/admin/logout" method="POST">
+      <button type="submit" class="text-red-400 text-sm">Logout</button>
+    </form>
   </div>
 
 </aside>
