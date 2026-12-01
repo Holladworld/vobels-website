@@ -1,69 +1,31 @@
 ---
 import Layout from "@/layouts/Layout.astro";
 import Container from "@/components/container.astro";
-import { posts, initializePosts } from "@/lib/posts-store";
+import { getPostBySlug } from "@/lib/posts-store";
 
-const { slug } = Astro.params;
-
-await initializePosts();
-
-// Decode the slug to handle any URL encoding
-const decodedSlug = decodeURIComponent(slug);
-const post = posts.find(p => p.slug === decodedSlug);
-
-if (!post) {
-  return new Response("Post not found", { status: 404 });
+const slug = decodeURIComponent(Astro.params.slug || "");
+let post = null;
+try {
+  post = await getPostBySlug(slug);
+} catch (error) {
+  console.error("Unable to load blog post:", error);
 }
+if (!post || post.draft) return new Response("Post not found", { status: 404 });
 ---
 
-<Layout 
-  title={post.title} 
-  description={post.snippet?.replace(/<[^>]*>/g, '') || post.title} 
-  image={post.coverImage}
->
+<Layout title={post.title} description={post.snippet?.replace(/<[^>]*>/g, "") || post.title} image={post.coverImage}>
   <Container>
     <div class="vobels-blog-article mx-auto max-w-3xl">
-
       <header class="vobels-blog-article__header">
-        <span class="vobels-blog-article__category">
-          {post.category}
-        </span>
-
-        <h1>
-          {post.title}
-        </h1>
-
-        <div class="vobels-blog-article__meta">
-          {post.author} / {new Date(post.publishDate).toDateString()}
-        </div>
+        <span class="vobels-blog-article__category">{post.category}</span>
+        <h1>{post.title}</h1>
+        <div class="vobels-blog-article__meta">{post.author} / {new Date(post.publishDate).toDateString()}</div>
       </header>
-
-      {post.coverImage && post.coverImage !== '/default-cover.jpg' && (
-        <img 
-          src={post.coverImage} 
-          alt={post.title}
-          class="vobels-blog-article__cover" 
-          loading="lazy"
-        />
-      )}
-
-      <!-- FIX: Proper content rendering -->
+      {post.coverImage && post.coverImage !== "/default-cover.jpg" && <img src={post.coverImage} alt={post.title} class="vobels-blog-article__cover" loading="lazy" />}
       <article class="vobels-blog-article__content prose prose-lg max-w-none mx-auto">
-        {post.source === 'content' ? (
-          // For markdown content, we need to parse it
-          <Fragment set:html={post.content} />
-        ) : (
-          // For API content, it's already HTML or markdown
-          <Fragment set:html={post.content} />
-        )}
+        <Fragment set:html={post.content} />
       </article>
-
-      <div class="vobels-blog-article__back">
-        <a href="/blog">
-          ← Back to all posts
-        </a>
-      </div>
-
+      <div class="vobels-blog-article__back"><a href="/blog">← Back to all posts</a></div>
     </div>
   </Container>
 </Layout>
