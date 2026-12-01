@@ -84,10 +84,10 @@ const serviceCategories = [
         <div class="vobels-services-hero__copy">
           <p class="vobels-eyebrow"><span></span> Services from Vobels</p>
           <h1 id="services-title">Build with clarity.<br /><em>Move with confidence.</em></h1>
-          <p class="vobels-services-hero__lead">From getting your business properly set up to keeping its digital operations running, find practical support for your next step.</p>
+          <p class="vobels-services-hero__lead">From getting your business set up and keeping its records organised to managing your website, find practical support for your next step.</p>
           <div class="vobels-services-hero__actions">
             <a class="vobels-button vobels-button--dark" href="#business">Explore business services <span aria-hidden="true">↘</span></a>
-            <a class="vobels-text-link" href="#hostsuite">Explore HostSuite <span aria-hidden="true">→</span></a>
+            <a class="vobels-text-link" href="#bizos-suite">Explore BizOS Suite <span aria-hidden="true">→</span></a>
           </div>
           <div class="vobels-services-hero__index"><span>01 / BUSINESS SERVICES</span><span>02 / DIGITAL OPERATIONS</span></div>
         </div>
@@ -96,7 +96,8 @@ const serviceCategories = [
           <ol>
             <li><b>01</b><span><strong>Build your business</strong><small>Registration, identity, operations and growth.</small></span></li>
             <li><b>02</b><span><strong>Estimate the cost</strong><small>Explore fees before deciding how to proceed.</small></span></li>
-            <li><b>03</b><span><strong>Manage your digital presence</strong><small>Website, hosting, domains and ongoing support.</small></span></li>
+            <li><b>03</b><span><strong>Organise business records</strong><small>Documents, requirements and readiness with BizOS Suite.</small></span></li>
+            <li><b>04</b><span><strong>Manage your digital presence</strong><small>Website, hosting, domains and ongoing support with HostSuite.</small></span></li>
           </ol>
         </aside>
       </section>
@@ -145,7 +146,7 @@ const serviceCategories = [
       <div class="vobels-hostsuite-section__shade"></div>
       <Container>
         <div class="vobels-hostsuite-section__content">
-          <p class="vobels-eyebrow vobels-eyebrow--light"><span></span> 02 — Digital operations / A Vobels product</p>
+          <p class="vobels-eyebrow vobels-eyebrow--light"><span></span> 02 — Website management service</p>
           <p class="vobels-hostsuite-wordmark">HOST<span>SUITE</span></p>
           <h2>Your website is part<br />of your business. <em>Manage it that way.</em></h2>
           <p class="vobels-hostsuite-section__copy">Websites, hosting, domains and business email can become difficult to manage — especially when the person who built them is no longer available. HostSuite helps bring those moving parts into one place, with support when you need it.</p>
@@ -155,6 +156,25 @@ const serviceCategories = [
           <div class="vobels-hostsuite-actions">
             <a class="vobels-button vobels-button--light" href="https://hostsuite.vobels.com.ng">Explore HostSuite <span aria-hidden="true">↗</span></a>
             <a class="vobels-hostsuite-diagnostic" href="https://hostsuite.vobels.com.ng/#diagnostic">Start with a website diagnostic <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </Container>
+    </section>
+
+    <section id="bizos-suite" class="vobels-bizos-section">
+      <div class="vobels-bizos-section__image" role="img" aria-label="Business documents and records organised for review"></div>
+      <div class="vobels-bizos-section__shade"></div>
+      <Container>
+        <div class="vobels-bizos-section__content">
+          <p class="vobels-eyebrow vobels-eyebrow--light"><span></span> 03 — Business readiness service</p>
+          <p class="vobels-bizos-wordmark">BizOS <span>SUITE</span></p>
+          <h2>Know what your business has.<br /><em>Know what it still needs.</em></h2>
+          <p class="vobels-bizos-section__copy">Keep business documents, registrations and important requirements organised. BizOS Suite helps you see what is in place, identify what is missing and request support from Vobels when you need help getting ready.</p>
+          <div class="vobels-bizos-points">
+            <span>Business documents</span><span>Registration records</span><span>Requirements tracking</span><span>Requests for support</span>
+          </div>
+          <div class="vobels-hostsuite-actions">
+            <a class="vobels-button vobels-button--light" href="https://bizos-suite.pages.dev">Explore BizOS Suite <span aria-hidden="true">↗</span></a>
           </div>
         </div>
       </Container>
@@ -233,6 +253,18 @@ const serviceCategories = [
   .vobels-hostsuite-points span:before { content:"↗"; margin-right:8px; color:#c6a5df; }
   .vobels-hostsuite-actions { display:flex; flex-wrap:wrap; align-items:center; gap:24px; margin-top:34px; }
   .vobels-hostsuite-diagnostic { display:inline-flex; align-items:center; min-height:44px; color:#fff; font:700 12px/1.4 var(--font-sans); text-decoration:none; }
+  .vobels-bizos-section { position:relative; isolation:isolate; overflow:hidden; padding:clamp(76px,9vw,105px) 0; color:#fff; background:#241a2b; }
+  .vobels-bizos-section__image,.vobels-bizos-section__shade { position:absolute; inset:0; z-index:-1; }
+  .vobels-bizos-section__image { background-image:url("https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=2000&h=1300&fit=crop"); background-size:cover; background-position:center; opacity:.52; }
+  .vobels-bizos-section__shade { background:linear-gradient(90deg,rgba(27,19,34,.96) 0%,rgba(39,25,49,.87) 55%,rgba(39,25,49,.55) 100%); }
+  .vobels-bizos-section__content { max-width:780px; }
+  .vobels-bizos-wordmark { margin:24px 0; color:#fff; font:700 13px/1.4 var(--font-sans); letter-spacing:.18em; }
+  .vobels-bizos-wordmark span { color:#d4b6e8; }
+  .vobels-bizos-section h2 { margin:0; color:#fff; font:600 clamp(2.5rem,5.5vw,4.6rem)/1.02 var(--font-display); letter-spacing:-.075em; }
+  .vobels-bizos-section h2 em { color:#d4b6e8; font-style:normal; }
+  .vobels-bizos-section__copy { max-width:640px; margin:23px 0 0; color:#e2dce7; font-size:14px; line-height:1.85; }
+  .vobels-bizos-points { display:flex; flex-wrap:wrap; gap:10px 24px; margin-top:28px; color:#f0eaf4; font-size:11px; }
+  .vobels-bizos-points span:before { content:"↗"; margin-right:8px; color:#c6a5df; }
   .vobels-services-close { padding:clamp(54px,7vw,75px) 0; background:#f4eff8; }
   .vobels-services-close__inner { display:flex; align-items:center; justify-content:space-between; gap:35px; }
   .vobels-services-close h2 { max-width:620px; margin:22px 0 0; color:#211b27; font:600 clamp(1.8rem,3.5vw,2.7rem)/1.08 var(--font-display); letter-spacing:-.05em; }
