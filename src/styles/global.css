@@ -531,7 +531,7 @@
 .vobels-footer__links a:hover,.vobels-footer__socials a:hover { color:#5D2A86; }
 .vobels-process,.vobels-product__visual,.vobels-product { background-color:#000000; }
 .vobels-process .vobels-eyebrow,.vobels-process h2 em,
-.vobels-process__number,.vobels-process__arrow { color:#5D2A86; }
+.vobels-process__number,.vobels-process__arrow { color:#ffffff; }
 .vobels-packages__regional > div,.vobels-calculator { background:#ffffff; }
 .vobels-hero__image { background:#ffffff; }
 
@@ -580,7 +580,8 @@
 
 /* Bring legacy page-specific surfaces and actions into the same brand system. */
 .vobels-site main :is(.vobels-calculator-guide,.vobels-calculator-help,.vobels-journal__card>a,.vobels-journal__empty,.products-hero,.product-lineup,.flipbook-feature__visual,.services-overview,.working-section,.vobels-academy .academy-card--upskill) { background:#fff!important; }
-.vobels-site main :is(.platform-label,.platform-wordmark span,.vobels-services .eyebrow--light,.platform-secondary:hover,.vobels-banner__label,.vobels-banner__index,.vobels-banner__navigation button:hover,.vobels-banner__navigation button:focus-visible) { color:#5D2A86!important; }
+.vobels-site main :is(.platform-label,.platform-wordmark span,.vobels-services .eyebrow--light) { color:#ffffff!important; }
+.vobels-site main :is(.platform-secondary:hover,.vobels-banner__label,.vobels-banner__index,.vobels-banner__navigation button:hover,.vobels-banner__navigation button:focus-visible) { color:#5D2A86!important; }
 .vobels-site main :is(.platform-actions .light-action,.text-action,.service-card__link,.calculator-link,.platform-secondary,.featured-product__diagnostic,.vobels-text-link,.vobels-package__link) {
   display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:48px;
   padding:0 20px; border:1px solid #5D2A86; border-radius:2px!important;
@@ -594,7 +595,13 @@
 .vobels-site main :is(.vobels-calculator-guide,.vobels-calculator-help) { border-color:#e5e5e5!important; }
 .vobels-site main :is(.products-hero,.product-lineup,.flipbook-feature__visual,.services-overview,.working-section) { background:#fff!important; }
 .vobels-site main :is(.platform-label,.platform-wordmark span) { color:#5D2A86!important; }
-.vobels-site main :is(.platform-panel,.services-contact,.products-contact) { background:#000!important; }
+.vobels-site main :is(.platform-panel,.services-contact,.products-contact) { background:#000!important; color:#fff!important; }
+.vobels-site main :is(.platform-panel,.services-contact,.products-contact) :is(h1,h2,h3,h4,h5,h6,p,li,small,label,.eyebrow,.platform-label,.platform-wordmark,.platform-wordmark span) { color:#fff!important; }
+.vobels-site main :is(.vobels-cta,.services-contact) :is(h1,h2,h3,h4,h5,h6,p,li,small,label,.eyebrow,.vobels-eyebrow) { color:#fff!important; }
+.vobels-site main :is(.vobels-process,.vobels-product,.vobels-product__visual) :is(h1,h2,h3,h4,h5,h6,p,li,small,label,.eyebrow,.vobels-eyebrow,.vobels-process__number,.vobels-process__arrow) { color:#fff!important; }
+.vobels-site main :is(.vobels-cta,.services-contact) a,
+.vobels-site main :is(.vobels-process,.vobels-product,.platform-panel,.products-contact) a { color:#fff; }
+.vobels-footer :is(*,a) { color:#fff!important; }
 
 
 /* Neutral text colours: body copy inherits black or white from its section. */
