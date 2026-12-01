@@ -189,7 +189,7 @@ const popupImage = "https://images.unsplash.com/photo-1557804506-669a67965ba0?w=
             form.innerHTML = `
               <div class="text-center p-4 bg-green-50 rounded-lg">
                 <p class="text-green-700 font-semibold">Thank you!</p>
-                <p class="text-sm text-green-600 mt-1">Check your email for your free e-book.</p>
+                <p class="text-sm text-green-600 mt-1">${result.emailStatus === 'SENT' ? 'Check your email for your free e-book.' : 'Your request has been saved, but email delivery is delayed. Please contact our team if it does not arrive.'}</p>
               </div>
             `;
             
