@@ -1,11 +1,11 @@
-@import url('https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;600;700&family=Syne:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
 @import 'tailwindcss';
 
 @plugin '@tailwindcss/typography';
 
 @theme {
   --font-sans: "DM Sans", Inter, ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Syne", "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Manrope", "DM Sans", ui-sans-serif, system-ui, sans-serif;
   --font-logo: "Anton", Impact, sans-serif;
 }
 
@@ -27,19 +27,19 @@
     background: #ffffff;
     color: #211b27;
     font-family: var(--font-sans);
-    font-size: 16px;
-    line-height: 1.65;
+    font-size: 15px;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
-    letter-spacing: -0.055em;
+    letter-spacing: -0.035em;
     overflow-wrap: break-word;
   }
 
-  p, li { line-height: 1.7; }
+  p, li { line-height: 1.65; }
   img, picture, video { max-width: 100%; height: auto; }
   a, button { -webkit-tap-highlight-color: transparent; }
   button, a { min-height: 44px; }
@@ -88,9 +88,9 @@
   h4 { font-size: clamp(1.25rem, 3vw, 1.5rem); line-height: 1.4; font-weight: 600; }
   h5 { font-size: clamp(1.125rem, 2.5vw, 1.25rem); line-height: 1.4; font-weight: 600; }
   h6 { font-size: clamp(1rem, 2vw, 1.125rem); line-height: 1.4; font-weight: 600; }
-  p, li, .prose p { font-size: clamp(1rem, 2.5vw, 1.125rem); line-height: 1.6; }
-  small, .text-small, .caption { font-size: clamp(.875rem, 2vw, 1rem); line-height: 1.5; }
-  label, .label { font-size: clamp(.875rem, 2vw, 1rem); font-weight: 500; }
+  p, li, .prose p { font-size: clamp(.9rem, 1.1vw, 1rem); line-height: 1.65; }
+  small, .text-small, .caption { font-size: .8125rem; line-height: 1.5; }
+  label, .label { font-size: .875rem; font-weight: 500; }
   p, h1, h2, h3, h4, h5, h6 { overflow-wrap: break-word; max-width: 100%; }
   section, .section { padding-top: clamp(2rem, 6vw, 4rem); padding-bottom: clamp(2rem, 6vw, 4rem); }
   button, a, .clickable { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
@@ -147,7 +147,7 @@
 .vobels-hero__copy { max-width: 660px; }
 .vobels-hero h1 {
   margin: 27px 0 0;
-  font: 600 clamp(3.2rem, 6.2vw, 6.2rem)/.98 var(--font-display);
+  font: 700 clamp(2.9rem, 5vw, 4.6rem)/1.04 var(--font-display);
   letter-spacing: -.085em;
 }
 .vobels-hero h1 em, .vobels-capabilities h2 em, .vobels-process h2 em,
@@ -196,7 +196,7 @@
 }
 .vobels-capabilities__intro { position: sticky; top: 80px; align-self: start; }
 .vobels-capabilities h2, .vobels-process h2, .vobels-packages h2 {
-  max-width: 520px; margin: 24px 0 0; font: 600 clamp(2.6rem, 4.5vw, 4.5rem)/1.02 var(--font-display); letter-spacing: -.075em;
+  max-width: 520px; margin: 24px 0 0; font: 700 clamp(2rem, 3.5vw, 3.35rem)/1.08 var(--font-display); letter-spacing: -.045em;
 }
 .vobels-capabilities__intro > p:not(.vobels-eyebrow) {
   max-width: 390px; margin: 24px 0 0; color: var(--vobels-muted); font-size: 15px;
@@ -298,7 +298,7 @@
 .vobels-cta { margin: 0 calc(50% - 50vw); padding: clamp(38px, 6vw, 76px) max(24px, calc((100vw - 1180px) / 2)); background: var(--vobels-purple); color: #fff; }
 .vobels-cta__meta, .vobels-cta__rule { display: flex; justify-content: space-between; gap: 20px; color: rgba(255,255,255,.65); font: 600 9px/1.4 var(--font-sans); letter-spacing: .16em; }
 .vobels-cta__main { display: grid; grid-template-columns: 1fr .65fr; gap: 50px; align-items: end; padding: clamp(48px, 7vw, 88px) 0; }
-.vobels-cta h2 { margin: 0; color: white; font: 600 clamp(3rem, 6vw, 6rem)/.98 var(--font-display); letter-spacing: -.08em; }
+.vobels-cta h2 { margin: 0; color: white; font: 700 clamp(2.5rem, 4.8vw, 4.5rem)/1.04 var(--font-display); letter-spacing: -.05em; }
 .vobels-cta h2 em { color: #d8c8e5; }
 .vobels-cta__aside p { max-width: 390px; margin: 0; color: rgba(255,255,255,.72); font-size: 14px; }
 .vobels-cta__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 25px; }
@@ -307,7 +307,7 @@
 
 @media (max-width: 900px) {
   .vobels-hero { grid-template-columns: 1fr 1fr; gap: 30px; }
-  .vobels-hero h1 { font-size: clamp(3rem, 7vw, 4.8rem); }
+  .vobels-hero h1 { font-size: clamp(2.8rem, 5.8vw, 4.2rem); }
   .vobels-capabilities, .vobels-process { grid-template-columns: 1fr; gap: 42px; }
   .vobels-capabilities__intro { position: static; }
   .vobels-package { grid-template-columns: 1fr 1fr; }
@@ -315,7 +315,7 @@
 }
 @media (max-width: 640px) {
   .vobels-hero { grid-template-columns: 1fr; padding: 44px 0 64px; gap: 34px; }
-  .vobels-hero h1 { font-size: clamp(3rem, 13vw, 4.4rem); }
+  .vobels-hero h1 { font-size: clamp(2.55rem, 10vw, 3.5rem); }
   .vobels-hero__lead { font-size: 15px; }
   .vobels-hero__actions { align-items: stretch; flex-direction: column; }
   .vobels-hero__actions .vobels-button { width: 100%; }
