@@ -13,9 +13,11 @@ const clean = (value: unknown, max = 2000): string =>
 const validEmail = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 
 export const POST: APIRoute = async ({ request, url }) => {
-  if (!["application/json", "application/x-www-form-urlencoded", "multipart/form-data"].some(
-    (type) => (request.headers.get("content-type") || "").toLowerCase().includes(type),
-  )) return json({ success: false, error: "Unsupported submission format." }, 415);
+  if (!(request.headers.get("content-type") || "").toLowerCase().includes("application/json")) {
+    return json({ success: false, error: "Unsupported submission format." }, 415);
+  }
+  const contentLength = Number(request.headers.get("content-length") || 0);
+  if (contentLength > 30000) return json({ success: false, error: "Submission is too large." }, 413);
 
   try {
     const incoming = await request.json() as Record<string, unknown>;
@@ -40,10 +42,12 @@ export const POST: APIRoute = async ({ request, url }) => {
     if (email && !validEmail(email)) return json({ success: false, error: "Please enter a valid email address." }, 400);
 
     const service = clean(incoming.service, 100);
-    const safeFields: Record<string, string> = {};
+    const safeFields: Record<string, unknown> = {};
     for (const [key, value] of Object.entries(fields).slice(0, 60)) {
       if (key === "website") continue;
-      safeFields[clean(key, 80)] = clean(value, 3000);
+      const safeKey = clean(key, 80);
+      if (!safeKey) continue;
+      safeFields[safeKey] = typeof value === "string" ? clean(value, 3000) : JSON.stringify(value).slice(0, 5000);
     }
 
     const webhookUrl = env.VOBELS_ENQUIRY_WEBHOOK_URL;
