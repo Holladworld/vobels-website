@@ -31,6 +31,7 @@ Set these variables/secrets for the Vobels website Worker, for both the producti
 - `VOBELS_ENQUIRY_WEBHOOK_URL` — the new Apps Script web-app URL.
 - `VOBELS_ENQUIRY_SECRET` — exactly the same secret as the Apps Script property.
 - `VOBELS_ADMIN_SESSION_SECRET` — a separate, strong random secret used to sign admin sessions.
+- `VOBELS_WHATSAPP_NUMBER` — the Vobels business WhatsApp number in international format, digits only (country code followed by the number; no `+`, spaces or punctuation). It is read server-side and used to build the post-save WhatsApp link.
 
 Do not reuse the Apps Script secret as the admin session secret. Keep all three values out of Git.
 
@@ -44,6 +45,6 @@ Use the Cloudflare branch preview and submit:
 - the calculator follow-up;
 - the campaign lead capture.
 
-Confirm that each submission creates exactly one row in `Enquiries`. Confirm that notification status is recorded separately. Also verify that invalid email, missing contact details and the honeypot behave as expected.
+Confirm that each submission creates exactly one row in `Enquiries`. Confirm that notification status is recorded separately. Also verify that invalid email, missing contact details and the honeypot behave as expected. After a successful save, confirm that the WhatsApp link opens with the service name and enquiry reference prefilled. If `VOBELS_WHATSAPP_NUMBER` is not configured, the enquiry must still save and the page must show the normal follow-up confirmation.
 
 Do not announce the enquiry backend as live until the Apps Script web app is deployed, Cloudflare variables are configured, and real preview submissions are confirmed in the spreadsheet.
