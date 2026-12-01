@@ -14,7 +14,7 @@ export const POST: APIRoute = async ({ request }) => {
     }
     const body = await request.json() as Record<string, unknown>;
     const email = typeof body.email === "string" ? body.email.trim().toLowerCase().slice(0, 254) : "";
-    if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return json({ success: false, error: "Please provide a valid email address." }, 400);
     }
 
