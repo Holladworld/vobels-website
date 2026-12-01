@@ -149,7 +149,7 @@ import EnquiryFormHandler from "@/components/enquiry-form-handler.astro";
           <!-- ✅ UPDATED: USD link with currency parameter -->
           <a href="/service-payment?service=DUNS&amount=50&currency=USD&name=DUNS%20Number%20Registration" 
              class="inline-block w-full text-center bg-black text-white py-4 rounded-xl font-bold hover:bg-zinc-800 transition-all">
-            Get Your DUNS Number → ($50 USD)
+            Get Your DUNS Number ($50 USD)
           </a>
         </div>
         
@@ -199,7 +199,7 @@ import EnquiryFormHandler from "@/components/enquiry-form-handler.astro";
               href={`/service-payment?service=${service.id}&amount=${service.usdAmount}&currency=USD&name=${encodeURIComponent(service.name)}`}
               class="block text-center bg-black text-white py-3 rounded-lg font-medium hover:bg-zinc-800 transition-all"
             >
-              Register Now → (${service.usdAmount} USD)
+              Register Now (${service.usdAmount} USD)
             </a>
           </div>
         ))}
