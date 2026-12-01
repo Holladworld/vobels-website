@@ -673,3 +673,25 @@ body.vobels-site .vobels-wordmark span {
 .vobels-site main :is(button, input[type="submit"], input[type="button"], .vobels-button, a.btn, a.button, a[class*="bg-"][class*="px-"], a[class*="border"][class*="px-"]):disabled {
   cursor: not-allowed;
 }
+
+/* Shared page frame and overflow protection for every public Vobels route. */
+html, body { width:100%; max-width:100%; }
+body.vobels-site { overflow-x:clip; }
+.vobels-site main.reveal-content {
+  display:block;
+  width:100%;
+  min-width:0;
+  max-width:100%;
+  box-sizing:border-box;
+}
+.vobels-site main.reveal-content > * { min-width:0; max-width:100%; }
+.vobels-site main :is(section,article,header,footer,div,figure,form) { min-width:0; }
+.vobels-site main :is(h1,h2,h3,h4,p,li,a,blockquote,figcaption) {
+  overflow-wrap:anywhere;
+  word-break:normal;
+}
+.vobels-site main img, .vobels-site main video, .vobels-site main iframe {
+  max-width:100%;
+}
+.vobels-site main :is(pre,table) { max-width:100%; }
+.vobels-site main pre { overflow-x:auto; }
