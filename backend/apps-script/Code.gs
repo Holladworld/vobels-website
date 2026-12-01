@@ -87,6 +87,7 @@ function doGet(e) {
   }
 
   const action = e.parameter.action;
+  if (action === "health") return healthCheck();
   if (action === "transactions") return getTransactions();
   if (action === "stats") return getStats();
   if (action === "customers") return getCustomers();
