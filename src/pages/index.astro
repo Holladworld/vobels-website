@@ -7,13 +7,33 @@ import Slider from "@/components/slider.astro";
 import Ecosystem from "@/components/ecosystem.astro";
 ---
 
-<Layout title="" description="Vobels is a business enablement and growth partner. We help build, manage and scale businesses with the structure, strategy, systems and capabilities they need to grow.">
+<Layout title="" description="Get practical support with website management, business registration, compliance, operations and growth. Vobels helps you tackle the work that keeps your business moving.">
   <div class="vobels-home">
     <Container>
       <Hero />
-      <Slider />
+      <div data-motion="rise"><Slider /></div>
       <Ecosystem />
       <Cta />
     </Container>
   </div>
 </Layout>
+
+<script>
+  const motionItems = document.querySelectorAll(".vobels-home [data-motion]");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (reduceMotion || !("IntersectionObserver" in window)) {
+    motionItems.forEach((item) => item.classList.add("is-in-view"));
+  } else {
+    const observer = new IntersectionObserver((entries, activeObserver) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-in-view");
+          activeObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14, rootMargin: "0px 0px -35px 0px" });
+
+    motionItems.forEach((item) => observer.observe(item));
+  }
+</script>
