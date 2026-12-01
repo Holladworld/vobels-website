@@ -1,96 +1,42 @@
-import type { APIRoute } from 'astro';
-import { env } from "cloudflare:workers";
+import type { APIRoute } from "astro";
 
+// Backward-compatible endpoint: all contact submissions now use the isolated
+// Vobels enquiry pipeline instead of the legacy shared Apps Script webhook.
 export const POST: APIRoute = async ({ request }) => {
   try {
-    const body = await request.json();
-    const { name, email, phone, message } = body;
-
-    // Validate required fields
-    if (!name || !email || !message) {
-      return new Response(JSON.stringify({
-        success: false,
-        error: "Name, email, and message are required"
-      }), {
-        status: 400,
-        headers: {
-          'Content-Type': 'application/json'
-        }
-      });
-    }
-
-    // GET ENV VARIABLE FROM CLOUDFLARE
-    const sheetUrl = env.GOOGLE_SHEET_URL;
-
-    if (!sheetUrl) {
-      console.error("GOOGLE_SHEET_URL is missing");
-
-      return new Response(JSON.stringify({
-        success: false,
-        error: "Server configuration error"
-      }), {
-        status: 500,
-        headers: {
-          'Content-Type': 'application/json'
-        }
-      });
-    }
-
-    // SEND TO GOOGLE SHEET
-    const response = await fetch(sheetUrl, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json'
-      },
+    const body = await request.json() as Record<string, unknown>;
+    const response = await fetch(new URL("/api/enquiries", request.url), {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        action: "SEND_CONTACT_EMAIL",
-        payload: {
-          name,
-          email,
-          phone: phone || "Not provided",
-          message,
-          timestamp: new Date().toISOString()
-        }
-      })
+        kind: "contact",
+        service: "General contact",
+        name: body.name,
+        email: body.email,
+        phone: body.phone,
+        message: body.message,
+        fields: {
+          name: body.name,
+          email: body.email,
+          phone: body.phone,
+          message: body.message,
+        },
+        pageUrl: typeof body.pageUrl === "string" ? body.pageUrl : "",
+      }),
     });
-
-    const rawText = await response.text();
-
-    console.log("RAW RESPONSE:", rawText);
-
-    let result;
-
-    try {
-      result = JSON.parse(rawText);
-    } catch (err) {
-      throw new Error(`Invalid JSON response: ${rawText}`);
-    }
-
-    if (!result.success) {
-      throw new Error(result.error || "Failed to send");
-    }
-
-    return new Response(JSON.stringify({
-      success: true
-    }), {
-      status: 200,
-      headers: {
-        'Content-Type': 'application/json'
-      }
+    const result = await response.text();
+    return new Response(result, {
+      status: response.status,
+      headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" },
     });
-
-  } catch (error: any) {
-
-    console.error("SEND CONTACT ERROR:", error);
-
+  } catch (error) {
+    console.error("Contact forwarding failed:", error instanceof Error ? error.message : "Unknown error");
     return new Response(JSON.stringify({
       success: false,
-      error: error.message || "Something went wrong"
+      error: "Unable to save your message. Please try again.",
     }), {
       status: 500,
-      headers: {
-        'Content-Type': 'application/json'
-      }
+      headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" },
     });
   }
 };
