@@ -1,8 +1,9 @@
 ---
 import Button from "./ui/button.astro";
+import EnquiryFormHandler from "@/components/enquiry-form-handler.astro";
 ---
 
-<form id="contact-form" class="needs-validation" novalidate>
+<form id="contact-form" class="needs-validation" data-vobels-enquiry="contact" data-service="General contact">
   <div class="mb-5">
     <input
       type="text"
@@ -56,8 +57,8 @@ import Button from "./ui/button.astro";
   </div>
   
   <Button type="submit" size="lg" block>Send Message</Button>
-  <div id="result" class="mt-3 text-center"></div>
 </form>
+<EnquiryFormHandler />
 
 <style>
   .invalid-feedback,
@@ -79,60 +80,3 @@ import Button from "./ui/button.astro";
   }
 </style>
 
-<script is:inline>
-  const form = document.getElementById("contact-form");
-  const result = document.getElementById("result");
-
-  form.addEventListener("submit", async function (e) {
-    e.preventDefault();
-    form.classList.add("was-validated");
-    
-    if (!form.checkValidity()) {
-      form.querySelectorAll(":invalid")[0].focus();
-      return;
-    }
-    
-    const name = document.getElementById("full-name").value;
-    const email = document.getElementById("email-address").value;
-    const phone = document.querySelector("input[name='phone']")?.value || "";
-    const message = document.querySelector("textarea[name='message']").value;
-    
-    result.innerHTML = "Sending...";
-    result.classList.add("text-blue-500");
-    
-    try {
-      const response = await fetch('/api/send-contact', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          name: name,
-          email: email,
-          phone: phone,
-          message: message
-        })
-      });
-      
-      if (response.ok) {
-        result.classList.remove("text-blue-500");
-        result.classList.add("text-green-500");
-        result.innerHTML = "✅ Message sent! We'll get back to you soon.";
-        form.reset();
-        form.classList.remove("was-validated");
-        
-        setTimeout(() => {
-          result.style.display = "none";
-          result.innerHTML = "";
-        }, 5000);
-      } else {
-        throw new Error("Failed to send");
-      }
-    } catch (error) {
-      console.error("Error:", error);
-      result.classList.remove("text-blue-500");
-      result.classList.add("text-red-500");
-      result.innerHTML = "❌ Something went wrong. Please email us directly at vobels.co@gmail.com";
-    }
-  });
-</script>
