@@ -652,7 +652,7 @@ body.vobels-site .vobels-wordmark span {
 
 /* Final alignment pass: centre labels consistently in every button-like control.
    Plain text links remain inline and are not affected. */
-.vobels-site main :is(button, input[type="submit"], input[type="button"], .vobels-button, a.btn, a.button, a[class*="bg-"][class*="px-"], a[class*="border"][class*="px-"]) {
+.vobels-site main :is(button, input[type="submit"], input[type="button"], .vobels-button, a.btn, a.button, a[class*="bg-"][class*="px-"], a[class*="border"][class*="px-"], a[class*="text-center"][class*="py-"]) {
   box-sizing: border-box;
   display: inline-flex !important;
   align-items: center !important;
