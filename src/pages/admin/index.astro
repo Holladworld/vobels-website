@@ -4,7 +4,7 @@ import AdminLayout from "../../layouts/AdminLayout.astro";
 let stats = { revenue: 0, transactions: 0, customers: 0 };
 
 try {
-  const res = await fetch(new URL("/api/v1/admin/stats", Astro.url));
+  const res = await fetch(new URL("/api/v1/admin/stats", Astro.url), { headers: { cookie: Astro.request.headers.get("cookie") || "" } });
   stats = await res.json();
 } catch (error) {
   console.error("Failed to fetch stats:", error);
