@@ -7,7 +7,7 @@ compatibility_flags = ["nodejs_compat"]
 # Cloudflare D1 database used for persistent blog content and rate limits.
 [[d1_databases]]
 binding = "VOBELS_DB"
-database_name = "vobels-website-data"
+database_name = "Vobels-website-data"
 database_id = "ae2e5e13-7ea3-450e-a704-ee577f02189b"
 [observability.logs]
 enabled = true
