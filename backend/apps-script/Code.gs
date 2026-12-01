@@ -78,13 +78,20 @@ function doPost(request) {
 }
 
 function doGet(e) {
-  const action = e.parameter.action;
+  // Protect financial and customer data. The website's server-side admin
+  // endpoints provide this token; it is never exposed to browser JavaScript.
+  const expectedSecret = PropertiesService.getScriptProperties().getProperty("VOBELS_ENQUIRY_SECRET");
+  const suppliedSecret = String((e && e.parameter && e.parameter.token) || "");
+  if (!expectedSecret || !constantTimeEquals(suppliedSecret, expectedSecret)) {
+    return json({ success: false, error: "Unauthorized" });
+  }
 
+  const action = e.parameter.action;
   if (action === "transactions") return getTransactions();
   if (action === "stats") return getStats();
   if (action === "customers") return getCustomers();
 
-  return json({ message: "Invalid action" });
+  return json({ success: false, error: "Invalid action" });
 }
 
 // ==========================
