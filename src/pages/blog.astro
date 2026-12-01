@@ -10,62 +10,94 @@ const allPosts = (await getAllPosts()).filter((post) => !post.draft);
 
 <Layout title="Journal | Vobels" description="Ideas, practical guidance and perspectives on business, technology and growth.">
   <div class="vobels-journal">
-  <Container>
-    <header class="vobels-journal__hero">
-      <p class="vobels-eyebrow"><span></span> The Vobels Journal</p>
-      <h1>Ideas for building<br /><em>what comes next.</em></h1>
-      <p class="vobels-journal__intro">Perspectives on business, technology, systems and the decisions that help organisations move forward.</p>
-    </header>
-      <Sectionhead>
-        <Fragment slot="title">
-          <span class="text-black">Vobels Journal</span>
-        </Fragment>
-        
-        <Fragment slot="desc">
-          Insights on engineering, business systems, and luxury market expansion.
-        </Fragment>
-      </Sectionhead>
-    </div>
+    <Container>
+      <header class="vobels-journal__hero">
+        <p class="vobels-eyebrow"><span></span> The Vobels Journal</p>
+        <div class="vobels-journal__hero-grid">
+          <h1>Ideas for building <em>what comes next.</em></h1>
+          <p class="vobels-journal__intro">Practical perspectives on business, technology and the decisions that help organisations move forward.</p>
+        </div>
+        <div class="vobels-journal__rule"><span>THOUGHTS / IDEAS / PRACTICAL GUIDANCE</span><span>{allPosts.length} {allPosts.length === 1 ? "ARTICLE" : "ARTICLES"}</span></div>
+      </header>
 
-    <main class="vobels-journal__main">
-      <div class="vobels-journal__grid">
+      <section class="vobels-journal__main" aria-label="Latest articles">
         {allPosts.length === 0 ? (
           <p class="vobels-journal__empty">New articles are on the way. Please check back soon.</p>
         ) : (
-          allPosts.map((post) => (
-            <article class="vobels-journal__card">
-
-              <a href={`/blog/${post.slug}`}>
-                <img 
-                  src={post.coverImage} 
-                  alt={post.title}
-                  class="vobels-journal__image"
-                  loading="lazy"
-                />
-              </a>
-
-              <h2>
-                <a href={`/blog/${post.slug}`}>
-                  {post.title}
+          <>
+            {allPosts[0] && (
+              <article class="vobels-journal__featured">
+                <a class="vobels-journal__featured-image" href={`/blog/${allPosts[0].slug}`}>
+                  <img src={allPosts[0].coverImage} alt={allPosts[0].title} loading="lazy" />
                 </a>
-              </h2>
-
-              <p class="vobels-journal__meta">
-                {post.author} • {new Date(post.publishDate).toDateString()}
-              </p>
-              
-              <p class="vobels-journal__excerpt">
-                {post.snippet}
-              </p>
-
-            </article>
-          ))
+                <div class="vobels-journal__featured-copy">
+                  <span class="vobels-journal__kicker">LATEST ARTICLE / {allPosts[0].category || "VOBELS JOURNAL"}</span>
+                  <h2><a href={`/blog/${allPosts[0].slug}`}>{allPosts[0].title}</a></h2>
+                  <p class="vobels-journal__meta">{allPosts[0].author} · {new Date(allPosts[0].publishDate).toDateString()}</p>
+                  <p class="vobels-journal__excerpt">{allPosts[0].snippet}</p>
+                  <a class="vobels-journal__read" href={`/blog/${allPosts[0].slug}`}>Read article</a>
+                </div>
+              </article>
+            )}
+            {allPosts.length > 1 && (
+              <div class="vobels-journal__section-head"><h2>More from the journal</h2><span>EXPLORE OUR THINKING</span></div>
+            )}
+            <div class="vobels-journal__grid">
+              {allPosts.slice(1).map((post) => (
+                <article class="vobels-journal__card">
+                  <a class="vobels-journal__card-image" href={`/blog/${post.slug}`}>
+                    <img src={post.coverImage} alt={post.title} loading="lazy" />
+                  </a>
+                  <div class="vobels-journal__card-copy">
+                    <span class="vobels-journal__kicker">{post.category || "VOBELS JOURNAL"}</span>
+                    <h3><a href={`/blog/${post.slug}`}>{post.title}</a></h3>
+                    <p class="vobels-journal__meta">{post.author} · {new Date(post.publishDate).toDateString()}</p>
+                    <p class="vobels-journal__excerpt">{post.snippet}</p>
+                    <a class="vobels-journal__read" href={`/blog/${post.slug}`}>Read article</a>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </>
         )}
-      </div>
-    </main>
-  </Container>
+      </section>
+    </Container>
   </div>
 </Layout>
+
+<style>
+  .vobels-journal { width:100%; padding:clamp(44px,7vw,88px) 0 clamp(72px,9vw,112px); }
+  .vobels-journal__hero { padding-bottom:clamp(34px,5vw,60px); }
+  .vobels-journal__hero-grid { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(240px,.65fr); align-items:end; gap:clamp(28px,6vw,90px); margin-top:24px; }
+  .vobels-journal__hero h1 { max-width:760px; margin:0; color:#000; font:700 clamp(2.45rem,5.5vw,4.7rem)/1.04 var(--font-display); letter-spacing:-.055em; }
+  .vobels-journal__hero h1 em { color:#5D2A86; font-style:normal; }
+  .vobels-journal__intro { max-width:390px; margin:0 0 6px; color:#555; font:400 clamp(14px,1.25vw,16px)/1.8 var(--font-sans); }
+  .vobels-journal__rule { display:flex; justify-content:space-between; gap:16px; margin-top:clamp(34px,5vw,58px); padding:14px 0; border-top:1px solid #e5e5e5; border-bottom:1px solid #e5e5e5; color:#555; font:700 9px/1.5 var(--font-sans); letter-spacing:.12em; }
+  .vobels-journal__featured { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr); gap:clamp(24px,4vw,54px); align-items:center; padding:clamp(28px,4vw,48px) 0; border-bottom:1px solid #e5e5e5; }
+  .vobels-journal__featured-image,.vobels-journal__card-image { display:block; min-width:0; overflow:hidden; background:#f5f5f5; }
+  .vobels-journal__featured-image img { display:block; width:100%; aspect-ratio:16/10; object-fit:cover; transition:transform .5s ease; }
+  .vobels-journal__featured-image:hover img,.vobels-journal__card-image:hover img { transform:scale(1.025); }
+  .vobels-journal__featured-copy { min-width:0; }
+  .vobels-journal__kicker { color:#5D2A86; font:700 9px/1.5 var(--font-sans); letter-spacing:.14em; text-transform:uppercase; }
+  .vobels-journal__featured h2 { margin:16px 0 0; color:#000; font:700 clamp(1.8rem,3vw,2.8rem)/1.12 var(--font-display); letter-spacing:-.045em; }
+  .vobels-journal__featured h2 a,.vobels-journal__card h3 a { color:inherit; text-decoration:none; }
+  .vobels-journal__meta { margin:12px 0 0; color:#555; font:500 10px/1.6 var(--font-sans); }
+  .vobels-journal__excerpt { display:-webkit-box; overflow:hidden; -webkit-line-clamp:3; -webkit-box-orient:vertical; margin:16px 0 0; color:#555; font:400 13px/1.75 var(--font-sans); }
+  .vobels-journal__read { display:inline-flex; align-items:center; min-height:42px; margin-top:18px; padding:0 16px; border:1px solid #5D2A86; color:#5D2A86; font:700 11px/1.2 var(--font-sans); text-decoration:none; }
+  .vobels-journal__read:hover { background:#5D2A86; color:#fff; }
+  .vobels-journal__section-head { display:flex; justify-content:space-between; align-items:baseline; gap:18px; margin:clamp(42px,6vw,68px) 0 24px; }
+  .vobels-journal__section-head h2 { margin:0; color:#000; font:700 clamp(1.5rem,2.5vw,2rem)/1.2 var(--font-display); }
+  .vobels-journal__section-head span { color:#555; font:700 9px/1.5 var(--font-sans); letter-spacing:.12em; }
+  .vobels-journal__grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:34px 24px; }
+  .vobels-journal__card { min-width:0; border-bottom:1px solid #e5e5e5; padding-bottom:22px; }
+  .vobels-journal__card-image img { display:block; width:100%; aspect-ratio:16/10; object-fit:cover; transition:transform .5s ease; }
+  .vobels-journal__card-copy { padding-top:17px; min-width:0; }
+  .vobels-journal__card h3 { margin:10px 0 0; color:#000; font:700 clamp(1.2rem,1.8vw,1.5rem)/1.2 var(--font-display); letter-spacing:-.035em; }
+  .vobels-journal__card .vobels-journal__excerpt { -webkit-line-clamp:3; }
+  .vobels-journal__empty { padding:36px 0; color:#555; }
+  @media(max-width:800px) { .vobels-journal__hero-grid,.vobels-journal__featured { grid-template-columns:1fr; } .vobels-journal__intro { max-width:560px; } .vobels-journal__featured-copy { max-width:620px; } .vobels-journal__grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media(max-width:560px) { .vobels-journal__hero h1 { font-size:clamp(2.35rem,10vw,3.5rem); } .vobels-journal__rule { font-size:8px; } .vobels-journal__grid { grid-template-columns:1fr; gap:28px; } .vobels-journal__section-head { align-items:flex-start; flex-direction:column; } }
+</style>
 <style>
   .vobels-journal { padding:clamp(42px,7vw,86px) 0 100px; }
   .vobels-journal__hero { max-width:850px; padding:0 0 clamp(42px,6vw,70px); }
