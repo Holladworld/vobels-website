@@ -1,46 +1,31 @@
 ---
 const slides = [
   {
-    kicker: "BUSINESS REGISTRATION",
     title: "Register your CAC.",
-    description: "Start your business on a proper legal footing.",
-    action: "Explore registration",
     href: "/service/formation",
     image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1600&q=80",
     alt: "Business documents on a desk"
   },
   {
-    kicker: "WEBSITE MANAGEMENT",
     title: "Let us manage your website.",
-    description: "Maintenance, hosting, business email, security and recovery.",
-    action: "Manage your website",
     href: "https://hostsuite.vobels.com.ng",
     image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1600&q=80",
     alt: "Website development workspace"
   },
   {
-    kicker: "DOMAINS & HOSTING",
-    title: "Time to renew your domain?",
-    description: "Keep your website and business email connected.",
-    action: "Get domain support",
+    title: "Renew your domain on time.",
     href: "https://hostsuite.vobels.com.ng",
     image: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1600&q=80",
     alt: "Team working with digital tools"
   },
   {
-    kicker: "BUSINESS OPERATIONS",
-    title: "Keep your compliance in order.",
-    description: "Track annual returns, tax, licences and important documents.",
-    action: "Explore business operations",
+    title: "Keep your business compliance in order.",
     href: "https://bizos-suite.pages.dev",
     image: "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1600&q=80",
     alt: "Business paperwork being reviewed"
   },
   {
-    kicker: "BRANDING & GROWTH",
-    title: "Build a business people remember.",
-    description: "Get support with your brand, systems, technology and growth.",
-    action: "See all services",
+    title: "Build a brand people remember.",
     href: "/services",
     image: "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1600&q=80",
     alt: "Colleagues planning a business"
@@ -48,64 +33,78 @@ const slides = [
 ];
 ---
 
-<section class="vobels-banner" aria-label="Vobels services">
-  <div class="vobels-banner__top">
-    <span>THE VOBELS APPROACH</span>
-    <span>BUILD / MANAGE / SCALE</span>
-  </div>
+<section class="vobels-banner" aria-label="Explore Vobels services">
   <div class="vobels-banner__slides" id="vobels-banner-slides">
     {slides.map((slide, index) => (
-      <article class:list={["vobels-banner__slide", index === 0 && "is-active"]} aria-hidden={index === 0 ? "false" : "true"} style={`--banner-image: url("${slide.image}")`}>
+      <a
+        class:list={["vobels-banner__slide", index === 0 && "is-active"]}
+        href={slide.href}
+        aria-hidden={index === 0 ? "false" : "true"}
+        tabindex={index === 0 ? 0 : -1}
+        style={`--banner-image: url("${slide.image}")`}
+      >
         <img class="vobels-banner__image" src={slide.image} alt="" aria-hidden="true" loading={index === 0 ? "eager" : "lazy"} decoding="async" />
-        <div class="vobels-banner__copy">
-          <span class="vobels-banner__kicker">{slide.kicker}</span>
-          <h2>{slide.title}</h2>
-          <p>{slide.description}</p>
-        </div>
-        <a class="vobels-banner__action" href={slide.href}>{slide.action} <span aria-hidden="true">↗</span></a>
-      </article>
+        <h2>{slide.title}</h2>
+        <span class="vobels-banner__arrow" aria-hidden="true">↗</span>
+      </a>
     ))}
-  </div>
-  <div class="vobels-banner__controls">
-    <div class="vobels-banner__progress" aria-hidden="true"><span id="vobels-banner-progress"></span></div>
-    <div class="vobels-banner__navigation">
-      <button type="button" id="vobels-banner-prev" aria-label="Previous banner message">←</button>
-      <button type="button" id="vobels-banner-next" aria-label="Next banner message">→</button>
+    <div class="vobels-banner__navigation" aria-label="Banner controls">
+      <button type="button" id="vobels-banner-prev" aria-label="Previous message">←</button>
+      <button type="button" id="vobels-banner-next" aria-label="Next message">→</button>
     </div>
   </div>
 </section>
 
 <style>
-  .vobels-banner { margin:0 0 clamp(58px,7vw,88px); padding:14px 18px 12px; background:#21191f; color:#fff; }
-  .vobels-banner__top { display:flex; justify-content:space-between; gap:12px; color:rgba(255,255,255,.62); font:700 8px/1.4 var(--font-sans); letter-spacing:.15em; }
-  .vobels-banner__slides { position:relative; min-height:150px; margin-top:9px; }
-  .vobels-banner__slide { position:absolute; inset:0; display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:20px; min-height:150px; overflow:hidden; padding:22px clamp(20px,3.5vw,38px); background-image:var(--banner-image); background-position:center 48%; background-size:cover; opacity:0; visibility:hidden; transform:translateY(4px); transition:opacity .35s ease,transform .35s ease,visibility .35s; }
-  .vobels-banner__slide::after { position:absolute; inset:0; z-index:0; content:""; background:linear-gradient(90deg,rgba(20,14,23,.91),rgba(20,14,23,.72) 58%,rgba(20,14,23,.42)); pointer-events:none; }
-  .vobels-banner__slide.is-active { position:relative; opacity:1; visibility:visible; transform:translateY(0); }
-  .vobels-banner__image { display:none; }
-  .vobels-banner__copy { position:relative; z-index:1; max-width:680px; }
-  .vobels-banner__kicker { color:#dfc8f0; font:700 8px/1.4 var(--font-sans); letter-spacing:.15em; }
-  .vobels-banner__slide h2 { margin:7px 0 0; color:#fff; font:650 clamp(1.45rem,2.8vw,2.25rem)/1.08 var(--font-display); letter-spacing:-.045em; }
-  .vobels-banner__slide p { margin:6px 0 0; color:rgba(255,255,255,.8); font-size:12px; line-height:1.5; }
-  .vobels-banner__action { position:relative; z-index:1; display:inline-flex; align-items:center; gap:12px; flex-shrink:0; padding:11px 13px; border:1px solid rgba(255,255,255,.65); color:#fff; font:700 10px/1.2 var(--font-sans); text-decoration:none; white-space:nowrap; }
-  .vobels-banner__action:hover { border-color:#dfc8f0; color:#dfc8f0; }
-  .vobels-banner__controls { display:flex; align-items:center; justify-content:space-between; gap:14px; padding-top:9px; }
-  .vobels-banner__progress { width:100%; height:2px; overflow:hidden; background:rgba(255,255,255,.2); }
-  .vobels-banner__progress span { display:block; width:0; height:100%; background:#d7b8ed; transition:width .12s linear; }
-  .vobels-banner__navigation { display:flex; gap:5px; }
-  .vobels-banner__navigation button { display:flex; width:27px; min-width:27px; min-height:27px; height:27px; align-items:center; justify-content:center; border:1px solid rgba(255,255,255,.42); background:transparent; color:#fff; font-size:12px; cursor:pointer; }
-  .vobels-banner__navigation button:hover { border-color:#dfc8f0; color:#dfc8f0; }
-  @media(max-width:640px) {
-    .vobels-banner { margin-left:-20px; margin-right:-20px; padding:13px 14px 11px; }
-    .vobels-banner__slides,.vobels-banner__slide { min-height:142px; }
-    .vobels-banner__slide { grid-template-columns:1fr; align-content:center; gap:11px; padding:18px; }
-    .vobels-banner__slide::after { background:rgba(20,14,23,.76); }
-    .vobels-banner__slide h2 { font-size:clamp(1.5rem,7vw,2rem); }
-    .vobels-banner__slide p { max-width:330px; font-size:11px; }
-    .vobels-banner__action { justify-self:start; padding:8px 10px; font-size:9px; }
-    .vobels-banner__top { font-size:7px; }
+  .vobels-banner { margin:0 0 clamp(58px,7vw,88px); color:#fff; }
+  .vobels-banner__slides { position:relative; min-height:112px; }
+  .vobels-banner__slide {
+    position:absolute; inset:0; display:flex; align-items:center; gap:20px;
+    min-height:112px; overflow:hidden; padding:20px clamp(22px,4vw,44px);
+    background-image:var(--banner-image); background-position:center 48%; background-size:cover;
+    color:#fff; text-decoration:none; opacity:0; visibility:hidden;
+    transition:opacity .28s ease,visibility .28s;
   }
-  @media(prefers-reduced-motion:reduce) { .vobels-banner__slide { transition:none; transform:none; } }
+  .vobels-banner__slide::after {
+    position:absolute; inset:0; z-index:0; content:"";
+    background:linear-gradient(90deg,rgba(20,14,23,.86),rgba(20,14,23,.52) 72%,rgba(20,14,23,.35));
+    pointer-events:none;
+  }
+  .vobels-banner__slide.is-active { position:relative; opacity:1; visibility:visible; }
+  .vobels-banner__image { display:none; }
+  .vobels-banner__slide h2 {
+    position:relative; z-index:1; max-width:850px; margin:0;
+    color:#fff; font:650 clamp(1.35rem,2.7vw,2rem)/1.12 var(--font-display);
+    letter-spacing:-.04em;
+  }
+  .vobels-banner__arrow {
+    position:relative; z-index:1; display:inline-flex; align-items:center; justify-content:center;
+    flex:0 0 30px; width:30px; height:30px; margin-left:auto;
+    border:1px solid rgba(255,255,255,.65); border-radius:50%; font-size:14px;
+  }
+  .vobels-banner__navigation {
+    position:absolute; z-index:2; right:14px; bottom:12px; display:flex; gap:5px;
+  }
+  .vobels-banner__navigation button {
+    display:flex; width:25px; min-width:25px; min-height:25px; height:25px;
+    align-items:center; justify-content:center; border:1px solid rgba(255,255,255,.55);
+    background:rgba(20,14,23,.3); color:#fff; font-size:11px; cursor:pointer;
+  }
+  .vobels-banner__navigation button:hover { border-color:#dfc8f0; color:#dfc8f0; }
+  .vobels-banner__slide:focus-visible,.vobels-banner__navigation button:focus-visible {
+    outline:2px solid #dfc8f0; outline-offset:3px;
+  }
+  @media(max-width:640px) {
+    .vobels-banner { margin-left:-20px; margin-right:-20px; }
+    .vobels-banner__slides,.vobels-banner__slide { min-height:96px; }
+    .vobels-banner__slide { padding:18px 20px; gap:12px; }
+    .vobels-banner__slide::after { background:rgba(20,14,23,.68); }
+    .vobels-banner__slide h2 { max-width:calc(100% - 68px); font-size:clamp(1.25rem,6vw,1.65rem); }
+    .vobels-banner__arrow { width:26px; height:26px; flex-basis:26px; }
+    .vobels-banner__navigation { right:8px; bottom:7px; }
+    .vobels-banner__navigation button { width:22px; min-width:22px; min-height:22px; height:22px; }
+  }
+  @media(prefers-reduced-motion:reduce) { .vobels-banner__slide { transition:none; } }
 </style>
 
 <script>
@@ -113,12 +112,10 @@ const slides = [
   if (root && !root.hasAttribute("data-initialized")) {
     root.setAttribute("data-initialized", "true");
     const slides = Array.from(root.querySelectorAll(".vobels-banner__slide"));
-    const progress = root.querySelector("#vobels-banner-progress");
     const previous = root.querySelector("#vobels-banner-prev");
     const next = root.querySelector("#vobels-banner-next");
-    const duration = 6500;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let active = 0;
-    let started = Date.now();
     let timer;
 
     const show = (index) => {
@@ -127,19 +124,23 @@ const slides = [
         const selected = i === active;
         slide.classList.toggle("is-active", selected);
         slide.setAttribute("aria-hidden", selected ? "false" : "true");
+        slide.setAttribute("tabindex", selected ? "0" : "-1");
       });
-      started = Date.now();
-      if (progress) progress.style.width = "0%";
     };
-    const tick = () => {
-      const elapsed = Date.now() - started;
-      if (progress) progress.style.width = `${Math.min(100, (elapsed / duration) * 100)}%`;
-      if (elapsed >= duration) show(active + 1);
+    const stop = () => window.clearInterval(timer);
+    const start = () => {
+      stop();
+      if (!reducedMotion) timer = window.setInterval(() => show(active + 1), 3000);
     };
-    previous?.addEventListener("click", () => show(active - 1));
-    next?.addEventListener("click", () => show(active + 1));
-    timer = window.setInterval(tick, 100);
-    root.addEventListener("mouseenter", () => window.clearInterval(timer));
-    root.addEventListener("mouseleave", () => { started = Date.now(); timer = window.setInterval(tick, 100); });
+
+    previous?.addEventListener("click", () => { show(active - 1); start(); });
+    next?.addEventListener("click", () => { show(active + 1); start(); });
+    root.addEventListener("mouseenter", stop);
+    root.addEventListener("mouseleave", start);
+    root.addEventListener("focusin", stop);
+    root.addEventListener("focusout", (event) => {
+      if (!root.contains(event.relatedTarget)) start();
+    });
+    start();
   }
 </script>
