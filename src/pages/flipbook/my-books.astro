@@ -10,7 +10,7 @@ import { Icon } from "astro-icon/components";
       <!-- Header -->
       <div class="text-center mb-8">
         <div class="flex items-center justify-between mb-4">
-          <a href="/flipbook/create" class="text-black hover:underline text-sm">← Back to Create</a>
+          <a href="/flipbook/create" class="text-black hover:underline text-sm"> Back to Create</a>
           <h1 class="text-3xl md:text-4xl font-bold text-black">My Flipbooks</h1>
           <div style="width: 80px;"></div>
         </div>
@@ -53,14 +53,14 @@ import { Icon } from "astro-icon/components";
         <Icon name="bx:book-open" class="w-16 h-16 text-zinc-300 mx-auto mb-4" />
         <h3 class="font-bold text-black text-lg mb-2">No flipbooks yet</h3>
         <p class="text-zinc-500 mb-4">You haven't created any flipbooks yet.</p>
-        <a href="/flipbook/create" class="bg-black text-white px-6 py-2 rounded-lg inline-block hover:bg-zinc-800">Create Your First Flipbook →</a>
+        <a href="/flipbook/create" class="bg-black text-white px-6 py-2 rounded-lg inline-block hover:bg-zinc-800">Create Your First Flipbook </a>
       </div>
 
       <!-- Info Note -->
       <div class="mt-8 bg-zinc-50 rounded-lg p-4 text-center text-s text-zinc-500">
         <p>Free: 3 flipbooks • 3-day expiry • Watermarked</p>
         <p class="mt-1">Premium: Unlimited • No watermark • Permanent storage</p>
-        <a href="/flipbook/pricing" class="text-black font-medium underline mt-2 inline-block">Upgrade to Premium →</a>
+        <a href="/flipbook/pricing" class="text-black font-medium underline mt-2 inline-block">Upgrade to Premium </a>
       </div>
     </div>
   </Container>
@@ -198,7 +198,7 @@ import { Icon } from "astro-icon/components";
                   </div>
                 </div>
                 <div class="flex gap-2 flex-shrink-0">
-                  <a href="/flipbook/view?id=${book.id}" target="_blank" class="bg-black text-white px-3 py-1.5 rounded-lg text-sm hover:bg-zinc-800 transition-all whitespace-nowrap">Read →</a>
+                  <a href="/flipbook/view?id=${book.id}" target="_blank" class="bg-black text-white px-3 py-1.5 rounded-lg text-sm hover:bg-zinc-800 transition-all whitespace-nowrap">Read </a>
                   <button onclick="copyBookLink('${window.location.origin}/flipbook/view?id=${book.id}')" class="bg-zinc-200 text-black px-3 py-1.5 rounded-lg text-sm hover:bg-zinc-300 transition-all whitespace-nowrap">Copy Link</button>
                 </div>
               </div>

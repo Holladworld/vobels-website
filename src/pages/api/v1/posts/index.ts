@@ -1,85 +1,30 @@
-import { posts, saveApiPostsToFile, initializePosts } from "@/lib/posts-store";
+import type { APIRoute } from "astro";
+import { createApiPost, getAllPosts } from "@/lib/posts-store";
 
-export async function GET() {
-  await initializePosts();
-  
-  const publishedPosts = posts.filter(p => !p.draft);
-  
-  return new Response(JSON.stringify({ posts: publishedPosts }), {
-    headers: { "Content-Type": "application/json" }
-  });
-}
+const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), {
+  status,
+  headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" },
+});
 
-export async function POST({ request }) {
+export const GET: APIRoute = async () => {
   try {
-    const body = await request.json();
-    
-    console.log("📝 Received POST data:", body);
-
-    // Validate required fields
-    if (!body.title || !body.title.trim()) {
-      return new Response(JSON.stringify({ error: "Title is required" }), { 
-        status: 400,
-        headers: { "Content-Type": "application/json" }
-      });
-    }
-
-    if (!body.content || !body.content.trim()) {
-      return new Response(JSON.stringify({ error: "Content is required" }), { 
-        status: 400,
-        headers: { "Content-Type": "application/json" }
-      });
-    }
-
-    // Generate clean slug
-    const slug = body.title
-      .toLowerCase()
-      .replace(/[^\w\s-]/g, '')
-      .replace(/\s+/g, '-')
-      .replace(/-+/g, '-')
-      .replace(/^-|-$/g, '');
-
-    // Create sanitized snippet
-    const cleanSnippet = body.content
-      .replace(/<[^>]*>/g, '')
-      .replace(/\s+/g, ' ')
-      .slice(0, 160)
-      .trim();
-
-    const newPost = {
-      id: Date.now(),
-      title: body.title.trim(),
-      slug: slug,
-      content: body.content,
-      author: body.author?.trim() || "Admin",
-      category: body.category?.trim() || "General",
-      coverImage: body.coverImage?.trim() || "/default-cover.jpg",
-      publishDate: new Date().toISOString(),
-      snippet: cleanSnippet || body.title,
-      tags: body.tags || [],
-      draft: false,
-      source: 'api'
-    };
-
-    console.log("✅ Created new post:", { id: newPost.id, title: newPost.title, slug: newPost.slug });
-
-    // Add to posts array
-    posts.push(newPost);
-    
-    // Save ONLY API posts to file (not content posts)
-    const apiPosts = posts.filter(p => p.source === 'api');
-    saveApiPostsToFile(apiPosts);
-
-    return new Response(JSON.stringify({ success: true, post: newPost }), {
-      status: 201,
-      headers: { "Content-Type": "application/json" }
-    });
-    
+    const posts = await getAllPosts();
+    return json({ posts: posts.filter((post) => !post.draft) });
   } catch (error) {
-    console.error(" Error creating post:", error);
-    return new Response(JSON.stringify({ error: error.message }), { 
-      status: 500,
-      headers: { "Content-Type": "application/json" }
-    });
+    console.error("Blog list failed:", error);
+    return json({ error: "Blog storage is temporarily unavailable." }, 503);
   }
-}
+};
+
+export const POST: APIRoute = async ({ request }) => {
+  try {
+    const body = await request.json() as Record<string, unknown>;
+    const post = await createApiPost(body);
+    return json({ success: true, post }, 201);
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "Unable to create post.";
+    const status = message.includes("required") || message.includes("slug") ? 400 : 503;
+    console.error("Blog post creation failed:", message);
+    return json({ success: false, error: status === 400 ? message : "Blog storage is temporarily unavailable." }, status);
+  }
+};

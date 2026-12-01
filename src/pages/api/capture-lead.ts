@@ -1,76 +1,69 @@
-import type { APIRoute } from 'astro';
+import type { APIRoute } from "astro";
 import { env } from "cloudflare:workers";
+import { enforceRateLimit, readJsonBodyLimited } from "@/lib/rate-limit";
+
+const json = (body: Record<string, unknown>, status = 200) =>
+  new Response(JSON.stringify(body), {
+    status,
+    headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" },
+  });
 
 export const POST: APIRoute = async ({ request }) => {
   try {
-    const body = await request.json();
-
-    // GET ENV VARIABLE FROM CLOUDFLARE
-    const sheetUrl = env.GOOGLE_SHEET_URL;
-
-    console.log("SHEET URL EXISTS:", !!sheetUrl);
-
-    if (!sheetUrl) {
-      throw new Error("GOOGLE_SHEET_URL environment variable is missing");
+    if (!(request.headers.get("content-type") || "").toLowerCase().includes("application/json")) {
+      return json({ success: false, error: "Unsupported submission format." }, 415);
     }
-
-    // SEND DATA TO GOOGLE SHEETS
-    const response = await fetch(sheetUrl, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({
-        action: "SAVE_LEAD",
-        payload: {
-          email: body.email,
-          businessType: body.businessType || "Not specified",
-          shareCapital: body.shareCapital || "Not specified",
-          source: body.source || "growth_popup",
-          timestamp: new Date().toISOString()
-        }
-      })
-    });
-
-    console.log("STATUS:", response.status);
-
-    const rawText = await response.text();
-
-    console.log("RAW RESPONSE:", rawText);
-
-    let result;
-
-    try {
-      result = JSON.parse(rawText);
-    } catch (e) {
-      throw new Error(`Invalid JSON response: ${rawText}`);
-    }
-
-    if (result.success) {
-      return new Response(JSON.stringify({
-        success: true
-      }), {
-        status: 200,
-        headers: {
-          'Content-Type': 'application/json'
-        }
+    const body = await readJsonBodyLimited(request, 5000);
+    const rateDb = (env as unknown as { VOBELS_DB?: any }).VOBELS_DB;
+    if (!rateDb) return json({ success: false, error: "Our signup service is temporarily unavailable." }, 503);
+    const rate = await enforceRateLimit(rateDb, "marketing-signup", request.headers.get("cf-connecting-ip") || "unknown", 5, 900);
+    if (!rate.allowed) {
+      return new Response(JSON.stringify({ success: false, error: "Too many signup attempts. Please try again later." }), {
+        status: 429,
+        headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "Retry-After": String(rate.retryAfter) },
       });
     }
+    const email = typeof body.email === "string" ? body.email.trim().toLowerCase().slice(0, 254) : "";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return json({ success: false, error: "Please provide a valid email address." }, 400);
+    }
 
-    throw new Error(result.error || "Failed to save lead");
+    const webhookUrl = env.GOOGLE_SHEET_URL;
+    const secret = env.VOBELS_ENQUIRY_SECRET;
+    if (!webhookUrl || !secret) {
+      return json({ success: false, error: "Our enquiry service is temporarily unavailable." }, 503);
+    }
 
-  } catch (error: any) {
+    if (body.consent !== true) return json({ success: false, error: "Please confirm that you want the requested e-book email." }, 400);
 
-    console.error("CAPTURE LEAD ERROR:", error);
+    const payload = {
+      email,
+      name: typeof body.name === "string" ? body.name.slice(0, 160) : "",
+      source: typeof body.source === "string" ? body.source.slice(0, 120) : "website",
+      consent: true,
+    };
 
-    return new Response(JSON.stringify({
-      success: false,
-      error: error.message || "Failed to save lead"
-    }), {
-      status: 500,
-      headers: {
-        'Content-Type': 'application/json'
-      }
+    const response = await fetch(webhookUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "SUBSCRIBE_MARKETING", token: secret, payload }),
+      redirect: "follow",
     });
+    if (!response.ok) return json({ success: false, error: "We couldn't save your details. Please try again." }, 502);
+
+    const result = await response.json() as { success?: boolean; saved?: boolean; emailStatus?: string };
+    if (result.success !== true || result.saved !== true) {
+      return json({ success: false, error: "We couldn't confirm that your details were saved." }, 502);
+    }
+    return json({ success: true, emailStatus: result.emailStatus || "UNKNOWN" });
+  } catch (error) {
+    if (error instanceof Error && error.message === "BODY_TOO_LARGE") {
+      return json({ success: false, error: "Submission is too large." }, 413);
+    }
+    if (error instanceof SyntaxError || (error instanceof Error && error.message === "INVALID_BODY")) {
+      return json({ success: false, error: "Please submit a valid form." }, 400);
+    }
+    console.error("Campaign lead capture failed:", error instanceof Error ? error.message : "Unknown error");
+    return json({ success: false, error: "Unable to save your details. Please try again." }, 500);
   }
 };

@@ -94,6 +94,7 @@ const packages = [
     isCustom: true
   }
 ];
+import EnquiryFormHandler from "@/components/enquiry-form-handler.astro";
 ---
 
 <Layout title="Foreign Business Registration in Nigeria | Vobels">
@@ -236,7 +237,7 @@ const packages = [
               href={`/service-payment?service=${pkg.id}&amount=${pkg.usdAmount}&currency=USD&name=${encodeURIComponent(pkg.name)}`}
               class="block text-center bg-black text-white py-3 rounded-lg font-medium hover:bg-zinc-800 transition-all"
             >
-              Register Now → ({pkg.price})
+              Register Now ({pkg.price})
             </a>
           </div>
         ))}
@@ -258,7 +259,7 @@ const packages = [
               ))}
             </ul>
             <a href="/contact" class="block text-center bg-black text-white py-3 rounded-lg font-medium hover:bg-zinc-800 transition-all">
-              Request Quote →
+              Request Quote
             </a>
           </div>
         ))}
@@ -313,7 +314,7 @@ const packages = [
         <p class="text-zinc-500 mt-2">Tell us about your international business and we will guide you through the process.</p>
       </div>
 
-      <form action="https://formspree.io/f/YOUR_ID" method="POST" class="space-y-6">
+      <form data-vobels-enquiry="service" data-service="foreign-registration" method="POST" class="space-y-6">
         <div class="grid md:grid-cols-2 gap-6">
           <div>
             <label class="block text-xs font-bold uppercase mb-2">Company Name</label>
@@ -359,7 +360,7 @@ const packages = [
         </div>
 
         <button type="submit" class="w-full bg-black text-white font-bold py-5 rounded-full uppercase tracking-widest text-sm hover:bg-zinc-800 transition-all">
-          Submit Inquiry →
+          Submit Inquiry
         </button>
       </form>
     </div>
@@ -372,8 +373,9 @@ const packages = [
         We provide end-to-end support for foreign companies entering the Nigerian market.
       </p>
       <a href="/contact" class="inline-block bg-white text-black px-8 py-4 rounded-full font-bold hover:bg-zinc-100 transition-all">
-        Talk to Our Team →
+        Talk to Our Team
       </a>
     </div>
   </Container>
+  <EnquiryFormHandler />
 </Layout>

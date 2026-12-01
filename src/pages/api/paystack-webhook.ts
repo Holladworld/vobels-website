@@ -37,9 +37,6 @@ export const POST: APIRoute = async ({ request }) => {
       const payload = {
         action: "SAVE_TRANSACTION",
         payload: {
-          adminEmail: env.VOBELS_ADMIN_EMAIL,
-          adminPass: env.VOBELS_ADMIN_PASSWORD,
-
           transaction: {
             Date: new Date().toLocaleDateString('en-GB'),
 
@@ -80,8 +77,26 @@ export const POST: APIRoute = async ({ request }) => {
       });
 
       const rawText = await response.text();
+      let saveResult: { success?: boolean; status?: string; error?: string } | null = null;
+      try {
+        saveResult = JSON.parse(rawText);
+      } catch {
+        console.error("Apps Script returned non-JSON transaction response");
+      }
 
-      console.log('GOOGLE SHEET RESPONSE:', rawText);
+      if (!response.ok || !saveResult || saveResult.success !== true) {
+        console.error("Transaction save was not confirmed:", {
+          status: response.status,
+          result: saveResult,
+        });
+        return new Response(
+          JSON.stringify({ success: false, error: "Transaction recording failed; Paystack should retry." }),
+          { status: 502, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } }
+        );
+      }
+
+      // Already-recorded references are a safe idempotent outcome.
+      console.log("Transaction save confirmed:", saveResult.status || "saved");
     }
 
     return new Response(

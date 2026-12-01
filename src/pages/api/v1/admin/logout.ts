@@ -1,10 +1,9 @@
-import type { APIRoute } from 'astro';
+import type { APIRoute } from "astro";
 
-export const GET: APIRoute = async ({ cookies }) => {
+export const POST: APIRoute = async ({ cookies }) => {
   cookies.delete("admin_session", { path: "/" });
-
-  return new Response(null, {
-    status: 302,
-    headers: { Location: "/admin/login" }
+  return new Response(JSON.stringify({ success: true }), {
+    status: 200,
+    headers: { "Content-Type": "application/json", "Cache-Control": "no-store" },
   });
 };

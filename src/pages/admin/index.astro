@@ -4,7 +4,7 @@ import AdminLayout from "../../layouts/AdminLayout.astro";
 let stats = { revenue: 0, transactions: 0, customers: 0 };
 
 try {
-  const res = await fetch(new URL("/api/v1/admin/stats", Astro.url));
+  const res = await fetch(new URL("/api/v1/admin/stats", Astro.url), { headers: { cookie: Astro.request.headers.get("cookie") || "" } });
   stats = await res.json();
 } catch (error) {
   console.error("Failed to fetch stats:", error);
@@ -12,6 +12,17 @@ try {
 ---
 
 <AdminLayout title="Dashboard" current="dashboard">
+
+  <div class="mb-8 rounded-xl border p-5">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h2 class="font-semibold">Backend health</h2>
+        <p class="mt-1 text-sm text-gray-500">Check the website database and existing Google Apps Script connection.</p>
+      </div>
+      <button id="check-integrations" type="button" class="rounded bg-black px-4 py-2 text-sm text-white">Run integration check</button>
+    </div>
+    <p id="integration-result" class="mt-3 text-sm text-gray-600" aria-live="polite">Not checked yet.</p>
+  </div>
 
   <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
     <div class="p-6 border rounded-xl bg-gradient-to-br from-green-50 to-white">
@@ -31,3 +42,32 @@ try {
   </div>
 
 </AdminLayout>
+<script>
+  const checkButton = document.getElementById("check-integrations") as HTMLButtonElement | null;
+  const resultText = document.getElementById("integration-result") as HTMLParagraphElement;
+  checkButton?.addEventListener("click", async () => {
+    checkButton.disabled = true;
+    checkButton.textContent = "Checking...";
+    resultText.textContent = "Checking D1, Apps Script, spreadsheet and Gmail...";
+    try {
+      const response = await fetch("/api/v1/admin/integrations", { cache: "no-store" });
+      const result = await response.json();
+      const checks = result.checks || {};
+      resultText.textContent = [
+        `D1 database: ${checks.database ? "Connected" : "Not ready"}`,
+        `Blog storage: ${checks.blogStorage ? "Ready" : "Migration missing"}`,
+        `Rate limiting: ${checks.rateLimits ? "Ready" : "Migration missing"}`,
+        `Apps Script: ${checks.appsScript ? "Connected" : "Not ready"}`,
+        `Spreadsheet: ${checks.spreadsheet ? "Accessible" : "Not ready"}`,
+        `Gmail authorization: ${checks.gmail ? "Available" : "Not ready"}`,
+      ].join(" · ");
+      resultText.className = response.ok ? "mt-3 text-sm text-green-700" : "mt-3 text-sm text-red-700";
+    } catch {
+      resultText.textContent = "Unable to run the integration check.";
+      resultText.className = "mt-3 text-sm text-red-700";
+    } finally {
+      checkButton.disabled = false;
+      checkButton.textContent = "Run integration check";
+    }
+  });
+</script>

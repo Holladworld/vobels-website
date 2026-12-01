@@ -17,26 +17,10 @@ const products = [
       "Custom branding"
     ],
     link: "/flipbook",
-    cta: "Try Flipbook →",
+    cta: "Try Flipbook",
     icon: "bx:book-open"
   },
-  {
-    name: "BizOS",
-    status: "available",
-    description: "Complete business operating system for modern enterprises. Streamline operations and scale efficiently.",
-    features: [
-      "Business process automation",
-      "Team collaboration tools",
-      "Real-time analytics",
-      "Custom workflows",
-      "Integration ready",
-      "Enterprise security"
-    ],
-    link: "https://bizos.higroups.com",
-    cta: "Launch BizOS →",
-    icon: "bx:grid-alt"
-  },
-  {
+{
     name: "AI Business Assistant",
     status: "coming",
     description: "Intelligent AI-powered assistant for data-driven decisions and automated customer support.",
@@ -49,7 +33,7 @@ const products = [
       "24/7 intelligent support"
     ],
     link: "#",
-    cta: "Notify Me →",
+    cta: "Notify Me",
     icon: "bx:bot"
   },
   {
@@ -65,7 +49,7 @@ const products = [
       "Marketing tools"
     ],
     link: "#",
-    cta: "Join Waitlist →",
+    cta: "Join Waitlist",
     icon: "bx:cart-alt"
   },
   {
@@ -81,20 +65,20 @@ const products = [
       "Team sharing"
     ],
     link: "#",
-    cta: "Subscribe →",
+    cta: "Subscribe",
     icon: "bx:bar-chart-alt-2"
   }
 ];
 ---
 
-<Layout title="Products | Vobels Limited" description="Explore digital products from Vobels, including HostSuite, Flipbook, BizOS and upcoming tools.">
+<Layout title="Products | Vobels Limited" description="Explore digital products from Vobels, including HostSuite, Vobels Flipbook and tools in development.">
   <main class="products-page">
     <section class="products-hero">
       <Container>
         <div class="products-hero__inner">
           <p class="eyebrow">VOBELS / DIGITAL PRODUCTS</p>
           <h1>Useful tools.<br /><span>Built for real work.</span></h1>
-          <p class="products-hero__copy">Explore the products we are building to help people create, manage and grow their businesses — from everyday digital tools to the infrastructure behind your online presence.</p>
+          <p class="products-hero__copy">Explore the products we are building to help people create, manage and grow their businesses — from website management to practical tools for business.</p>
           <a href="#product-lineup" class="products-hero__link">Explore the product lineup <span aria-hidden="true">↓</span></a>
         </div>
         <div class="products-hero__note"><span>PRODUCTS THAT DO THE WORK</span><span>DESIGNED TO MAKE BUSINESS EASIER</span></div>
@@ -120,8 +104,8 @@ const products = [
               <li>Ongoing management and maintenance</li>
             </ul>
             <div class="featured-product__actions">
-              <a class="product-button" href="https://hostsuite.vobels.com.ng">Explore HostSuite <span aria-hidden="true">↗</span></a>
-              <a class="featured-product__diagnostic" href="https://hostsuite.vobels.com.ng/#diagnostic">Start with a diagnostic <span aria-hidden="true">→</span></a>
+              <a class="product-button" href="https://hostsuite.vobels.com.ng">Explore HostSuite </a>
+              <a class="featured-product__diagnostic" href="https://hostsuite.vobels.com.ng/#diagnostic">Start with a diagnostic </a>
             </div>
           </div>
         </div>
@@ -143,7 +127,7 @@ const products = [
               <div class="product-card__icon"><Icon name={product.icon} class="w-7 h-7" /></div>
               <h3>{product.name}</h3>
               <p class="product-card__description">{product.description}</p>
-              <ul>{product.features.slice(0, 4).map((feature) => <li><span aria-hidden="true">↗</span>{feature}</li>)}</ul>
+              <ul>{product.features.slice(0, 4).map((feature) => <li>{feature}</li>)}</ul>
               <div class="product-card__bottom">
                 {product.status === "available" ? <a href={product.link} class="product-card__cta">{product.cta}</a> : <button data-product={product.name} class="notify-btn product-card__cta product-card__cta--muted">{product.cta}</button>}
               </div>
@@ -161,7 +145,7 @@ const products = [
             <h2>Give your PDFs<br />a better way to be read.</h2>
             <p>Turn catalogs, portfolios, ebooks and proposals into interactive flipbooks that are easy to share and view across devices.</p>
             <ul><li>Upload a PDF and create a flipbook</li><li>Share by link or embed on your website</li><li>Track views and engagement</li></ul>
-            <a href="/flipbook" class="product-button">Try Flipbook <span aria-hidden="true">→</span></a>
+            <a href="/flipbook" class="product-button">Try Flipbook </a>
           </div>
           <div class="flipbook-feature__visual">
             <div class="flipbook-feature__screen"><Icon name="bx:book-open" class="w-14 h-14" /><span>VOBELS FLIPBOOK</span><small>Documents, made interactive.</small><div class="flipbook-feature__pages"><i></i><i></i></div></div>
@@ -174,7 +158,7 @@ const products = [
       <Container>
         <div class="products-contact__inner">
           <div><p class="eyebrow">HAVE A NEED WE HAVEN'T COVERED?</p><h2>Let's build something useful.</h2><p>Talk to our team about the right product, a business challenge or a solution you have in mind.</p></div>
-          <a href="/contact" class="product-button product-button--light">Talk to Vobels <span aria-hidden="true">→</span></a>
+          <a href="/contact" class="product-button product-button--light">Talk to Vobels </a>
         </div>
       </Container>
     </section>
@@ -351,12 +335,12 @@ const products = [
   .featured-product__copy { margin:20px 0 23px; color:#716a79; font-size:14px; line-height:1.85; }
   .featured-product__features,.flipbook-feature__content ul { display:grid; gap:12px; margin:0; padding:0; list-style:none; }
   .featured-product__features li,.flipbook-feature__content li { color:#514b59; font-size:12px; }
-  .featured-product__features li:before,.flipbook-feature__content li:before { content:"↗"; margin-right:10px; color:#5D2A86; font-weight:800; }
+  .featured-product__features li:before,.flipbook-feature__content li:before { content:none; }
   .featured-product__actions { display:flex; flex-wrap:wrap; align-items:center; gap:24px; margin-top:30px; }
   .product-button { display:inline-flex; align-items:center; justify-content:center; gap:22px; min-height:49px; padding:0 20px; color:#fff; background:#5D2A86; font-size:12px; font-weight:800; text-decoration:none; transition:transform .2s,background .2s; }
   .product-button:hover { transform:translateY(-2px); background:#452064; }
   .featured-product__diagnostic { color:#5D2A86; font-size:12px; font-weight:800; text-decoration:none; }
-  .product-lineup { padding:90px 0 105px; background:#f8f6fa; }
+  .product-lineup { padding:90px 0 105px; background:#ffffff; }
   .product-lineup__heading { display:grid; grid-template-columns:1.1fr .9fr; align-items:end; gap:40px; margin-bottom:43px; }
   .product-lineup h2 { margin:0; font-size:clamp(38px,5vw,62px); line-height:1.02; letter-spacing:-.065em; font-weight:800; }
   .product-lineup__heading > p { max-width:420px; margin:0 0 4px; color:#716a79; font-size:14px; line-height:1.8; }
@@ -393,7 +377,7 @@ const products = [
   .products-contact h2 { margin:0; font-size:clamp(30px,4vw,45px); line-height:1.05; letter-spacing:-.05em; }
   .products-contact p:not(.eyebrow) { max-width:540px; margin:13px 0 0; color:#d2cbd7; font-size:13px; line-height:1.8; }
   .product-button--light { flex-shrink:0; color:#24192c; background:#fff; }
-  .product-button--light:hover { background:#eee5f4; }
+  .product-button--light:hover { background:#000000; }
   @media(max-width:850px) { .product-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
   @media(max-width:700px) {
     .products-hero { padding:65px 0 28px; }
@@ -415,7 +399,7 @@ const products = [
   .products-page { color:#211b27; background:#fff; }
   .products-page .eyebrow { display:flex; align-items:center; gap:11px; color:#5D2A86; font:700 10px/1.4 var(--font-sans); letter-spacing:.19em; text-transform:uppercase; }
   .products-page .eyebrow:before { content:""; width:27px; height:1px; background:currentColor; }
-  .products-hero { padding:clamp(38px,6vw,76px) 0 35px; background:linear-gradient(115deg,#f4eff8 0%,#fff 68%); }
+  .products-hero { padding:clamp(38px,6vw,76px) 0 35px; background:#ffffff; }
   .products-hero h1 { margin:22px 0 0; color:#211b27; font:600 clamp(2.8rem,6vw,5.5rem)/.99 var(--font-display); letter-spacing:-.075em; }
   .products-hero h1 span,.product-lineup h2 span { color:#5D2A86; }
   .products-hero__copy { max-width:650px; margin:24px 0 26px; color:#716a79; font-size:clamp(15px,1.5vw,18px); line-height:1.8; }
@@ -428,11 +412,11 @@ const products = [
   .featured-product__brand { font:700 13px/1.4 var(--font-sans); letter-spacing:.18em; }
   .featured-product__brand span { color:#5D2A86; }
   .product-card h3 { font:600 1.35rem/1.15 var(--font-display); letter-spacing:-.045em; }
-  .product-lineup { background:#f7f3fb; }
+  .product-lineup { background:#ffffff; }
   .product-grid { border-color:#e2d8eb; }
   .product-card { border-color:#e2d8eb; }
   .product-card__cta,.product-button { font-family:var(--font-sans); font-weight:700; }
-  .flipbook-feature__visual { background:#f4eff8; }
+  .flipbook-feature__visual { background:#ffffff; }
   .products-contact { background:#211827; }
   @media(max-width:700px) {
     .products-hero { padding-top:44px; }

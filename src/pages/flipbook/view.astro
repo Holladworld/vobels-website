@@ -321,11 +321,11 @@
     </div>
     
     <div class="toolbar">
-        <button id="prev-page">← Prev</button>
+        <button id="prev-page"> Prev</button>
         <span class="page-info">
             <span id="current-page">1</span> / <span id="total-pages">...</span>
         </span>
-        <button id="next-page">Next →</button>
+        <button id="next-page">Next </button>
         <button id="first-page">⏮ First</button>
         <button id="last-page">⏭ Last</button>
         <button id="goto-page">🔢 Go to</button>
@@ -499,7 +499,7 @@
                             border-radius: 8px;
                             cursor: pointer;
                             font-size: 14px;
-                        ">Go →</button>
+                        ">Go </button>
                     </div>
                 </div>
             `;
@@ -676,7 +676,7 @@
                 document.getElementById('flipbook').innerHTML = `
                     <div class="loading-overlay">
                         <p>No publication specified</p>
-                        <a href="/flipbook/create" style="color: #8b7e6b; margin-top: 1rem;">Create a flipbook →</a>
+                        <a href="/flipbook/create" style="color: #8b7e6b; margin-top: 1rem;">Create a flipbook </a>
                     </div>
                 `;
                 return;
@@ -791,10 +791,10 @@
                 
                 if (clickX < width * 0.25) {
                     $(flipbookDiv).turn('previous');
-                    showNotification('← Previous page', 500);
+                    showNotification(' Previous page', 500);
                 } else if (clickX > width * 0.75) {
                     $(flipbookDiv).turn('next');
-                    showNotification('Next page →', 500);
+                    showNotification('Next page ', 500);
                 }
             });
             
@@ -823,10 +823,10 @@
                 if (Math.abs(deltaX) > 50) {
                     if (deltaX < 0) {
                         $(element).turn('next');
-                        showNotification('Next page →', 500);
+                        showNotification('Next page ', 500);
                     } else {
                         $(element).turn('previous');
-                        showNotification('← Previous page', 500);
+                        showNotification(' Previous page', 500);
                     }
                 }
             });
@@ -884,14 +884,14 @@
         function goToPrevPage() { 
             if (currentPage > 1 && turnInstance) {
                 $(turnInstance).turn('previous');
-                showNotification('← Previous page', 500);
+                showNotification(' Previous page', 500);
             }
         }
         
         function goToNextPage() { 
             if (currentPage < pageCount && turnInstance) {
                 $(turnInstance).turn('next');
-                showNotification('Next page →', 500);
+                showNotification('Next page ', 500);
             }
         }
         
@@ -976,7 +976,7 @@
                 <div class="loading-overlay">
                     <p>Unable to load this publication</p>
                     <p style="font-size: 0.8rem; margin-top: 10px;">${error.message}</p>
-                    <a href="/flipbook/create" style="color: #8b7e6b; margin-top: 1rem;">Create new flipbook →</a>
+                    <a href="/flipbook/create" style="color: #8b7e6b; margin-top: 1rem;">Create new flipbook </a>
                 </div>
             `;
         }
@@ -1117,7 +1117,7 @@
             document.getElementById('flipbook').innerHTML = `
                 <div class="loading-overlay">
                     <p>No publication specified</p>
-                    <a href="/flipbook/create" style="color: #8b7e6b; margin-top: 1rem;">Create a flipbook →</a>
+                    <a href="/flipbook/create" style="color: #8b7e6b; margin-top: 1rem;">Create a flipbook </a>
                 </div>
             `;
             return;
@@ -1235,10 +1235,10 @@
             
             if (clickX < width * 0.25) {
                 $(flipbookDiv).turn('previous');
-                showInstruction('← Previous page', 800);
+                showInstruction(' Previous page', 800);
             } else if (clickX > width * 0.75) {
                 $(flipbookDiv).turn('next');
-                showInstruction('Next page →', 800);
+                showInstruction('Next page ', 800);
             }
         });
         
@@ -1277,11 +1277,11 @@
                 if (deltaX < 0) {
                     // Swipe left - next page
                     $(element).turn('next');
-                    showInstruction('Next page →', 500);
+                    showInstruction('Next page ', 500);
                 } else {
                     // Swipe right - previous page
                     $(element).turn('previous');
-                    showInstruction('← Previous page', 500);
+                    showInstruction(' Previous page', 500);
                 }
             }
         }
@@ -1347,14 +1347,14 @@
     function goToPrevPage() { 
         if (currentPage > 1 && turnInstance) {
             $(turnInstance).turn('previous');
-            showInstruction('← Previous page', 500);
+            showInstruction(' Previous page', 500);
         }
     }
     
     function goToNextPage() { 
         if (currentPage < pageCount && turnInstance) {
             $(turnInstance).turn('next');
-            showInstruction('Next page →', 500);
+            showInstruction('Next page ', 500);
         }
     }
     
@@ -1435,7 +1435,7 @@
             <div class="loading-overlay">
                 <p>Unable to load this publication</p>
                 <p style="font-size: 0.8rem; margin-top: 10px;">${error.message}</p>
-                <a href="/flipbook/create" style="color: #8b7e6b; margin-top: 1rem;">Create new flipbook →</a>
+                <a href="/flipbook/create" style="color: #8b7e6b; margin-top: 1rem;">Create new flipbook </a>
             </div>
         `;
     }

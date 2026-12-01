@@ -63,6 +63,7 @@ const services = [
     isCustom: true
   }
 ];
+import EnquiryFormHandler from "@/components/enquiry-form-handler.astro";
 ---
 
 <Layout title="Global Business Access | Vobels">
@@ -148,7 +149,7 @@ const services = [
           <!-- ✅ UPDATED: USD link with currency parameter -->
           <a href="/service-payment?service=DUNS&amount=50&currency=USD&name=DUNS%20Number%20Registration" 
              class="inline-block w-full text-center bg-black text-white py-4 rounded-xl font-bold hover:bg-zinc-800 transition-all">
-            Get Your DUNS Number → ($50 USD)
+            Get Your DUNS Number ($50 USD)
           </a>
         </div>
         
@@ -198,7 +199,7 @@ const services = [
               href={`/service-payment?service=${service.id}&amount=${service.usdAmount}&currency=USD&name=${encodeURIComponent(service.name)}`}
               class="block text-center bg-black text-white py-3 rounded-lg font-medium hover:bg-zinc-800 transition-all"
             >
-              Register Now → (${service.usdAmount} USD)
+              Register Now (${service.usdAmount} USD)
             </a>
           </div>
         ))}
@@ -220,7 +221,7 @@ const services = [
             </ul>
             <a href="/contact"
                class="block text-center bg-black text-white py-3 rounded-lg font-medium hover:bg-zinc-800 transition-all">
-              Request Quote →
+              Request Quote
             </a>
           </div>
         ))}
@@ -234,7 +235,7 @@ const services = [
         <p class="text-zinc-500 mt-2">Tell us about your international business needs.</p>
       </div>
 
-      <form action="https://formspree.io/f/YOUR_ID" method="POST" class="space-y-6">
+      <form data-vobels-enquiry="service" data-service="global" method="POST" class="space-y-6">
         <div class="grid md:grid-cols-2 gap-6">
           <div>
             <label class="block text-xs font-bold uppercase mb-2">Service Needed</label>
@@ -286,7 +287,7 @@ const services = [
       
       <div class="mt-6 pt-6 border-t border-zinc-100 text-center">
         <a href="/business-pricing#global" class="text-sm text-zinc-500 hover:text-black underline underline-offset-4 inline-flex items-center gap-1">
-          → Need only specific services? View individual pricing
+          Need only specific services? View individual pricing
         </a>
       </div>
     </div>
@@ -325,8 +326,9 @@ const services = [
         We handle the paperwork so you can focus on growth.
       </p>
       <a href="/contact" class="inline-block bg-white text-black px-8 py-4 rounded-full font-bold hover:bg-zinc-100 transition-all">
-        Talk to Our Team →
+        Talk to Our Team
       </a>
     </div>
   </Container>
+  <EnquiryFormHandler />
 </Layout>

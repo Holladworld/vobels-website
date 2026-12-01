@@ -1,0 +1,120 @@
+---
+---
+
+<section class="vobels-services" aria-labelledby="vobels-services-title">
+  <div class="vobels-services__intro" data-motion="rise">
+    <p class="vobels-eyebrow"><span></span> How we help</p>
+    <h2 id="vobels-services-title">Good businesses need the right <em>support.</em></h2>
+    <p>From the essentials to the everyday work, we help you keep business moving.</p>
+    <a class="vobels-button vobels-button--dark" href="/services">View all services</a>
+  </div>
+  <div class="vobels-services__list" data-motion="rise">
+    <a class="vobels-service" href="https://bizos-suite.pages.dev">
+      <img class="vobels-service__image" src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=900&q=85" alt="Business documents and planning" loading="lazy" decoding="async" />
+      <span class="vobels-service__number">01</span>
+      <span class="vobels-service__body">
+        <strong>Business services</strong>
+        <span>Registration, compliance, branding, business operations and growth support.</span>
+        <small>Explore business operations</small>
+      </span>
+    </a>
+    <a class="vobels-service" href="https://hostsuite.vobels.com.ng">
+      <img class="vobels-service__image" src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=85" alt="Website management and digital workspace" loading="lazy" decoding="async" />
+      <span class="vobels-service__number">02</span>
+      <span class="vobels-service__body">
+        <strong>Website management</strong>
+        <span>Website support, recovery, maintenance and domain management.</span>
+        <small>Explore website management</small>
+      </span>
+    </a>
+  </div>
+</section>
+
+<section class="vobels-journey" aria-labelledby="vobels-journey-title" data-motion="image">
+  <div class="vobels-journey__image" role="img" aria-label="Business team working together around a table"></div>
+  <div class="vobels-journey__content">
+    <p class="vobels-eyebrow vobels-eyebrow--light"><span></span> A partner through the journey</p>
+    <h2 id="vobels-journey-title">Wherever you are in business, <em>let's move forward.</em></h2>
+    <div class="vobels-journey__stages">
+      <div><span>01</span><strong>Establish</strong></div>
+      <div><span>02</span><strong>Operate</strong></div>
+      <div><span>03</span><strong>Grow</strong></div>
+    </div>
+    <a href="/about" class="vobels-button vobels-button--light">Get to know Vobels</a>
+  </div>
+</section>
+
+<style>
+  .vobels-services {
+    display:grid; grid-template-columns:minmax(250px,.8fr) minmax(0,1.2fr);
+    gap:clamp(38px,7vw,100px); padding:clamp(64px,8vw,100px) 0;
+    border-top:1px solid var(--vobels-line);
+  }
+  .vobels-services__intro h2 {
+    max-width:500px; margin:20px 0 0; color:var(--vobels-ink);
+    font:750 clamp(2rem,3.5vw,3.25rem)/1.08 var(--font-display); letter-spacing:-.065em;
+  }
+  .vobels-services__intro h2 em { color:var(--vobels-purple); font-style:normal; }
+  .vobels-services__intro > p:not(.vobels-eyebrow) {
+    max-width:350px; margin:18px 0 24px; color:var(--vobels-muted); font-size:14px; line-height:1.7;
+  }
+  .vobels-services__list { border-top:1px solid var(--vobels-line); }
+  .vobels-service {
+    display:grid; grid-template-columns:minmax(110px,.42fr) 35px minmax(0,1fr); gap:17px;
+    padding:27px 0; border-bottom:1px solid var(--vobels-line);
+    color:inherit; text-decoration:none; transition:padding .2s ease,background .2s ease;
+  }
+  .vobels-service:hover { padding-left:10px; background:#faf8fc; }
+  .vobels-service__image { width:100%; height:132px; object-fit:cover; display:block; }
+  .vobels-service__number { padding-top:5px; color:#958b9d; font:600 10px/1.4 var(--font-sans); }
+  .vobels-service__body { display:flex; flex-direction:column; align-items:flex-start; }
+  .vobels-service__body strong {
+    color:var(--vobels-ink); font:750 clamp(1.45rem,2.5vw,2rem)/1.15 var(--font-display); letter-spacing:-.05em;
+  }
+  .vobels-service__body > span { margin-top:8px; color:var(--vobels-muted); font-size:13px; line-height:1.65; }
+  .vobels-service__body small { margin-top:14px; color:var(--vobels-purple); font-size:11px; font-weight:700; }
+  .vobels-journey {
+    position:relative; display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+    min-height:430px; margin:20px calc(50% - 50vw) clamp(64px,8vw,96px);
+    overflow:hidden; background:#211827; color:#fff;
+  }
+  .vobels-journey__image {
+    min-height:430px; background:linear-gradient(90deg,rgba(23,17,27,.08),rgba(23,17,27,.2)),
+    url("https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1500&q=85") center/cover;
+  }
+  .vobels-journey__content {
+    display:flex; flex-direction:column; justify-content:center; align-items:flex-start;
+    padding:clamp(34px,5vw,65px) max(26px,calc((100vw - 1180px)/2)) clamp(34px,5vw,65px) clamp(30px,5vw,64px);
+  }
+  .vobels-journey .vobels-eyebrow { color:#d7c3e5; }
+  .vobels-journey h2 {
+    max-width:550px; margin:20px 0 0; color:#fff;
+    font:750 clamp(2.1rem,3.7vw,3.3rem)/1.06 var(--font-display); letter-spacing:-.065em;
+  }
+  .vobels-journey h2 em { color:#d7c3e5; font-style:normal; }
+  .vobels-journey__stages {
+    display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px;
+    width:100%; margin:28px 0; padding-top:17px; border-top:1px solid rgba(255,255,255,.22);
+  }
+  .vobels-journey__stages > div { display:flex; flex-direction:column; gap:7px; }
+  .vobels-journey__stages span { color:#cbb7dc; font:600 9px/1 var(--font-sans); }
+  .vobels-journey__stages strong { color:#fff; font:700 13px/1.2 var(--font-display); }
+  @media(max-width:900px) {
+    .vobels-services { grid-template-columns:1fr; gap:30px; }
+    .vobels-journey { grid-template-columns:.8fr 1.2fr; }
+    .vobels-journey__content { padding-left:28px; }
+  }
+  @media(max-width:640px) {
+    .vobels-services { padding:58px 0; gap:26px; }
+    .vobels-service { grid-template-columns:100px 25px minmax(0,1fr); gap:10px; padding:18px 0; }
+    .vobels-service__image { height:112px; }
+    .vobels-service__body > span { font-size:12px; }
+    .vobels-service__body strong { font-size:1.3rem; }
+    .vobels-journey { grid-template-columns:1fr; margin:8px -20px 60px; }
+    .vobels-journey__image { min-height:220px; }
+    .vobels-journey__content { padding:30px 22px 34px; }
+    .vobels-journey h2 { font-size:clamp(2rem,8vw,2.65rem); }
+    .vobels-journey__stages { margin:24px 0; }
+  }
+  @media(prefers-reduced-motion:reduce) { .vobels-service { transition:none; } }
+</style>

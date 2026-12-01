@@ -4,14 +4,18 @@ import { env } from 'cloudflare:workers';
 export const GET: APIRoute = async () => {
   try {
     const sheetUrl = env.GOOGLE_SHEET_URL;
+    const readSecret = env.VOBELS_ENQUIRY_SECRET;
 
-    if (!sheetUrl) {
-      throw new Error('GOOGLE_SHEET_URL is missing');
+    if (!sheetUrl || !readSecret) {
+      throw new Error("Admin data access is not configured");
     }
 
-    const res = await fetch(
-      `${sheetUrl}?action=transactions`
-    );
+    const url = new URL(sheetUrl);
+    url.searchParams.set("action", "transactions");
+    url.searchParams.set("token", readSecret);
+    const res = await fetch(url.toString(), { redirect: "follow" });
+
+    if (!res.ok) throw new Error("Spreadsheet service returned an error");
 
     const data = await res.json();
 
