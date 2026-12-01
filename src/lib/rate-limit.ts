@@ -18,6 +18,10 @@ export async function enforceRateLimit(
   const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", material));
   const key = Array.from(digest, (byte) => byte.toString(16).padStart(2, "0")).join("");
 
+  // Keep the shared limiter table bounded; raw IPs are never stored.
+  await db.prepare("DELETE FROM request_rate_limits WHERE window_start < ?")
+    .bind(now - 86400).run();
+
   await db.prepare(
     "INSERT INTO request_rate_limits (rate_key, window_start, hit_count) VALUES (?, ?, 1) " +
     "ON CONFLICT(rate_key) DO UPDATE SET " +
