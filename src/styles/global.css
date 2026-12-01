@@ -451,3 +451,63 @@
   }
   .vobels-home.motion-ready .vobels-hero__copy.is-in-view > * { animation:none; }
 }
+
+
+/* Shared Vobels design system: consistent typography and action styling across public pages. */
+.vobels-site {
+  font-family:var(--font-sans);
+  color:var(--vobels-ink);
+}
+.vobels-site main :is(h1,h2,h3,h4,h5,h6) {
+  font-family:var(--font-display);
+  color:var(--vobels-ink);
+  letter-spacing:-.045em;
+  overflow-wrap:anywhere;
+}
+.vobels-site main h1 {
+  font-size:clamp(2.35rem,5.2vw,4.35rem);
+  font-weight:750;
+  line-height:1.06;
+}
+.vobels-site main h2 {
+  font-size:clamp(1.85rem,3.6vw,3rem);
+  font-weight:700;
+  line-height:1.12;
+}
+.vobels-site main h3 {
+  font-size:clamp(1.25rem,2.2vw,1.75rem);
+  font-weight:650;
+  line-height:1.2;
+}
+.vobels-site main :is(p,li,label,small) {
+  font-family:var(--font-sans);
+}
+.vobels-site main :is(p,li) {
+  line-height:1.7;
+}
+.vobels-site main :is(a.btn,a.button,button.btn,button.button,input[type="submit"],button[type="submit"]) {
+  min-height:48px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  padding:0 20px;
+  border:1px solid var(--vobels-purple);
+  border-radius:2px;
+  background:var(--vobels-purple);
+  color:#fff;
+  font:700 12px/1.2 var(--font-sans);
+  letter-spacing:.02em;
+  text-decoration:none;
+  transition:background .2s ease,border-color .2s ease,color .2s ease,transform .2s ease;
+}
+.vobels-site main :is(a.btn,a.button,button.btn,button.button,input[type="submit"],button[type="submit"]):hover {
+  border-color:#43205f;
+  background:#43205f;
+  color:#fff;
+  transform:translateY(-1px);
+}
+.vobels-site main :is(a.btn,a.button,button.btn,button.button,input[type="submit"],button[type="submit"]):focus-visible {
+  outline:3px solid rgba(93,42,134,.25);
+  outline-offset:3px;
+}
