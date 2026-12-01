@@ -1,0 +1,74 @@
+<section class="vobels-ecosystem" aria-labelledby="vobels-ecosystem-title">
+  <div class="vobels-ecosystem__heading">
+    <p class="vobels-eyebrow"><span></span> Platforms from Vobels</p>
+    <h2 id="vobels-ecosystem-title">Practical support for the work behind your business.</h2>
+    <p>Choose the platform that helps with what you need to manage right now.</p>
+  </div>
+
+  <div class="vobels-ecosystem__grid">
+    <a class="vobels-platform vobels-platform--hostsuite" href="https://hostsuite.vobels.com.ng">
+      <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1400&q=85" alt="Website and digital workspace on a laptop" loading="lazy" decoding="async" />
+      <span class="vobels-platform__shade"></span>
+      <span class="vobels-platform__content">
+        <span class="vobels-platform__eyebrow">WEBSITE CARE &amp; MANAGEMENT</span>
+        <strong>HostSuite</strong>
+        <span class="vobels-platform__description">Keep your business website working, secure and up to date.</span>
+        <span class="vobels-platform__link">Explore HostSuite <b aria-hidden="true">↗</b></span>
+      </span>
+      <span class="vobels-platform__number">01 / DIGITAL OPERATIONS</span>
+    </a>
+
+    <a class="vobels-platform vobels-platform--bizos" href="https://bizos-suite.pages.dev">
+      <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1400&q=85" alt="Organised business documents and planning workspace" loading="lazy" decoding="async" />
+      <span class="vobels-platform__shade"></span>
+      <span class="vobels-platform__content">
+        <span class="vobels-platform__eyebrow">BUSINESS READINESS &amp; RECORDS</span>
+        <strong>BizOS Suite</strong>
+        <span class="vobels-platform__description">Keep track of the registrations, documents and requirements your business needs.</span>
+        <span class="vobels-platform__link">Explore BizOS Suite <b aria-hidden="true">↗</b></span>
+      </span>
+      <span class="vobels-platform__number">02 / BUSINESS READINESS</span>
+    </a>
+  </div>
+
+  <div class="vobels-ecosystem__other">
+    <div>
+      <span class="vobels-ecosystem__other-label">NEED SOMETHING ELSE?</span>
+      <p>We also help with business registration, branding, operations, technology and growth.</p>
+    </div>
+    <a href="/services">Explore all services <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+
+<style>
+  .vobels-ecosystem { padding:clamp(64px,8vw,104px) 0 clamp(58px,7vw,88px); border-top:1px solid var(--vobels-line); }
+  .vobels-ecosystem__heading { display:grid; grid-template-columns:minmax(0,1fr) minmax(220px,.55fr); column-gap:36px; align-items:end; margin-bottom:30px; }
+  .vobels-ecosystem__heading .vobels-eyebrow { grid-column:1/-1; }
+  .vobels-ecosystem__heading h2 { max-width:690px; margin:18px 0 0; font:600 clamp(2.25rem,4.4vw,4.15rem)/1.04 var(--font-display); letter-spacing:-.07em; }
+  .vobels-ecosystem__heading > p:last-child { max-width:340px; margin:0 0 5px; color:var(--vobels-muted); font-size:14px; line-height:1.7; }
+  .vobels-ecosystem__grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+  .vobels-platform { position:relative; display:flex; min-height:420px; flex-direction:column; justify-content:space-between; overflow:hidden; padding:clamp(22px,3.5vw,38px); background:#241d29; color:#fff; text-decoration:none; isolation:isolate; }
+  .vobels-platform > img { position:absolute; z-index:-2; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .55s ease; }
+  .vobels-platform:hover > img { transform:scale(1.045); }
+  .vobels-platform__shade { position:absolute; z-index:-1; inset:0; background:linear-gradient(90deg,rgba(22,17,26,.88),rgba(22,17,26,.55) 65%,rgba(22,17,26,.34)),linear-gradient(0deg,rgba(22,17,26,.45),transparent 55%); }
+  .vobels-platform__content { display:flex; max-width:510px; flex-direction:column; align-items:flex-start; margin:auto 0; padding:34px 0; }
+  .vobels-platform__eyebrow { color:#dec9ed; font:700 9px/1.5 var(--font-sans); letter-spacing:.17em; }
+  .vobels-platform__content strong { margin-top:15px; color:#fff; font:600 clamp(2.6rem,5vw,4.8rem)/1 var(--font-display); letter-spacing:-.075em; }
+  .vobels-platform__description { max-width:420px; margin-top:15px; color:rgba(255,255,255,.84); font-size:clamp(14px,1.5vw,17px); line-height:1.65; }
+  .vobels-platform__link { display:inline-flex; align-items:center; gap:14px; margin-top:26px; padding-bottom:7px; border-bottom:1px solid rgba(255,255,255,.65); color:#fff; font-size:12px; font-weight:700; }
+  .vobels-platform__number { color:rgba(255,255,255,.66); font:600 9px/1.5 var(--font-sans); letter-spacing:.15em; }
+  .vobels-ecosystem__other { display:flex; align-items:center; justify-content:space-between; gap:24px; margin-top:22px; padding:22px 0 0; border-top:1px solid var(--vobels-line); }
+  .vobels-ecosystem__other-label { color:var(--vobels-purple); font:700 9px/1.4 var(--font-sans); letter-spacing:.16em; }
+  .vobels-ecosystem__other p { margin:5px 0 0; color:var(--vobels-muted); font-size:13px; }
+  .vobels-ecosystem__other a { display:inline-flex; flex-shrink:0; align-items:center; gap:14px; color:var(--vobels-purple); font-size:12px; font-weight:700; text-decoration:none; }
+  .vobels-ecosystem__other a:hover { text-decoration:underline; text-underline-offset:4px; }
+  @media(max-width:760px) {
+    .vobels-ecosystem__heading { grid-template-columns:1fr; gap:12px; }
+    .vobels-ecosystem__heading .vobels-eyebrow { grid-column:auto; }
+    .vobels-ecosystem__heading > p:last-child { margin-top:4px; }
+    .vobels-ecosystem__grid { grid-template-columns:1fr; gap:12px; }
+    .vobels-platform { min-height:360px; }
+    .vobels-ecosystem__other { align-items:flex-start; flex-direction:column; gap:15px; }
+  }
+  @media(prefers-reduced-motion:reduce) { .vobels-platform > img { transition:none; } .vobels-platform:hover > img { transform:none; } }
+</style>
