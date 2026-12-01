@@ -66,8 +66,22 @@
         const result = await response.json();
         if (!response.ok || result.success !== true) throw new Error(result.error || "We couldn't send your enquiry.");
 
-        status.textContent = "Thank you. Your enquiry has been saved and our team will follow up.";
+        status.textContent = result.whatsappUrl
+          ? "Your enquiry has been saved. You can continue the conversation with our team on WhatsApp."
+          : "Thank you. Your enquiry has been saved and our team will follow up.";
         status.className = "mt-4 text-sm text-green-700";
+
+        form.querySelector("[data-enquiry-whatsapp]")?.remove();
+        if (typeof result.whatsappUrl === "string" && result.whatsappUrl.startsWith("https://wa.me/")) {
+          const whatsappLink = document.createElement("a");
+          whatsappLink.href = result.whatsappUrl;
+          whatsappLink.target = "_blank";
+          whatsappLink.rel = "noopener noreferrer";
+          whatsappLink.dataset.enquiryWhatsapp = "true";
+          whatsappLink.textContent = "Continue on WhatsApp";
+          whatsappLink.className = "mt-3 inline-flex items-center justify-center rounded-lg bg-green-700 px-5 py-3 text-sm font-semibold text-white hover:bg-green-800";
+          status.insertAdjacentElement("afterend", whatsappLink);
+        }
         form.reset();
       } catch (error) {
         status.textContent = error instanceof Error ? error.message : "We couldn't send your enquiry. Please try again.";
