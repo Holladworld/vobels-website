@@ -1,74 +1,291 @@
-<section class="vobels-ecosystem" aria-labelledby="vobels-ecosystem-title">
-  <div class="vobels-ecosystem__heading" data-motion="rise">
-    <p class="vobels-eyebrow"><span></span> Business support</p>
-    <h2 id="vobels-ecosystem-title">What’s getting in the way of running your business?</h2>
-    <p>From website problems to missed compliance deadlines, get the help you need to keep things moving.</p>
+---
+const capabilities = [
+  {
+    number: "01",
+    title: "Business formation & compliance",
+    description: "Get the right foundations in place, from CAC registration and business structure to essential filings and regulatory support.",
+    href: "/service/formation",
+    label: "Establish your business"
+  },
+  {
+    number: "02",
+    title: "Brand identity & positioning",
+    description: "Create a clear identity that communicates what your business stands for and gives customers a reason to remember it.",
+    href: "/service/identity",
+    label: "Build your identity"
+  },
+  {
+    number: "03",
+    title: "Operations & management",
+    description: "Bring more order to records, workflows and everyday business tasks so important work does not keep slipping through the cracks.",
+    href: "/service/operations",
+    label: "Organise your operations"
+  },
+  {
+    number: "04",
+    title: "Digital presence & technology",
+    description: "Build and maintain the websites, applications and connected systems your business needs to work effectively.",
+    href: "/service/technology",
+    label: "Strengthen your digital presence"
+  },
+  {
+    number: "05",
+    title: "Growth & expansion",
+    description: "Work through the next stage with support for marketing, lead generation, market entry and business development.",
+    href: "/service/expansion",
+    label: "Prepare for growth"
+  }
+];
+---
+
+<section class="vobels-capabilities" aria-labelledby="vobels-capabilities-title">
+  <div class="vobels-capabilities__intro" data-motion="rise">
+    <p class="vobels-eyebrow"><span></span> What we bring to the table</p>
+    <h2 id="vobels-capabilities-title">The right support for the work <em>behind your business.</em></h2>
+    <p>Business challenges rarely sit in one place. We bring together practical services and digital capability to help you deal with what matters now and prepare for what comes next.</p>
+    <a class="vobels-text-link" href="/services">Explore all services <span aria-hidden="true">→</span></a>
   </div>
 
-  <div class="vobels-ecosystem__grid">
-    <a data-motion="image" class="vobels-platform vobels-platform--hostsuite" href="https://hostsuite.vobels.com.ng">
-      <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1400&q=85" alt="Website and digital workspace on a laptop" loading="lazy" decoding="async" />
-      <span class="vobels-platform__shade"></span>
-      <span class="vobels-platform__content">
-        <span class="vobels-platform__eyebrow">WEBSITE MANAGEMENT SERVICE</span>
-        <strong>Website management</strong>
-        <span class="vobels-platform__description">Website down, difficult to update, or unsure when your domain expires? Get help with maintenance, hosting, domains, business email, security and recovery.</span>
-        <span class="vobels-platform__link">Manage your website <b aria-hidden="true">↗</b></span>
-      </span>
-      <span class="vobels-platform__number">01 / DIGITAL OPERATIONS</span>
-    </a>
-
-    <a data-motion="image" class="vobels-platform vobels-platform--bizos" href="https://bizos-suite.pages.dev">
-      <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1400&q=85" alt="Organised business documents and planning workspace" loading="lazy" decoding="async" />
-      <span class="vobels-platform__shade"></span>
-      <span class="vobels-platform__content">
-        <span class="vobels-platform__eyebrow">BUSINESS OPERATIONS SERVICES</span>
-        <strong>Business operations</strong>
-        <span class="vobels-platform__description">Worried about missed filings, scattered documents or upcoming renewals? Get help with CAC, annual returns, tax, licences, records and business readiness.</span>
-        <span class="vobels-platform__link">Manage your business operations <b aria-hidden="true">↗</b></span>
-      </span>
-      <span class="vobels-platform__number">02 / BUSINESS READINESS</span>
-    </a>
-  </div>
-
-  <div class="vobels-ecosystem__other" data-motion="rise">
-    <div>
-      <span class="vobels-ecosystem__other-label">NEED HELP WITH SOMETHING ELSE?</span>
-      <p>Need help beyond your website or compliance? Explore support for registration, branding, technology, operations and business growth.</p>
-    </div>
-    <a href="/services">Explore all services <span aria-hidden="true">→</span></a>
+  <div class="vobels-capabilities__list" data-motion="rise">
+    {capabilities.map((item) => (
+      <a class="vobels-capability" href={item.href}>
+        <span class="vobels-capability__index">{item.number}</span>
+        <span class="vobels-capability__body">
+          <span class="vobels-capability__label">{item.label}</span>
+          <strong>{item.title}</strong>
+          <span class="vobels-capability__description">{item.description}</span>
+        </span>
+        <span class="vobels-capability__arrow" aria-hidden="true">↗</span>
+      </a>
+    ))}
+    <p class="vobels-capabilities__more">Also supporting global business access and foreign company registration. <a href="/services">See all seven service areas.</a></p>
   </div>
 </section>
 
+<section class="vobels-journey" aria-labelledby="vobels-journey-title" data-motion="image">
+  <div class="vobels-journey__image" role="img" aria-label="Business team working together around a table"></div>
+  <div class="vobels-journey__content">
+    <p class="vobels-eyebrow vobels-eyebrow--light"><span></span> A partner through the journey</p>
+    <h2 id="vobels-journey-title">Business changes as it grows. <em>Your support should, too.</em></h2>
+    <p>Sometimes you need to get started. Sometimes you need to fix what is not working. And sometimes you are ready for a bigger move. The right support depends on where you are going.</p>
+    <div class="vobels-journey__stages">
+      <div><span>01</span><strong>Establish</strong><small>Put the essentials in place.</small></div>
+      <div><span>02</span><strong>Operate</strong><small>Bring structure to the work.</small></div>
+      <div><span>03</span><strong>Grow</strong><small>Prepare for what comes next.</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="vobels-platforms" aria-labelledby="vobels-platforms-title">
+  <div class="vobels-platforms__heading" data-motion="rise">
+    <div>
+      <p class="vobels-eyebrow"><span></span> Built within the Vobels ecosystem</p>
+      <h2 id="vobels-platforms-title">Practical support, strengthened by <em>technology.</em></h2>
+    </div>
+    <p>Alongside our services, we are building focused platforms that help businesses manage important parts of their work.</p>
+  </div>
+
+  <div class="vobels-platforms__list">
+    <article class="vobels-platform-row" data-motion="rise">
+      <div class="vobels-platform-row__visual vobels-platform-row__visual--host">
+        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1000&q=85" alt="Digital workspace with a laptop" loading="lazy" decoding="async" />
+        <span>01 / DIGITAL OPERATIONS</span>
+      </div>
+      <div class="vobels-platform-row__copy">
+        <span class="vobels-platform-row__eyebrow">WEBSITE MANAGEMENT SERVICE</span>
+        <h3>HostSuite</h3>
+        <p>When your website is down, difficult to update, or no longer properly supported, HostSuite helps you diagnose issues, regain control and keep your digital presence maintained.</p>
+        <a href="https://hostsuite.vobels.com.ng">Explore website management <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+
+    <article class="vobels-platform-row" data-motion="rise">
+      <div class="vobels-platform-row__visual vobels-platform-row__visual--bizos">
+        <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1000&q=85" alt="Business documents being reviewed" loading="lazy" decoding="async" />
+        <span>02 / BUSINESS OPERATIONS</span>
+      </div>
+      <div class="vobels-platform-row__copy">
+        <span class="vobels-platform-row__eyebrow">BUSINESS READINESS & OPERATIONS</span>
+        <h3>BizOS Suite</h3>
+        <p>When business documents, compliance requirements and essential records become difficult to coordinate, BizOS Suite helps bring the work into better order.</p>
+        <a href="https://bizos-suite.pages.dev">Explore business operations <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="vobels-partnership" aria-labelledby="vobels-partnership-title" data-motion="rise">
+  <div class="vobels-partnership__mark" aria-hidden="true">V.</div>
+  <div class="vobels-partnership__copy">
+    <p class="vobels-eyebrow"><span></span> How we approach the work</p>
+    <h2 id="vobels-partnership-title">Start with the challenge. Find the right way forward.</h2>
+    <p>We take time to understand what your business needs, identify the practical next steps and connect you with the right service or solution. Not every business needs the same thing, and support should reflect that.</p>
+  </div>
+  <a href="/about" class="vobels-partnership__link">Get to know Vobels <span aria-hidden="true">↗</span></a>
+</section>
+
 <style>
-  .vobels-ecosystem { padding:clamp(64px,8vw,104px) 0 clamp(58px,7vw,88px); border-top:1px solid var(--vobels-line); }
-  .vobels-ecosystem__heading { display:grid; grid-template-columns:minmax(0,1fr) minmax(220px,.55fr); column-gap:36px; align-items:end; margin-bottom:30px; }
-  .vobels-ecosystem__heading .vobels-eyebrow { grid-column:1/-1; }
-  .vobels-ecosystem__heading h2 { max-width:690px; margin:18px 0 0; font:700 clamp(2rem,3.6vw,3.35rem)/1.08 var(--font-display); letter-spacing:-.045em; }
-  .vobels-ecosystem__heading > p:last-child { max-width:340px; margin:0 0 5px; color:var(--vobels-muted); font-size:14px; line-height:1.7; }
-  .vobels-ecosystem__grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
-  .vobels-platform { position:relative; display:flex; min-height:380px; flex-direction:column; justify-content:space-between; overflow:hidden; padding:clamp(22px,3.5vw,38px); background:#241d29; color:#fff; text-decoration:none; isolation:isolate; }
-  .vobels-platform > img { position:absolute; z-index:-2; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .55s ease; }
-  .vobels-platform:hover > img { transform:scale(1.045); }
-  .vobels-platform__shade { position:absolute; z-index:-1; inset:0; background:linear-gradient(90deg,rgba(22,17,26,.88),rgba(22,17,26,.55) 65%,rgba(22,17,26,.34)),linear-gradient(0deg,rgba(22,17,26,.45),transparent 55%); }
-  .vobels-platform__content { display:flex; max-width:510px; flex-direction:column; align-items:flex-start; margin:auto 0; padding:34px 0; }
-  .vobels-platform__eyebrow { color:#dec9ed; font:700 9px/1.5 var(--font-sans); letter-spacing:.17em; }
-  .vobels-platform__content strong { margin-top:15px; color:#fff; font:700 clamp(2.25rem,4vw,3.5rem)/1.04 var(--font-display); letter-spacing:-.05em; }
-  .vobels-platform__description { max-width:420px; margin-top:15px; color:rgba(255,255,255,.84); font-size:15px; line-height:1.65; }
-  .vobels-platform__link { display:inline-flex; align-items:center; gap:14px; margin-top:26px; padding-bottom:7px; border-bottom:1px solid rgba(255,255,255,.65); color:#fff; font-size:12px; font-weight:700; }
-  .vobels-platform__number { color:rgba(255,255,255,.66); font:600 9px/1.5 var(--font-sans); letter-spacing:.15em; }
-  .vobels-ecosystem__other { display:flex; align-items:center; justify-content:space-between; gap:24px; margin-top:22px; padding:22px 0 0; border-top:1px solid var(--vobels-line); }
-  .vobels-ecosystem__other-label { color:var(--vobels-purple); font:700 9px/1.4 var(--font-sans); letter-spacing:.16em; }
-  .vobels-ecosystem__other p { margin:5px 0 0; color:var(--vobels-muted); font-size:13px; }
-  .vobels-ecosystem__other a { display:inline-flex; flex-shrink:0; align-items:center; gap:14px; color:var(--vobels-purple); font-size:12px; font-weight:700; text-decoration:none; }
-  .vobels-ecosystem__other a:hover { text-decoration:underline; text-underline-offset:4px; }
-  @media(max-width:760px) {
-    .vobels-ecosystem__heading { grid-template-columns:1fr; gap:12px; }
-    .vobels-ecosystem__heading .vobels-eyebrow { grid-column:auto; }
-    .vobels-ecosystem__heading > p:last-child { margin-top:4px; }
-    .vobels-ecosystem__grid { grid-template-columns:1fr; gap:12px; }
-    .vobels-platform { min-height:330px; }
-    .vobels-ecosystem__other { align-items:flex-start; flex-direction:column; gap:15px; }
+  .vobels-capabilities {
+    display:grid; grid-template-columns:minmax(250px,.78fr) minmax(0,1.22fr);
+    gap:clamp(38px,7vw,100px); padding:clamp(68px,9vw,116px) 0;
+    border-top:1px solid var(--vobels-line);
   }
-  @media(prefers-reduced-motion:reduce) { .vobels-platform > img { transition:none; } .vobels-platform:hover > img { transform:none; } }
+  .vobels-capabilities__intro { align-self:start; }
+  .vobels-capabilities__intro h2,.vobels-platforms__heading h2 {
+    max-width:520px; margin:22px 0 0;
+    color:var(--vobels-ink); font:750 clamp(2rem,3.5vw,3.35rem)/1.08 var(--font-display);
+    letter-spacing:-.065em;
+  }
+  .vobels-capabilities__intro h2 em,.vobels-platforms__heading h2 em { color:var(--vobels-purple); font-style:normal; }
+  .vobels-capabilities__intro > p:not(.vobels-eyebrow) {
+    max-width:390px; margin:22px 0 0; color:var(--vobels-muted); font-size:14px; line-height:1.8;
+  }
+  .vobels-text-link {
+    display:inline-flex; align-items:center; gap:13px; margin-top:25px;
+    color:var(--vobels-purple); font-size:12px; font-weight:700; text-decoration:none;
+  }
+  .vobels-text-link:hover { text-decoration:underline; text-underline-offset:4px; }
+  .vobels-capabilities__list { border-top:1px solid var(--vobels-line); }
+  .vobels-capability {
+    display:grid; grid-template-columns:34px minmax(0,1fr) 22px; gap:16px; align-items:start;
+    padding:23px 0 24px; border-bottom:1px solid var(--vobels-line);
+    color:inherit; text-decoration:none; transition:padding .22s ease,background .22s ease;
+  }
+  .vobels-capability:hover { padding-left:10px; padding-right:10px; background:#faf8fc; }
+  .vobels-capability__index { padding-top:4px; color:#9a91a2; font:600 10px/1.4 var(--font-sans); }
+  .vobels-capability__body { display:flex; flex-direction:column; align-items:flex-start; }
+  .vobels-capability__label { color:var(--vobels-purple); font:700 8px/1.5 var(--font-sans); letter-spacing:.14em; text-transform:uppercase; }
+  .vobels-capability__body strong { margin-top:5px; color:var(--vobels-ink); font:700 clamp(1.2rem,2vw,1.65rem)/1.2 var(--font-display); letter-spacing:-.045em; }
+  .vobels-capability__description { max-width:570px; margin-top:8px; color:var(--vobels-muted); font-size:12px; line-height:1.7; }
+  .vobels-capability__arrow { padding-top:2px; color:#8b8194; font-size:18px; transition:transform .2s ease,color .2s ease; }
+  .vobels-capability:hover .vobels-capability__arrow { color:var(--vobels-purple); transform:translate(3px,-3px); }
+  .vobels-capabilities__more { margin:17px 0 0; color:var(--vobels-muted); font-size:11px; line-height:1.7; }
+  .vobels-capabilities__more a { color:var(--vobels-purple); font-weight:700; text-decoration:none; }
+  .vobels-journey {
+    position:relative; display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+    min-height:490px; margin:clamp(22px,3vw,36px) calc(50% - 50vw) clamp(64px,8vw,100px);
+    overflow:hidden; background:#211827; color:#fff;
+  }
+  .vobels-journey__image {
+    min-height:490px; background:
+      linear-gradient(90deg,rgba(23,17,27,.1),rgba(23,17,27,.18)),
+      url("https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1500&q=85") center/cover;
+  }
+  .vobels-journey__content {
+    display:flex; flex-direction:column; justify-content:center; align-items:flex-start;
+    padding:clamp(36px,6vw,76px) max(26px,calc((100vw - 1180px)/2)) clamp(36px,6vw,76px) clamp(34px,5vw,68px);
+  }
+  .vobels-journey .vobels-eyebrow { color:#d7c3e5; }
+  .vobels-journey h2 {
+    max-width:590px; margin:22px 0 0; color:#fff;
+    font:750 clamp(2.15rem,3.8vw,3.55rem)/1.06 var(--font-display); letter-spacing:-.065em;
+  }
+  .vobels-journey h2 em { color:#d7c3e5; font-style:normal; }
+  .vobels-journey__content > p:not(.vobels-eyebrow) {
+    max-width:500px; margin:19px 0 0; color:rgba(255,255,255,.72); font-size:13px; line-height:1.8;
+  }
+  .vobels-journey__stages {
+    display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px;
+    width:100%; margin-top:35px; padding-top:20px; border-top:1px solid rgba(255,255,255,.22);
+  }
+  .vobels-journey__stages > div { display:flex; flex-direction:column; align-items:flex-start; gap:6px; }
+  .vobels-journey__stages span { color:#cbb7dc; font:600 9px/1 var(--font-sans); }
+  .vobels-journey__stages strong { color:#fff; font:700 13px/1.2 var(--font-display); }
+  .vobels-journey__stages small { color:rgba(255,255,255,.55); font-size:9px; line-height:1.5; }
+  .vobels-platforms { padding:0 0 clamp(66px,8vw,104px); }
+  .vobels-platforms__heading {
+    display:grid; grid-template-columns:minmax(0,1fr) minmax(240px,.6fr);
+    gap:36px; align-items:end; margin-bottom:34px;
+  }
+  .vobels-platforms__heading h2 { max-width:620px; }
+  .vobels-platforms__heading > p { max-width:380px; margin:0 0 5px; color:var(--vobels-muted); font-size:13px; line-height:1.8; }
+  .vobels-platforms__list { border-top:1px solid var(--vobels-line); }
+  .vobels-platform-row {
+    display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);
+    gap:clamp(28px,5vw,64px); align-items:center; padding:26px 0;
+    border-bottom:1px solid var(--vobels-line);
+  }
+  .vobels-platform-row__visual { position:relative; min-height:260px; overflow:hidden; background:#28202d; }
+  .vobels-platform-row__visual::after {
+    position:absolute; inset:0; content:"";
+    background:linear-gradient(0deg,rgba(25,18,30,.66),rgba(25,18,30,.02) 60%);
+  }
+  .vobels-platform-row__visual img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .7s cubic-bezier(.2,.7,.2,1); }
+  .vobels-platform-row:hover .vobels-platform-row__visual img { transform:scale(1.035); }
+  .vobels-platform-row__visual span {
+    position:absolute; z-index:1; left:20px; bottom:18px;
+    color:#fff; font:700 8px/1.4 var(--font-sans); letter-spacing:.15em;
+  }
+  .vobels-platform-row__copy { max-width:550px; padding:12px 0; }
+  .vobels-platform-row__eyebrow { color:var(--vobels-purple); font:700 8px/1.5 var(--font-sans); letter-spacing:.15em; }
+  .vobels-platform-row__copy h3 {
+    margin:11px 0 0; color:var(--vobels-ink);
+    font:750 clamp(2rem,3vw,2.8rem)/1.05 var(--font-display); letter-spacing:-.065em;
+  }
+  .vobels-platform-row__copy p { max-width:510px; margin:13px 0 0; color:var(--vobels-muted); font-size:13px; line-height:1.8; }
+  .vobels-platform-row__copy a {
+    display:inline-flex; align-items:center; gap:14px; margin-top:21px;
+    color:var(--vobels-purple); font-size:11px; font-weight:700; text-decoration:none;
+  }
+  .vobels-platform-row__copy a:hover { text-decoration:underline; text-underline-offset:4px; }
+  .vobels-partnership {
+    display:grid; grid-template-columns:90px minmax(0,1fr) auto; gap:25px; align-items:center;
+    padding:clamp(32px,5vw,54px) 0; border-top:1px solid var(--vobels-line);
+    border-bottom:1px solid var(--vobels-line);
+  }
+  .vobels-partnership__mark {
+    display:flex; width:76px; height:76px; align-items:center; justify-content:center;
+    border:1px solid #e4d9ec; color:var(--vobels-purple);
+    font:400 43px/.9 var(--font-logo);
+  }
+  .vobels-partnership__copy h2 {
+    max-width:650px; margin:12px 0 0; color:var(--vobels-ink);
+    font:750 clamp(1.55rem,2.5vw,2.2rem)/1.12 var(--font-display); letter-spacing:-.055em;
+  }
+  .vobels-partnership__copy > p:not(.vobels-eyebrow) {
+    max-width:640px; margin:11px 0 0; color:var(--vobels-muted); font-size:12px; line-height:1.75;
+  }
+  .vobels-partnership__link {
+    display:inline-flex; align-items:center; gap:12px; flex:0 0 auto;
+    color:var(--vobels-purple); font-size:11px; font-weight:700; text-decoration:none;
+  }
+  .vobels-partnership__link:hover { text-decoration:underline; text-underline-offset:4px; }
+  @media(max-width:900px) {
+    .vobels-capabilities { grid-template-columns:1fr; gap:35px; }
+    .vobels-capabilities__intro { max-width:650px; }
+    .vobels-journey { grid-template-columns:.75fr 1.25fr; }
+    .vobels-journey__content { padding-left:30px; }
+    .vobels-platforms__heading { grid-template-columns:1fr; gap:14px; }
+    .vobels-partnership { grid-template-columns:72px minmax(0,1fr); }
+    .vobels-partnership__mark { width:64px; height:64px; font-size:36px; }
+    .vobels-partnership__link { grid-column:2; }
+  }
+  @media(max-width:640px) {
+    .vobels-capabilities { padding:62px 0; gap:29px; }
+    .vobels-capability { grid-template-columns:27px minmax(0,1fr) 18px; gap:10px; padding:20px 0; }
+    .vobels-capability:hover { padding-left:5px; padding-right:5px; }
+    .vobels-capability__description { font-size:11px; }
+    .vobels-journey { grid-template-columns:1fr; margin:8px -20px 62px; }
+    .vobels-journey__image { min-height:235px; }
+    .vobels-journey__content { padding:34px 22px 38px; }
+    .vobels-journey h2 { font-size:clamp(2rem,8vw,2.7rem); }
+    .vobels-journey__stages { gap:8px; margin-top:27px; }
+    .vobels-journey__stages strong { font-size:12px; }
+    .vobels-journey__stages small { font-size:8px; }
+    .vobels-platforms { padding-bottom:62px; }
+    .vobels-platforms__heading { gap:12px; margin-bottom:23px; }
+    .vobels-platforms__heading h2 { font-size:clamp(2rem,8vw,2.7rem); }
+    .vobels-platform-row { grid-template-columns:1fr; gap:17px; padding:20px 0; }
+    .vobels-platform-row__visual { min-height:210px; }
+    .vobels-platform-row__copy { padding:0 2px 4px; }
+    .vobels-platform-row__copy h3 { font-size:2.15rem; }
+    .vobels-partnership { grid-template-columns:54px minmax(0,1fr); gap:15px; padding:30px 0; }
+    .vobels-partnership__mark { width:50px; height:50px; font-size:29px; }
+    .vobels-partnership__copy h2 { font-size:1.55rem; }
+    .vobels-partnership__link { grid-column:2; margin-top:0; }
+  }
+  @media(prefers-reduced-motion:reduce) {
+    .vobels-capability,.vobels-platform-row__visual img { transition:none; }
+    .vobels-platform-row:hover .vobels-platform-row__visual img { transform:none; }
+  }
 </style>
