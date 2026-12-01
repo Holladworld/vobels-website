@@ -43,8 +43,8 @@ try {
 
 </AdminLayout>
 <script>
-  const checkButton = document.getElementById("check-integrations");
-  const resultText = document.getElementById("integration-result");
+  const checkButton = document.getElementById("check-integrations") as HTMLButtonElement | null;
+  const resultText = document.getElementById("integration-result") as HTMLParagraphElement | null;
   checkButton?.addEventListener("click", async () => {
     checkButton.disabled = true;
     checkButton.textContent = "Checking...";
