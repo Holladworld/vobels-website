@@ -8,7 +8,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
   const isAdminApi = path.startsWith("/api/v1/admin/");
   const isLoginPage = path === "/admin/login";
   const isLoginApi = path === "/api/v1/admin/login";
-  const isContentMutation = path.startsWith("/api/v1/posts") && request.method !== "GET" && request.method !== "HEAD";
+  const isContentMutation = path.startsWith("/api/v1/posts") && context.request.method !== "GET" && context.request.method !== "HEAD";
 
   if (isLoginPage || isLoginApi) return next();
   if (!isAdminPage && !isAdminApi && !isContentMutation) return next();
