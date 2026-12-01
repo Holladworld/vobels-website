@@ -1,5 +1,6 @@
 import type { APIRoute } from "astro";
 import { env } from "cloudflare:workers";
+import { enforceRateLimit, readJsonBodyLimited } from "@/lib/rate-limit";
 
 const json = (body: Record<string, unknown>, status = 200) =>
   new Response(JSON.stringify(body), {
@@ -16,11 +17,8 @@ export const POST: APIRoute = async ({ request, url }) => {
   if (!(request.headers.get("content-type") || "").toLowerCase().includes("application/json")) {
     return json({ success: false, error: "Unsupported submission format." }, 415);
   }
-  const contentLength = Number(request.headers.get("content-length") || 0);
-  if (contentLength > 30000) return json({ success: false, error: "Submission is too large." }, 413);
-
   try {
-    const incoming = await request.json() as Record<string, unknown>;
+    const incoming = await readJsonBodyLimited(request, 30000);
     const kind = clean(incoming.kind, 40);
     const fields = incoming.fields && typeof incoming.fields === "object" && !Array.isArray(incoming.fields)
       ? incoming.fields as Record<string, unknown>
@@ -28,6 +26,16 @@ export const POST: APIRoute = async ({ request, url }) => {
 
     // Quietly accept honeypot submissions without forwarding them to the data store.
     if (clean(fields.website, 200)) return json({ success: true });
+
+    const rateDb = (env as unknown as { VOBELS_DB?: Parameters<typeof enforceRateLimit>[0] }).VOBELS_DB;
+    if (!rateDb) return json({ success: false, error: "Our enquiry service is temporarily unavailable." }, 503);
+    const rate = await enforceRateLimit(rateDb, "enquiry", request.headers.get("cf-connecting-ip") || "unknown", 8, 900);
+    if (!rate.allowed) {
+      return new Response(JSON.stringify({ success: false, error: "Too many submissions. Please try again later." }), {
+        status: 429,
+        headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "Retry-After": String(rate.retryAfter) },
+      });
+    }
 
     const allowedKinds = ["service", "contact", "calculator", "campaign"];
     if (!allowedKinds.includes(kind)) return json({ success: false, error: "Invalid enquiry type." }, 400);
@@ -103,6 +111,12 @@ export const POST: APIRoute = async ({ request, url }) => {
 
     return json({ success: true, recordId, whatsappUrl });
   } catch (error) {
+    if (error instanceof Error && error.message === "BODY_TOO_LARGE") {
+      return json({ success: false, error: "Submission is too large." }, 413);
+    }
+    if (error instanceof SyntaxError || (error instanceof Error && error.message === "INVALID_BODY")) {
+      return json({ success: false, error: "Please submit a valid form." }, 400);
+    }
     console.error("Vobels enquiry submission failed:", error instanceof Error ? error.message : "Unknown error");
     return json({ success: false, error: "Something went wrong while sending your enquiry. Please try again." }, 500);
   }
