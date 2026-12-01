@@ -53,6 +53,10 @@ Rate limits currently use a shared fixed window keyed by a SHA-256 hash of the C
 
 Do not configure `VOBELS_ENQUIRY_WEBHOOK_URL`; the website now reuses `GOOGLE_SHEET_URL`. Keep all secrets out of Git.
 
+### Preview environment
+
+Cloudflare Preview deployments have their own variables and secrets. Before testing the admin login on a branch preview, configure `VOBELS_ADMIN_EMAIL`, `VOBELS_ADMIN_PASSWORD`, and `VOBELS_ADMIN_SESSION_SECRET` in the Preview environment, along with the other required secrets and the `VOBELS_DB` binding. Use the intended admin credentials for that environment. After changing Preview secrets or bindings, trigger a fresh deployment of the branch so the deployed Worker receives the updated configuration. Keep Production settings separate; this preview setup does not require changing or deploying `main`.
+
 ## Integration health check
 
 After the Apps Script deployment, D1 binding and Cloudflare secrets are configured, sign in to the admin and request `GET /api/v1/admin/integrations`. The endpoint is protected by the admin session and reports only boolean health results for D1, Apps Script, the existing spreadsheet and Gmail authorization. It does not reveal secrets or customer records.
