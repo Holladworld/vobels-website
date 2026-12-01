@@ -64,6 +64,46 @@ const slides = [
   }
   .vobels-banner__action { display:block; margin-top:5px; color:rgba(255,255,255,.76); font-size:10px; }
   .vobels-banner__index { align-self:flex-end; color:#ffffff; font:600 10px/1 var(--font-sans); white-space:nowrap; }
+  @media(max-width:640px) {
+    .vobels-banner { min-height:106px; padding:10px; }
+    .vobels-banner__slides { min-height:82px; }
+    .vobels-banner__slide { padding:12px 14px; }
+    .vobels-banner__slide h2 { font-size:clamp(1rem,4.3vw,1.3rem); }
+    .vobels-banner__action { font-size:9px; }
+    .vobels-banner__index { display:none; }
+  }
+  @media(prefers-reduced-motion:reduce) { .vobels-banner__slide { transition:none; } }
+</style>
 
+<script>
+  const root = document.querySelector(".vobels-banner");
+  if (root && !root.hasAttribute("data-initialized")) {
+    root.setAttribute("data-initialized", "true");
+    const slides = Array.from(root.querySelectorAll(".vobels-banner__slide"));
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let active = 0;
+    let timer;
 
+    const show = (index) => {
+      active = (index + slides.length) % slides.length;
+      slides.forEach((slide, i) => {
+        const selected = i === active;
+        slide.classList.toggle("is-active", selected);
+        slide.setAttribute("aria-hidden", selected ? "false" : "true");
+      });
+    };
+    const stop = () => window.clearInterval(timer);
+    const start = () => {
+      stop();
+      if (!reducedMotion) timer = window.setInterval(() => show(active + 1), 4500);
+    };
+
+    root.addEventListener("mouseenter", stop);
+    root.addEventListener("mouseleave", start);
+    root.addEventListener("focusin", stop);
+    root.addEventListener("focusout", (event) => {
+      if (!root.contains(event.relatedTarget)) start();
+    });
+    start();
+  }
 </script>
