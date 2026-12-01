@@ -19,7 +19,9 @@ import Ecosystem from "@/components/ecosystem.astro";
 </Layout>
 
 <script>
+  const home = document.querySelector(".vobels-home");
   const motionItems = document.querySelectorAll(".vobels-home [data-motion]");
+  home?.classList.add("motion-ready");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   if (reduceMotion || !("IntersectionObserver" in window)) {
