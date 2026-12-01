@@ -10,6 +10,7 @@ const registrations = [
   { group: "Intellectual Property", items: ["Trademark Registration", "Patent Filing", "Copyright Protection"] },
   { group: "Compliance & Licenses", items: ["Tax Clearance Certificate", "SCUML Registration", "NAFDAC", "Export Licence (NEPC)"] }
 ];
+import EnquiryFormHandler from "@/components/enquiry-form-handler.astro";
 ---
 
 <Layout title="Business Formation & Structure | Vobels">
@@ -71,7 +72,7 @@ const registrations = [
         <p class="text-zinc-500 mt-2">Select your track to begin the verification process.</p>
       </div>
 
-      <form id="vobelsIntake" action="https://formspree.io/f/YOUR_ID" method="POST" class="space-y-8">
+      <form id="vobelsIntake" data-vobels-enquiry="service" data-service="formation" method="POST" class="space-y-8">
         
         <div class="p-6 bg-zinc-50 rounded-2xl border border-zinc-100">
           <label class="block text-xs font-bold uppercase tracking-widest mb-4 text-black text-center">What is the objective?</label>
@@ -195,4 +196,5 @@ const registrations = [
       </p>
     </div>
   </Container>
+  <EnquiryFormHandler />
 </Layout>
