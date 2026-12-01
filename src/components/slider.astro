@@ -1,52 +1,18 @@
 ---
 const slides = [
-  {
-    title: "Register your CAC.",
-    action: "Register your business",
-    href: "/service/formation",
-    image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1600&q=80",
-    alt: "Business documents on a desk"
-  },
-  {
-    title: "Let us manage your website.",
-    action: "Website management",
-    href: "https://hostsuite.vobels.com.ng",
-    image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1600&q=80",
-    alt: "Website development workspace"
-  },
-  {
-    title: "Renew your domain on time.",
-    action: "Get domain support",
-    href: "https://hostsuite.vobels.com.ng",
-    image: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1600&q=80",
-    alt: "Team working with digital tools"
-  },
-  {
-    title: "Keep your business compliance in order.",
-    action: "Business operations",
-    href: "https://bizos-suite.pages.dev",
-    image: "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1600&q=80",
-    alt: "Business paperwork being reviewed"
-  },
-  {
-    title: "Build a brand people remember.",
-    action: "Explore our services",
-    href: "/services",
-    image: "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1600&q=80",
-    alt: "Colleagues planning a business"
-  }
+  { title: "Register your CAC.", action: "Business registration", href: "/service/formation" },
+  { title: "Let us manage your website.", action: "Website management", href: "https://hostsuite.vobels.com.ng" },
+  { title: "Renew your domain on time.", action: "Domain support", href: "https://hostsuite.vobels.com.ng" },
+  { title: "Keep your business compliance in order.", action: "Business operations", href: "https://bizos-suite.pages.dev" },
+  { title: "Build a brand people remember.", action: "Branding services", href: "/service/identity" }
 ];
 ---
 
-<section class="vobels-banner" aria-label="Explore Vobels services">
+<section class="vobels-banner" aria-label="Business services highlights">
   <div class="vobels-banner__slides" id="vobels-banner-slides">
     {slides.map((slide, index) => (
-      <article
-        class:list={["vobels-banner__slide", index === 0 && "is-active"]}
-        aria-hidden={index === 0 ? "false" : "true"}
-        style={`--banner-image: url("${slide.image}")`}
-      >
-        <img class="vobels-banner__image" src={slide.image} alt="" aria-hidden="true" loading={index === 0 ? "eager" : "lazy"} decoding="async" />
+      <article class:list={["vobels-banner__slide", index === 0 && "is-active"]} aria-hidden={index === 0 ? "false" : "true"}>
+        <span class="vobels-banner__label">HOW WE CAN HELP</span>
         <h2>{slide.title}</h2>
         <a class="vobels-banner__action" href={slide.href} tabindex={index === 0 ? 0 : -1}>
           {slide.action}<span aria-hidden="true">↗</span>
@@ -54,77 +20,67 @@ const slides = [
       </article>
     ))}
   </div>
-  <div class="vobels-banner__toolbar">
+  <div class="vobels-banner__navigation" aria-label="Banner controls">
     <span class="vobels-banner__count" aria-live="polite"><span id="vobels-banner-current">01</span><span aria-hidden="true"> / </span>05</span>
-    <div class="vobels-banner__navigation" aria-label="Banner controls">
-      <button type="button" id="vobels-banner-prev" aria-label="Previous message">←</button>
-      <button type="button" id="vobels-banner-next" aria-label="Next message">→</button>
-    </div>
+    <button type="button" id="vobels-banner-prev" aria-label="Previous service">←</button>
+    <button type="button" id="vobels-banner-next" aria-label="Next service">→</button>
   </div>
 </section>
 
 <style>
-  .vobels-banner { margin:0 0 clamp(58px,7vw,88px); color:#fff; }
-  .vobels-banner__slides { position:relative; min-height:116px; }
-  .vobels-banner__slide {
-    position:absolute; inset:0; display:flex; align-items:center; justify-content:space-between;
-    gap:24px; min-height:116px; overflow:hidden; padding:22px clamp(22px,4vw,44px);
-    background-image:var(--banner-image); background-position:center 48%; background-size:cover;
-    opacity:0; visibility:hidden; transition:opacity .3s ease,visibility .3s;
+  .vobels-banner {
+    display:flex; align-items:center; justify-content:space-between; gap:22px;
+    min-height:88px; margin:0 0 clamp(54px,7vw,88px); padding:15px clamp(18px,3vw,30px);
+    border:1px solid #e6deed; background:#f8f6fa; color:var(--vobels-ink);
   }
-  .vobels-banner__slide::after {
-    position:absolute; inset:0; z-index:0; content:"";
-    background:linear-gradient(90deg,rgba(20,14,23,.88),rgba(20,14,23,.63) 68%,rgba(20,14,23,.48));
-    pointer-events:none;
+  .vobels-banner__slides { position:relative; display:flex; flex:1; min-width:0; min-height:54px; align-items:center; }
+  .vobels-banner__slide {
+    position:absolute; inset:0; display:flex; align-items:center; gap:clamp(14px,2.5vw,30px);
+    opacity:0; visibility:hidden; transition:opacity .28s ease,visibility .28s;
   }
   .vobels-banner__slide.is-active { position:relative; opacity:1; visibility:visible; }
-  .vobels-banner__image { display:none; }
+  .vobels-banner__label {
+    flex:0 0 auto; color:var(--vobels-purple); font:700 8px/1.4 var(--font-sans);
+    letter-spacing:.15em; text-transform:uppercase;
+  }
   .vobels-banner__slide h2 {
-    position:relative; z-index:1; max-width:760px; margin:0;
-    color:#fff; font:650 clamp(1.35rem,2.7vw,2rem)/1.12 var(--font-display);
-    letter-spacing:-.04em;
+    margin:0; color:var(--vobels-ink); font:700 clamp(1.1rem,2vw,1.5rem)/1.2 var(--font-display);
+    letter-spacing:-.045em;
   }
   .vobels-banner__action {
-    position:relative; z-index:1; display:inline-flex; align-items:center; justify-content:center;
-    gap:16px; flex:0 0 auto; min-height:44px; padding:0 17px;
-    border:1px solid rgba(255,255,255,.82); background:rgba(255,255,255,.1);
-    color:#fff; font:650 11px/1.2 var(--font-sans); text-decoration:none; white-space:nowrap;
-    transition:background .2s ease,color .2s ease,border-color .2s ease;
+    display:inline-flex; flex:0 0 auto; align-items:center; gap:10px; margin-left:auto;
+    color:var(--vobels-purple); font:700 10px/1.4 var(--font-sans); text-decoration:none;
   }
-  .vobels-banner__action:hover { border-color:#fff; background:#fff; color:#21191f; }
-  .vobels-banner__action span { font-size:15px; }
-  .vobels-banner__toolbar {
-    display:flex; align-items:center; justify-content:space-between;
-    min-height:52px; padding:8px 2px 0; color:#655d66;
-  }
-  .vobels-banner__count { font:600 10px/1 var(--font-sans); letter-spacing:.08em; }
-  .vobels-banner__navigation { display:flex; gap:8px; }
+  .vobels-banner__action:hover { text-decoration:underline; text-underline-offset:4px; }
+  .vobels-banner__action span { font-size:14px; }
+  .vobels-banner__navigation { display:flex; flex:0 0 auto; align-items:center; gap:7px; }
+  .vobels-banner__count { margin-right:5px; color:#81798a; font:600 9px/1 var(--font-sans); letter-spacing:.08em; }
   .vobels-banner__navigation button {
-    display:flex; width:40px; min-width:40px; min-height:40px; height:40px;
-    align-items:center; justify-content:center; border:1px solid #cfc8d1;
-    background:transparent; color:#342a36; font-size:17px; cursor:pointer;
+    display:flex; width:34px; min-width:34px; min-height:34px; height:34px;
+    align-items:center; justify-content:center; border:1px solid #d8cfdf;
+    background:transparent; color:#342a36; font-size:15px; cursor:pointer;
     transition:background .2s ease,color .2s ease,border-color .2s ease;
   }
-  .vobels-banner__navigation button:hover { border-color:#5D2A86; background:#5D2A86; color:#fff; }
-  .vobels-banner__slide:focus-within,.vobels-banner__navigation button:focus-visible {
-    outline:2px solid #5D2A86; outline-offset:3px;
+  .vobels-banner__navigation button:hover { border-color:var(--vobels-purple); background:var(--vobels-purple); color:#fff; }
+  .vobels-banner__navigation button:focus-visible { outline:2px solid var(--vobels-purple); outline-offset:3px; }
+  @media(max-width:760px) {
+    .vobels-banner { min-height:78px; gap:12px; padding:12px 14px; }
+    .vobels-banner__slides { min-height:52px; }
+    .vobels-banner__slide { display:grid; grid-template-columns:1fr auto; gap:4px 10px; align-content:center; }
+    .vobels-banner__label { grid-column:1/-1; font-size:7px; }
+    .vobels-banner__slide h2 { font-size:clamp(1rem,4vw,1.2rem); }
+    .vobels-banner__action { gap:5px; font-size:8px; white-space:nowrap; }
+    .vobels-banner__navigation { gap:4px; }
+    .vobels-banner__count { display:none; }
+    .vobels-banner__navigation button { width:30px; min-width:30px; min-height:30px; height:30px; }
   }
-  @media(max-width:640px) {
-    .vobels-banner { margin-left:-20px; margin-right:-20px; }
-    .vobels-banner__slides { min-height:112px; }
-    .vobels-banner__slide { min-height:112px; gap:12px; padding:16px 18px; }
-    .vobels-banner__slide::after { background:rgba(20,14,23,.72); }
-    .vobels-banner__slide h2 { max-width:58%; font-size:clamp(1.15rem,5.4vw,1.5rem); }
-    .vobels-banner__action { min-height:38px; gap:8px; padding:0 10px; font-size:9px; white-space:normal; text-align:left; }
-    .vobels-banner__toolbar { min-height:48px; padding:7px 16px 0; }
-    .vobels-banner__navigation button { width:38px; min-width:38px; min-height:38px; height:38px; }
+  @media(max-width:420px) {
+    .vobels-banner { align-items:center; }
+    .vobels-banner__slide { grid-template-columns:1fr; }
+    .vobels-banner__action { margin-left:0; }
+    .vobels-banner__navigation { flex-direction:column; }
   }
-  @media(max-width:360px) {
-    .vobels-banner__slide { align-items:flex-start; flex-direction:column; justify-content:center; gap:10px; }
-    .vobels-banner__slide h2 { max-width:100%; }
-    .vobels-banner__action { min-height:34px; }
-  }
-  @media(prefers-reduced-motion:reduce) { .vobels-banner__slide,.vobels-banner__action,.vobels-banner__navigation button { transition:none; } }
+  @media(prefers-reduced-motion:reduce) { .vobels-banner__slide,.vobels-banner__navigation button { transition:none; } }
 </style>
 
 <script>
@@ -153,7 +109,7 @@ const slides = [
     const stop = () => window.clearInterval(timer);
     const start = () => {
       stop();
-      if (!reducedMotion) timer = window.setInterval(() => show(active + 1), 3000);
+      if (!reducedMotion) timer = window.setInterval(() => show(active + 1), 3200);
     };
 
     previous?.addEventListener("click", () => { show(active - 1); start(); });
