@@ -94,6 +94,7 @@ const packages = [
     isCustom: true
   }
 ];
+import EnquiryFormHandler from "@/components/enquiry-form-handler.astro";
 ---
 
 <Layout title="Foreign Business Registration in Nigeria | Vobels">
@@ -313,7 +314,7 @@ const packages = [
         <p class="text-zinc-500 mt-2">Tell us about your international business and we will guide you through the process.</p>
       </div>
 
-      <form action="https://formspree.io/f/YOUR_ID" method="POST" class="space-y-6">
+      <form data-vobels-enquiry="service" data-service="foreign-registration" method="POST" class="space-y-6">
         <div class="grid md:grid-cols-2 gap-6">
           <div>
             <label class="block text-xs font-bold uppercase mb-2">Company Name</label>
@@ -376,4 +377,5 @@ const packages = [
       </a>
     </div>
   </Container>
+  <EnquiryFormHandler />
 </Layout>
