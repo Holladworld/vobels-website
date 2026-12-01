@@ -1,5 +1,6 @@
 import type { APIRoute } from "astro";
 import { env } from "cloudflare:workers";
+import { enforceRateLimit, readJsonBodyLimited } from "@/lib/rate-limit";
 
 const json = (body: Record<string, unknown>, status = 200) =>
   new Response(JSON.stringify(body), {
@@ -12,7 +13,16 @@ export const POST: APIRoute = async ({ request }) => {
     if (!(request.headers.get("content-type") || "").toLowerCase().includes("application/json")) {
       return json({ success: false, error: "Unsupported submission format." }, 415);
     }
-    const body = await request.json() as Record<string, unknown>;
+    const body = await readJsonBodyLimited(request, 5000);
+    const rateDb = (env as unknown as { VOBELS_DB?: any }).VOBELS_DB;
+    if (!rateDb) return json({ success: false, error: "Our signup service is temporarily unavailable." }, 503);
+    const rate = await enforceRateLimit(rateDb, "marketing-signup", request.headers.get("cf-connecting-ip") || "unknown", 5, 900);
+    if (!rate.allowed) {
+      return new Response(JSON.stringify({ success: false, error: "Too many signup attempts. Please try again later." }), {
+        status: 429,
+        headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "Retry-After": String(rate.retryAfter) },
+      });
+    }
     const email = typeof body.email === "string" ? body.email.trim().toLowerCase().slice(0, 254) : "";
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return json({ success: false, error: "Please provide a valid email address." }, 400);
@@ -47,6 +57,12 @@ export const POST: APIRoute = async ({ request }) => {
     }
     return json({ success: true, emailStatus: result.emailStatus || "UNKNOWN" });
   } catch (error) {
+    if (error instanceof Error && error.message === "BODY_TOO_LARGE") {
+      return json({ success: false, error: "Submission is too large." }, 413);
+    }
+    if (error instanceof SyntaxError || (error instanceof Error && error.message === "INVALID_BODY")) {
+      return json({ success: false, error: "Please submit a valid form." }, 400);
+    }
     console.error("Campaign lead capture failed:", error instanceof Error ? error.message : "Unknown error");
     return json({ success: false, error: "Unable to save your details. Please try again." }, 500);
   }
