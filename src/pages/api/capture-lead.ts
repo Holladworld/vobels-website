@@ -24,26 +24,19 @@ export const POST: APIRoute = async ({ request }) => {
       return json({ success: false, error: "Our enquiry service is temporarily unavailable." }, 503);
     }
 
+    if (body.consent !== true) return json({ success: false, error: "Please confirm that you want the requested e-book email." }, 400);
+
     const payload = {
-      kind: "campaign",
-      service: "Website lead capture",
-      name: "Website lead",
       email,
-      phone: "",
-      message: "",
-      fields: {
-        businessType: typeof body.businessType === "string" ? body.businessType.slice(0, 120) : "",
-        shareCapital: typeof body.shareCapital === "string" || typeof body.shareCapital === "number" ? String(body.shareCapital).slice(0, 80) : "",
-        source: typeof body.source === "string" ? body.source.slice(0, 120) : "website",
-      },
-      pageUrl: typeof body.pageUrl === "string" ? body.pageUrl.slice(0, 1000) : "",
-      submittedAt: new Date().toISOString(),
+      name: typeof body.name === "string" ? body.name.slice(0, 160) : "",
+      source: typeof body.source === "string" ? body.source.slice(0, 120) : "website",
+      consent: true,
     };
 
     const response = await fetch(webhookUrl, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ action: "CREATE_ENQUIRY", token: secret, payload }),
+      body: JSON.stringify({ action: "SUBSCRIBE_MARKETING", token: secret, payload }),
       redirect: "follow",
     });
     if (!response.ok) return json({ success: false, error: "We couldn't save your details. Please try again." }, 502);
