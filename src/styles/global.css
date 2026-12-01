@@ -566,4 +566,13 @@
 .vobels-site main :is(.border-zinc-100,.border-zinc-200,.border-gray-100,.border-gray-200) { border-color:#e5e5e5!important; }
 .vobels-site main [class*='text-green-'],.vobels-site main [class*='text-emerald-'],.vobels-site main [class*='text-blue-'],.vobels-site main [class*='text-indigo-'],.vobels-site main [class*='text-violet-'] { color:#5D2A86!important; }
 .vobels-site main :is(.bg-green-500,.bg-green-600,.bg-emerald-500,.bg-emerald-600) { background:#5D2A86!important; }
-\n.vobels-site main a[class*='px-'][class*='py-'][class*='bg-'],.vobels-site main button[class*='px-'][class*='py-'][class*='bg-'] { border-radius:2px!important; font:700 12px/1.2 var(--font-sans)!important; letter-spacing:.02em; }\n.vobels-site main :is(a,button)[class*='bg-black'] { background:#5D2A86!important; border-color:#5D2A86!important; color:#fff!important; }\n.vobels-site main :is(a,button)[class*='bg-black']:hover { background:#43205f!important; border-color:#43205f!important; }
+
+.vobels-site main a[class*='px-'][class*='py-'][class*='bg-'],.vobels-site main button[class*='px-'][class*='py-'][class*='bg-'] { border-radius:2px!important; font:700 12px/1.2 var(--font-sans)!important; letter-spacing:.02em; }
+.vobels-site main :is(a,button)[class*='bg-black'] { background:#5D2A86!important; border-color:#5D2A86!important; color:#fff!important; }
+.vobels-site main :is(a,button)[class*='bg-black']:hover { background:#43205f!important; border-color:#43205f!important; }
+/* Keep all public page accents within the single approved purple. */
+.vobels-site main [style*="color:"],.vobels-site main [class*="text-purple-"],.vobels-site main [class*="text-indigo-"],.vobels-site main [class*="text-violet-"] { }
+.vobels-site main :is(.text-purple-600,.text-purple-700,.text-indigo-600,.text-violet-600) { color:#5D2A86!important; }
+.vobels-site main :is(.bg-purple-50,.bg-purple-100,.bg-indigo-50,.bg-violet-50) { background:#fff!important; }
+.vobels-site main :is(.bg-purple-600,.bg-indigo-600,.bg-violet-600) { background:#5D2A86!important; }
+.vobels-site main :is(.border-purple-100,.border-purple-200,.border-indigo-100,.border-violet-100) { border-color:#e5e5e5!important; }
