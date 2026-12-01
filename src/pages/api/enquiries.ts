@@ -50,7 +50,7 @@ export const POST: APIRoute = async ({ request, url }) => {
       safeFields[safeKey] = typeof value === "string" ? clean(value, 3000) : JSON.stringify(value).slice(0, 5000);
     }
 
-    const webhookUrl = env.VOBELS_ENQUIRY_WEBHOOK_URL;
+    const webhookUrl = env.GOOGLE_SHEET_URL;
     const secret = env.VOBELS_ENQUIRY_SECRET;
     if (!webhookUrl || !secret) {
       console.error("Vobels enquiry backend is not configured.");
