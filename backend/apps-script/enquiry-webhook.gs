@@ -96,26 +96,72 @@ function subscribeMarketing(data) {
   if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return output({ success: false, error: "A valid email address is required" });
   }
+  if (data.consent !== true) {
+    return output({ success: false, error: "Consent is required for the requested email" });
+  }
+
   var lock = LockService.getScriptLock();
   lock.waitLock(10000);
+  var row;
+  var sheet;
   try {
-    var sheet = getSheet("Marketing_Subscribers", [
-      "Email", "Name", "Source", "Consent", "Subscribed At", "Status"
+    sheet = getSheet("Marketing_Subscribers", [
+      "Email", "Name", "Source", "Consent", "Subscribed At", "Status", "Welcome Email Status"
     ]);
     var values = sheet.getDataRange().getValues();
     for (var i = 1; i < values.length; i++) {
       if (String(values[i][0]).toLowerCase() === email) {
-        return output({ success: true, saved: true, alreadySubscribed: true });
+        return output({ success: true, saved: true, alreadySubscribed: true, emailStatus: values[i][6] || "UNKNOWN" });
       }
     }
     sheet.appendRow([
       email, text(data.name, 160), text(data.source, 120),
-      data.consent === true ? "YES" : "NO", new Date().toISOString(), "ACTIVE"
+      "YES - REQUESTED FREE E-BOOK", new Date().toISOString(), "ACTIVE", "PENDING"
     ]);
+    row = sheet.getLastRow();
   } finally {
     lock.releaseLock();
   }
-  return output({ success: true, saved: true });
+
+  var emailStatus = "FAILED";
+  try {
+    sendEbookEmail(email);
+    emailStatus = "SENT";
+  } catch (mailError) {
+    console.error("Subscriber saved; ebook email failed", mailError && mailError.message);
+  }
+  try {
+    sheet.getRange(row, 7).setValue(emailStatus);
+  } catch (statusError) {
+    console.error("Could not update welcome email status", statusError && statusError.message);
+  }
+  return output({ success: true, saved: true, emailStatus: emailStatus });
+}
+
+function sendEbookEmail(email) {
+  var preview = "https://drive.google.com/file/d/11fQ5pJ7k5JrQmeuF7WpZ82Ar9RvxzgzC/preview";
+  var download = "https://drive.google.com/uc?export=download&id=11fQ5pJ7k5JrQmeuF7WpZ82Ar9RvxzgzC";
+  var subject = "Your Free E-book: From Small Business to Enterprise - Vobels Limited";
+  var plain = [
+    "Thank you for requesting the Vobels business growth e-book.",
+    "",
+    "Read online: " + preview,
+    "Download PDF: " + download,
+    "",
+    "The guide covers business growth stages, CAC registration, trademarks, branding, digital presence, scalable systems and a 90-day action plan.",
+    "",
+    "Need help? https://vobels.com.ng/contact",
+    "",
+    "The Vobels Team"
+  ].join("\n");
+  var html = '<div style="font-family:Arial,sans-serif;line-height:1.6;color:#222;max-width:600px;margin:auto;padding:24px">' +
+    '<h2>Vobels Limited</h2><h3>Your free business growth guide</h3>' +
+    '<p>Thank you for requesting <strong>From Small Business to Enterprise: A Practical Growth Guide for Nigerian Entrepreneurs</strong>.</p>' +
+    '<p><a href="' + preview + '">Read online</a> &nbsp;|&nbsp; <a href="' + download + '">Download PDF</a></p>' +
+    '<p>The guide covers business growth stages, CAC registration, trademarks, branding, digital presence, scalable systems and a 90-day action plan.</p>' +
+    '<p>Need help implementing these strategies? <a href="https://vobels.com.ng/contact">Talk to our team</a>.</p>' +
+    '<p>Best regards,<br><strong>The Vobels Team</strong></p></div>';
+  MailApp.sendEmail({ to: email, subject: subject, body: plain, htmlBody: html, name: "Vobels Limited" });
 }
 
 function getSheet(name, headers) {
