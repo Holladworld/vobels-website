@@ -129,8 +129,8 @@
 .vobels-button:hover { transform: translateY(-2px); }
 .vobels-button--dark { background: var(--vobels-purple); color: white; border: 1px solid var(--vobels-purple); }
 .vobels-button--dark:hover { background: #43205f; border-color: #43205f; color: white; }
-.vobels-button--light { background: #ffffff; color: var(--vobels-dark); border: 1px solid  #ffffff; }
-.vobels-button--light:hover { background: #ffffff; border-color: #eee4f6; color: var(--vobels-dark); }
+.vobels-button--light { background: #ffffff; color: #5D2A86; border: 1px solid #5D2A86; }
+.vobels-button--light:hover { background: #5D2A86; border-color: #5D2A86; color: #ffffff; }
 .vobels-button--outline { color: #fff; border: 1px solid var(--vobels-dark); background: var(--vobels-dark); }
 .vobels-button--outline:hover { border-color: #000000; background: #40333d; color: #fff; }
 .vobels-button--outline-light { color: #fff; border: 1px solid #000000; background: #21191f; }
@@ -554,11 +554,18 @@
   background:#43205f!important; border-color:#43205f!important; color:#fff!important;
 }
 .vobels-site main :is(a[class*="bg-zinc-100"],a[class*="bg-gray-100"],a[class*="bg-white"][class*="border"],button[class*="bg-white"][class*="border"]) {
-  background:#fff!important; color:#000!important; border:1px solid #000!important;
+  background:#fff!important; color:#5D2A86!important; border:1px solid #5D2A86!important;
   font:700 12px/1.2 var(--font-sans)!important; border-radius:2px!important;
 }
+
+.vobels-site main .vobels-button--light {
+  background:#ffffff!important; color:#5D2A86!important; border-color:#5D2A86!important;
+}
+.vobels-site main .vobels-button--light:hover {
+  background:#5D2A86!important; color:#ffffff!important; border-color:#5D2A86!important;
+}
 .vobels-site main :is(a[class*="bg-zinc-100"],a[class*="bg-gray-100"],a[class*="bg-white"][class*="border"],button[class*="bg-white"][class*="border"]):hover {
-  background:#000!important; color:#fff!important; border-color:#000!important;
+  background:#5D2A86!important; color:#fff!important; border-color:#5D2A86!important;
 }
 .vobels-site main [class*='text-zinc-'],.vobels-site main [class*='text-gray-'],.vobels-site main [class*='text-slate-'] { color:inherit!important; }
 .vobels-site main :is(.text-purple-600,.text-indigo-600,.text-violet-600) { color:#5D2A86!important; }
