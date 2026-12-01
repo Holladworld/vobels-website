@@ -25,7 +25,7 @@ if (!post || post.draft) return new Response("Post not found", { status: 404 });
       <article class="vobels-blog-article__content prose prose-lg max-w-none mx-auto">
         <Fragment set:html={post.content} />
       </article>
-      <div class="vobels-blog-article__back"><a href="/blog">← Back to all posts</a></div>
+      <div class="vobels-blog-article__back"><a href="/blog">Back to all posts</a></div>
     </div>
   </Container>
 </Layout>
