@@ -59,6 +59,22 @@ import EnquiryFormHandler from "@/components/enquiry-form-handler.astro";
   <Button type="submit" size="lg" block>Send Message</Button>
 </form>
 <EnquiryFormHandler />
+<script is:inline>
+  (() => {
+    const params = new URLSearchParams(window.location.search);
+    const serviceName = params.get("serviceName");
+    if (!serviceName) return;
+    const form = document.getElementById("contact-form");
+    const message = form?.querySelector('textarea[name="message"]');
+    if (!form || !message) return;
+    form.dataset.service = serviceName.slice(0, 100);
+    const amount = Number(params.get("amount"));
+    const currency = params.get("currency") === "USD" ? "USD" : "NGN";
+    const price = Number.isFinite(amount) && amount > 0 ? (currency === "USD" ? "$" : "₦") + amount.toLocaleString() : "";
+    if (!message.value.trim()) message.value = "I'm interested in " + serviceName + (price ? " (listed price: " + price + ")." : ".") + " Please guide me through the next steps.";
+  })();
+</script>
+
 
 <style>
   .invalid-feedback,
