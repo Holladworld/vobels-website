@@ -9,12 +9,14 @@ export const GET: APIRoute = async () => {
   const db = (env as unknown as { VOBELS_DB?: D1DatabaseLike }).VOBELS_DB;
   const sheetUrl = env.GOOGLE_SHEET_URL;
   const secret = env.VOBELS_ENQUIRY_SECRET;
-  const checks: Record<string, boolean> = { database: false, appsScript: false, spreadsheet: false, gmail: false };
+  const checks: Record<string, boolean> = { database: false, blogStorage: false, rateLimits: false, appsScript: false, spreadsheet: false, gmail: false };
 
   try {
     if (db) {
-      await db.prepare("SELECT 1 AS ok").first();
+      const tables = await db.prepare("SELECT COUNT(*) AS count FROM sqlite_master WHERE type = 'table' AND name IN ('blog_posts', 'request_rate_limits')").first<{ count: number }>();
       checks.database = true;
+      checks.blogStorage = Number(tables?.count || 0) >= 1;
+      checks.rateLimits = Number(tables?.count || 0) >= 2;
     }
   } catch (error) {
     console.error("D1 integration health check failed:", error);
@@ -39,7 +41,7 @@ export const GET: APIRoute = async () => {
     }
   }
 
-  const healthy = checks.database && checks.appsScript && checks.spreadsheet && checks.gmail;
+  const healthy = checks.database && checks.blogStorage && checks.rateLimits && checks.appsScript && checks.spreadsheet && checks.gmail;
   return new Response(JSON.stringify({
     success: healthy,
     checks,
