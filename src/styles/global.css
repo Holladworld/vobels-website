@@ -538,7 +538,7 @@
 
 /* Site-wide Vobels system: black, white and one purple. */
 .vobels-site { font-family:var(--font-sans)!important; color:#000!important; background:#fff!important; }
-.vobels-site main :is(h1,h2,h3,h4,h5,h6) { font-family:var(--font-display)!important; color:#000; letter-spacing:-.04em; }
+.vobels-site main :is(h1,h2,h3,h4,h5,h6) { font-family:var(--font-display)!important; color:inherit; letter-spacing:-.04em; }
 .vobels-site main h1 { font-size:clamp(2.35rem,5vw,4.25rem); font-weight:750; line-height:1.08; }
 .vobels-site main h2 { font-size:clamp(1.85rem,3.5vw,3rem); font-weight:700; line-height:1.14; }
 .vobels-site main h3 { font-size:clamp(1.25rem,2.2vw,1.75rem); font-weight:650; line-height:1.22; }
@@ -560,9 +560,10 @@
 .vobels-site main :is(a[class*="bg-zinc-100"],a[class*="bg-gray-100"],a[class*="bg-white"][class*="border"],button[class*="bg-white"][class*="border"]):hover {
   background:#000!important; color:#fff!important; border-color:#000!important;
 }
-.vobels-site main :is(.text-zinc-500,.text-zinc-600,.text-gray-500,.text-gray-600) { color:#555!important; }
+.vobels-site main [class*='text-zinc-'],.vobels-site main [class*='text-gray-'],.vobels-site main [class*='text-slate-'] { color:inherit!important; }
 .vobels-site main :is(.text-purple-600,.text-indigo-600,.text-violet-600) { color:#5D2A86!important; }
 .vobels-site main :is(.bg-zinc-50,.bg-zinc-100,.bg-gray-50,.bg-gray-100) { background:#fff!important; }
 .vobels-site main :is(.border-zinc-100,.border-zinc-200,.border-gray-100,.border-gray-200) { border-color:#e5e5e5!important; }
-.vobels-site main :is(.text-green-500,.text-green-600,.text-emerald-500,.text-emerald-600) { color:#000!important; }
+.vobels-site main [class*='text-green-'],.vobels-site main [class*='text-emerald-'],.vobels-site main [class*='text-blue-'],.vobels-site main [class*='text-indigo-'],.vobels-site main [class*='text-violet-'] { color:#5D2A86!important; }
 .vobels-site main :is(.bg-green-500,.bg-green-600,.bg-emerald-500,.bg-emerald-600) { background:#5D2A86!important; }
+\n.vobels-site main a[class*='px-'][class*='py-'][class*='bg-'],.vobels-site main button[class*='px-'][class*='py-'][class*='bg-'] { border-radius:2px!important; font:700 12px/1.2 var(--font-sans)!important; letter-spacing:.02em; }\n.vobels-site main :is(a,button)[class*='bg-black'] { background:#5D2A86!important; border-color:#5D2A86!important; color:#fff!important; }\n.vobels-site main :is(a,button)[class*='bg-black']:hover { background:#43205f!important; border-color:#43205f!important; }
