@@ -649,3 +649,25 @@ body.vobels-site main :is(h3, h4, h5, h6) {
 body.vobels-site .vobels-wordmark span {
   font-family: "Anton", Impact, sans-serif !important;
 }
+
+/* Final alignment pass: centre labels consistently in every button-like control.
+   Plain text links remain inline and are not affected. */
+.vobels-site main :is(button, input[type="submit"], input[type="button"], .vobels-button, a.btn, a.button, a[class*="bg-"][class*="px-"], a[class*="border"][class*="px-"]) {
+  box-sizing: border-box;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  vertical-align: middle;
+  line-height: 1.2 !important;
+  padding-block: 0 !important;
+}
+
+.vobels-site main :is(button, input[type="submit"], input[type="button"], .vobels-button, a.btn, a.button, a[class*="bg-"][class*="px-"], a[class*="border"][class*="px-"]) > * {
+  align-self: center;
+  line-height: inherit;
+}
+
+.vobels-site main :is(button, input[type="submit"], input[type="button"], .vobels-button, a.btn, a.button, a[class*="bg-"][class*="px-"], a[class*="border"][class*="px-"]):disabled {
+  cursor: not-allowed;
+}
