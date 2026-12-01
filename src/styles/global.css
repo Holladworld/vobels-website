@@ -622,17 +622,28 @@
 .vobels-site main :is(.eyebrow,.vobels-eyebrow,.platform-label,.vobels-calculator__step,.vobels-package__tag) { color:#5D2A86!important; }
 .vobels-site main :is(.vobels-cta,.services-contact,.products-contact,.platform-panel,.vobels-process,.vobels-product) :is(p,li,small,label) { color:#fff!important; }
 
-/* One Vobels type system across every page.
-   Manrope is reserved for headings; DM Sans carries all interface and body copy.
-   The wordmark keeps its separate Anton treatment. These family-only overrides
-   intentionally preserve each page's existing size, weight, spacing and layout. */
+/* One consistent Vobels typography system across every public page.
+   Manrope headings share the homepage's calm weight and tight tracking.
+   DM Sans carries body/interface text; Anton is reserved for the wordmark. */
 body.vobels-site,
-body.vobels-site :where(p, li, a, button, input, select, textarea, label, span, small, strong, em, b, i, blockquote, figcaption, th, td, summary, dt, dd, legend, option) {
+body.vobels-site main :is(p, li, a, button, input, select, textarea, label, span, small, strong, em, b, i, blockquote, figcaption, th, td, summary, dt, dd, legend, option) {
   font-family: "DM Sans", ui-sans-serif, system-ui, sans-serif !important;
 }
 
-body.vobels-site :where(h1, h2, h3, h4, h5, h6, .font-display) {
+body.vobels-site main :is(h1, h2, h3, h4, h5, h6) {
   font-family: "Manrope", "DM Sans", ui-sans-serif, system-ui, sans-serif !important;
+  font-synthesis: none;
+  font-style: normal;
+  letter-spacing: -0.04em !important;
+}
+
+body.vobels-site main h1,
+body.vobels-site main h2 {
+  font-weight: 700 !important;
+}
+
+body.vobels-site main :is(h3, h4, h5, h6) {
+  font-weight: 600 !important;
 }
 
 body.vobels-site .vobels-wordmark span {
