@@ -22,14 +22,38 @@ Both tabs are created inside the existing `Vobels_Master_Finance` spreadsheet by
 Optional Script Property:
 - `VOBELS_ENQUIRY_NOTIFY_EMAIL` — inbox for enquiry notifications. If omitted, the existing Vobels contact inbox is used.
 
+## Persistent blog storage and shared rate limiting
+
+Dynamic posts created in the admin are stored in Cloudflare D1, not the Worker filesystem or process memory. The same D1 database stores shared rate-limit counters for admin login and public enquiries.
+
+1. In Cloudflare, create a D1 database named `vobels-website-data`.
+2. Apply `migrations/0001_blog_and_rate_limits.sql` to that database (Cloudflare D1 → database → Console, or `npx wrangler d1 execute vobels-website-data --remote --file=migrations/0001_blog_and_rate_limits.sql`).
+3. Bind the database to the production Worker as `VOBELS_DB`. The binding name is case-sensitive.
+4. Add the same D1 binding to the preview/staging Worker before testing there.
+5. Add the database binding to `wrangler.toml` using the database ID Cloudflare gives you. Do not use a placeholder ID in a deployment.
+
+The D1 database is a prerequisite for admin login, dynamic blog publishing, and enquiry submissions. Existing Markdown/MDX blog articles remain in the repository and are combined with D1 posts. New posts survive Worker restarts and deployments.
+
+Rate limits currently use a shared fixed window keyed by a SHA-256 hash of the Cloudflare client IP; raw IP addresses are not stored:
+- Admin login: 5 attempts per 15 minutes.
+- Public enquiries: 8 submissions per 15 minutes.
+- Oversized enquiry JSON is rejected while streaming, including when Content-Length is absent.
+
 ## Cloudflare variables
 
 - `GOOGLE_SHEET_URL` — existing Apps Script URL; retain its current value.
 - `VOBELS_ENQUIRY_SECRET` — same secret as the Apps Script property.
 - `VOBELS_WHATSAPP_NUMBER` — business WhatsApp number in international digits-only format.
 - `VOBELS_ADMIN_SESSION_SECRET` — separate strong secret for admin session signing.
+- D1 binding `VOBELS_DB` — persistent blog and rate-limit database.
 
 Do not configure `VOBELS_ENQUIRY_WEBHOOK_URL`; the website now reuses `GOOGLE_SHEET_URL`. Keep all secrets out of Git.
+
+## Integration health check
+
+After the Apps Script deployment, D1 binding and Cloudflare secrets are configured, sign in to the admin and request `GET /api/v1/admin/integrations`. The endpoint is protected by the admin session and reports only boolean health results for D1, Apps Script, the existing spreadsheet and Gmail authorization. It does not reveal secrets or customer records.
+
+A healthy response is required before the enquiry or admin features are considered live. This check verifies connectivity and authorization; it does not replace the form, payment or Flipbook regression tests below.
 
 ## Testing before going live
 
