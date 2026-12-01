@@ -1,27 +1,43 @@
 ---
 const slides = [
-  { title: "Register your CAC.", action: "Business registration services", href: "/service/formation" },
-  { title: "Let us manage your website.", action: "Website management services", href: "/service/technology" },
-  { title: "Keep your website and domain in good shape.", action: "Domain support", href: "https://hostsuite.vobels.com.ng" },
-  { title: "Bring order to your business operations.", action: "Business operations services", href: "/service/operations" },
-  { title: "Build a brand people remember.", action: "Branding services", href: "/service/identity" }
+  {
+    title: "Register your business.",
+    action: "Business registration",
+    image: "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=2000&q=85"
+  },
+  {
+    title: "Manage your website.",
+    action: "Website management",
+    image: "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=2000&q=85"
+  },
+  {
+    title: "Bring order to business operations.",
+    action: "Business operations",
+    image: "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=2000&q=85"
+  },
+  {
+    title: "Build for what comes next.",
+    action: "Growth & expansion",
+    image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=2000&q=85"
+  }
 ];
 ---
 
-<section class="vobels-banner" aria-label="Business services highlights">
+<section class="vobels-banner" aria-label="Vobels services">
   <div class="vobels-banner__slides" id="vobels-banner-slides">
     {slides.map((slide, index) => (
-      <article class:list={["vobels-banner__slide", index === 0 && "is-active"]} aria-hidden={index === 0 ? "false" : "true"}>
-        <span class="vobels-banner__label">HOW WE CAN HELP</span>
-        <h2>{slide.title}</h2>
-        <a class="vobels-banner__action" href={slide.href} tabindex={index === 0 ? 0 : -1}>
-          {slide.action}
-        </a>
+      <article class:list={["vobels-banner__slide", index === 0 && "is-active"]} aria-hidden={index === 0 ? "false" : "true"} style={`--banner-image:url("${slide.image}")`}>
+        <div class="vobels-banner__copy">
+          <span class="vobels-banner__label">HOW WE CAN HELP</span>
+          <h2>{slide.title}</h2>
+          <span class="vobels-banner__action">{slide.action}</span>
+        </div>
+        <span class="vobels-banner__index">{String(index + 1).padStart(2, "0")} / 04</span>
       </article>
     ))}
   </div>
   <div class="vobels-banner__navigation" aria-label="Banner controls">
-    <span class="vobels-banner__count" aria-live="polite"><span id="vobels-banner-current">01</span><span aria-hidden="true"> / </span>05</span>
+    <span class="vobels-banner__count"><span id="vobels-banner-current">01</span> / 04</span>
     <button type="button" id="vobels-banner-prev" aria-label="Previous service">←</button>
     <button type="button" id="vobels-banner-next" aria-label="Next service">→</button>
   </div>
@@ -29,58 +45,50 @@ const slides = [
 
 <style>
   .vobels-banner {
-    display:flex; align-items:center; justify-content:space-between; gap:22px;
-    min-height:88px; margin:0 0 clamp(54px,7vw,88px); padding:15px clamp(18px,3vw,30px);
-    border:1px solid #e6deed; background:#f8f6fa; color:var(--vobels-ink);
+    position:relative; display:flex; align-items:center; justify-content:space-between; gap:20px;
+    min-height:112px; margin:0 0 clamp(54px,7vw,84px); padding:16px clamp(18px,3vw,30px);
+    overflow:hidden; background:#21191f; color:#fff;
   }
-  .vobels-banner__slides { position:relative; display:flex; flex:1; min-width:0; min-height:54px; align-items:center; }
+  .vobels-banner__slides { position:relative; display:flex; flex:1; min-width:0; min-height:80px; align-items:center; }
   .vobels-banner__slide {
-    position:absolute; inset:0; display:flex; align-items:center; gap:clamp(14px,2.5vw,30px);
-    opacity:0; visibility:hidden; transition:opacity .28s ease,visibility .28s;
+    position:absolute; inset:0; display:flex; align-items:center; justify-content:space-between; gap:20px;
+    padding:14px clamp(18px,3vw,34px); overflow:hidden; background-image:var(--banner-image);
+    background-position:center 45%; background-size:cover; opacity:0; visibility:hidden;
+    transition:opacity .35s ease,visibility .35s ease;
+  }
+  .vobels-banner__slide::before {
+    position:absolute; inset:0; content:"";
+    background:linear-gradient(90deg,rgba(20,14,23,.88),rgba(20,14,23,.68) 65%,rgba(20,14,23,.48));
   }
   .vobels-banner__slide.is-active { position:relative; opacity:1; visibility:visible; }
-  .vobels-banner__label {
-    flex:0 0 auto; color:var(--vobels-purple); font:700 8px/1.4 var(--font-sans);
-    letter-spacing:.15em; text-transform:uppercase;
-  }
+  .vobels-banner__copy,.vobels-banner__index { position:relative; z-index:1; }
+  .vobels-banner__label { color:#dfc8f0; font:700 8px/1.4 var(--font-sans); letter-spacing:.15em; }
   .vobels-banner__slide h2 {
-    margin:0; color:var(--vobels-ink); font:700 clamp(1.1rem,2vw,1.5rem)/1.2 var(--font-display);
+    margin:6px 0 0; color:#fff; font:700 clamp(1.15rem,2.4vw,1.75rem)/1.15 var(--font-display);
     letter-spacing:-.045em;
   }
-  .vobels-banner__action {
-    display:inline-flex; flex:0 0 auto; align-items:center; gap:10px; margin-left:auto;
-    color:var(--vobels-purple); font:700 10px/1.4 var(--font-sans); text-decoration:none;
-  }
-  .vobels-banner__action:hover { text-decoration:underline; text-underline-offset:4px; }
-  .vobels-banner__action span { font-size:14px; }
+  .vobels-banner__action { display:block; margin-top:5px; color:rgba(255,255,255,.76); font-size:10px; }
+  .vobels-banner__index { align-self:flex-end; color:#dfc8f0; font:600 10px/1 var(--font-sans); white-space:nowrap; }
   .vobels-banner__navigation { display:flex; flex:0 0 auto; align-items:center; gap:7px; }
-  .vobels-banner__count { margin-right:5px; color:#81798a; font:600 9px/1 var(--font-sans); letter-spacing:.08em; }
+  .vobels-banner__count { margin-right:4px; color:rgba(255,255,255,.7); font:600 9px/1 var(--font-sans); }
   .vobels-banner__navigation button {
-    display:flex; width:34px; min-width:34px; min-height:34px; height:34px;
-    align-items:center; justify-content:center; border:1px solid #d8cfdf;
-    background:transparent; color:#342a36; font-size:15px; cursor:pointer;
-    transition:background .2s ease,color .2s ease,border-color .2s ease;
+    display:flex; width:32px; min-width:32px; min-height:32px; height:32px;
+    align-items:center; justify-content:center; border:1px solid rgba(255,255,255,.45);
+    background:rgba(20,14,23,.3); color:#fff; font-size:14px; cursor:pointer;
   }
-  .vobels-banner__navigation button:hover { border-color:var(--vobels-purple); background:var(--vobels-purple); color:#fff; }
-  .vobels-banner__navigation button:focus-visible { outline:2px solid var(--vobels-purple); outline-offset:3px; }
-  @media(max-width:760px) {
-    .vobels-banner { min-height:78px; gap:12px; padding:12px 14px; }
-    .vobels-banner__slides { min-height:52px; }
-    .vobels-banner__slide { display:grid; grid-template-columns:1fr auto; gap:4px 10px; align-content:center; }
-    .vobels-banner__label { grid-column:1/-1; font-size:7px; }
-    .vobels-banner__slide h2 { font-size:clamp(1rem,4vw,1.2rem); }
-    .vobels-banner__action { gap:5px; font-size:8px; white-space:nowrap; }
-    .vobels-banner__navigation { gap:4px; }
-    .vobels-banner__count { display:none; }
-    .vobels-banner__navigation button { width:30px; min-width:30px; min-height:30px; height:30px; }
+  .vobels-banner__navigation button:hover { border-color:#dfc8f0; color:#dfc8f0; }
+  .vobels-banner__navigation button:focus-visible { outline:2px solid #dfc8f0; outline-offset:3px; }
+  @media(max-width:640px) {
+    .vobels-banner { min-height:106px; gap:8px; padding:10px; }
+    .vobels-banner__slides { min-height:82px; }
+    .vobels-banner__slide { padding:12px 14px; }
+    .vobels-banner__slide h2 { font-size:clamp(1rem,4.3vw,1.3rem); }
+    .vobels-banner__action { font-size:9px; }
+    .vobels-banner__index,.vobels-banner__count { display:none; }
+    .vobels-banner__navigation { flex-direction:column; gap:4px; }
+    .vobels-banner__navigation button { width:28px; min-width:28px; min-height:28px; height:28px; }
   }
-  @media(max-width:420px) {
-    .vobels-banner { align-items:center; }
-    .vobels-banner__slide { grid-template-columns:1fr; }
-    .vobels-banner__action { margin-left:0; }
-    .vobels-banner__navigation { flex-direction:column; }
-  }
-  @media(prefers-reduced-motion:reduce) { .vobels-banner__slide,.vobels-banner__navigation button { transition:none; } }
+  @media(prefers-reduced-motion:reduce) { .vobels-banner__slide { transition:none; } }
 </style>
 
 <script>
@@ -94,32 +102,26 @@ const slides = [
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let active = 0;
     let timer;
-
     const show = (index) => {
       active = (index + slides.length) % slides.length;
       slides.forEach((slide, i) => {
         const selected = i === active;
         slide.classList.toggle("is-active", selected);
         slide.setAttribute("aria-hidden", selected ? "false" : "true");
-        const action = slide.querySelector(".vobels-banner__action");
-        if (action) action.setAttribute("tabindex", selected ? "0" : "-1");
       });
       if (current) current.textContent = String(active + 1).padStart(2, "0");
     };
     const stop = () => window.clearInterval(timer);
     const start = () => {
       stop();
-      if (!reducedMotion) timer = window.setInterval(() => show(active + 1), 3200);
+      if (!reducedMotion) timer = window.setInterval(() => show(active + 1), 4500);
     };
-
     previous?.addEventListener("click", () => { show(active - 1); start(); });
     next?.addEventListener("click", () => { show(active + 1); start(); });
     root.addEventListener("mouseenter", stop);
     root.addEventListener("mouseleave", start);
     root.addEventListener("focusin", stop);
-    root.addEventListener("focusout", (event) => {
-      if (!root.contains(event.relatedTarget)) start();
-    });
+    root.addEventListener("focusout", (event) => { if (!root.contains(event.relatedTarget)) start(); });
     start();
   }
 </script>
