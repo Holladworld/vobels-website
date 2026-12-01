@@ -89,7 +89,19 @@ export const POST: APIRoute = async ({ request, url }) => {
       return json({ success: false, error: "We couldn't confirm that your enquiry was saved. Please try again." }, 502);
     }
 
-    return json({ success: true, recordId: result.recordId });
+    const whatsappNumber = (env.VOBELS_WHATSAPP_NUMBER || "").replace(/\D/g, "");
+    const recordId = typeof result.recordId === "string" ? result.recordId : "";
+    const whatsappMessage = [
+      "Hello Vobels, I have submitted an enquiry through your website.",
+      "Service: " + service,
+      "Enquiry reference: " + recordId,
+      "Please assist me with the next steps."
+    ].join("\n");
+    const whatsappUrl = whatsappNumber
+      ? "https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(whatsappMessage)
+      : undefined;
+
+    return json({ success: true, recordId, whatsappUrl });
   } catch (error) {
     console.error("Vobels enquiry submission failed:", error instanceof Error ? error.message : "Unknown error");
     return json({ success: false, error: "Something went wrong while sending your enquiry. Please try again." }, 500);
