@@ -2,15 +2,10 @@
 import Layout from "@/layouts/Layout.astro";
 import Container from "@/components/container.astro";
 import Sectionhead from "@/components/sectionhead.astro";
-import { posts, initializePosts } from "@/lib/posts-store";
+import { getAllPosts } from "@/lib/posts-store";
 
-// Load all posts
-await initializePosts();
-
-// Filter out drafts and sort by date
-const allPosts = posts
-  .filter(p => !p.draft)
-  .sort((a, b) => new Date(b.publishDate).getTime() - new Date(a.publishDate).getTime());
+// Load persistent admin posts alongside repository-managed articles.
+const allPosts = (await getAllPosts()).filter((post) => !post.draft);
 ---
 
 <Layout title="Journal | Vobels" description="Ideas, practical guidance and perspectives on business, technology and growth.">
