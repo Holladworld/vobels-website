@@ -595,3 +595,9 @@
 .vobels-site main :is(.products-hero,.product-lineup,.flipbook-feature__visual,.services-overview,.working-section) { background:#fff!important; }
 .vobels-site main :is(.platform-label,.platform-wordmark span) { color:#5D2A86!important; }
 .vobels-site main :is(.platform-panel,.services-contact,.products-contact) { background:#000!important; }
+
+
+/* Neutral text colours: body copy inherits black or white from its section. */
+.vobels-site main :is(p,li,small,label) { color:inherit!important; }
+.vobels-site main :is(.eyebrow,.vobels-eyebrow,.platform-label,.vobels-calculator__step,.vobels-package__tag) { color:#5D2A86!important; }
+.vobels-site main :is(.vobels-cta,.services-contact,.products-contact,.platform-panel,.vobels-process,.vobels-product) :is(p,li,small,label) { color:#fff!important; }
