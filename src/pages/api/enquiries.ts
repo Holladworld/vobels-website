@@ -1,0 +1,93 @@
+import type { APIRoute } from "astro";
+import { env } from "cloudflare:workers";
+
+const json = (body: Record<string, unknown>, status = 200) =>
+  new Response(JSON.stringify(body), {
+    status,
+    headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" },
+  });
+
+const clean = (value: unknown, max = 2000): string =>
+  typeof value === "string" ? value.trim().slice(0, max) : "";
+
+const validEmail = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+
+export const POST: APIRoute = async ({ request, url }) => {
+  if (!["application/json", "application/x-www-form-urlencoded", "multipart/form-data"].some(
+    (type) => (request.headers.get("content-type") || "").toLowerCase().includes(type),
+  )) return json({ success: false, error: "Unsupported submission format." }, 415);
+
+  try {
+    const incoming = await request.json() as Record<string, unknown>;
+    const kind = clean(incoming.kind, 40);
+    const fields = incoming.fields && typeof incoming.fields === "object" && !Array.isArray(incoming.fields)
+      ? incoming.fields as Record<string, unknown>
+      : {};
+
+    // Quietly accept honeypot submissions without forwarding them to the data store.
+    if (clean(fields.website, 200)) return json({ success: true });
+
+    const allowedKinds = ["service", "contact", "calculator", "campaign"];
+    if (!allowedKinds.includes(kind)) return json({ success: false, error: "Invalid enquiry type." }, 400);
+
+    const name = clean(incoming.name || fields.name || fields.client_name || fields.full_name, 160);
+    const email = clean(incoming.email || fields.email, 254).toLowerCase();
+    const phone = clean(incoming.phone || fields.phone || fields.whatsapp || fields.contact, 80);
+    const message = clean(incoming.message || fields.message, 5000);
+
+    if (name.length < 2) return json({ success: false, error: "Please enter your name." }, 400);
+    if (!email && !phone) return json({ success: false, error: "Please provide an email address or phone number." }, 400);
+    if (email && !validEmail(email)) return json({ success: false, error: "Please enter a valid email address." }, 400);
+
+    const service = clean(incoming.service, 100);
+    const safeFields: Record<string, string> = {};
+    for (const [key, value] of Object.entries(fields).slice(0, 60)) {
+      if (key === "website") continue;
+      safeFields[clean(key, 80)] = clean(value, 3000);
+    }
+
+    const webhookUrl = env.VOBELS_ENQUIRY_WEBHOOK_URL;
+    const secret = env.VOBELS_ENQUIRY_SECRET;
+    if (!webhookUrl || !secret) {
+      console.error("Vobels enquiry backend is not configured.");
+      return json({ success: false, error: "Our enquiry service is temporarily unavailable. Please try again shortly." }, 503);
+    }
+
+    const payload = {
+      kind,
+      service,
+      name,
+      email,
+      phone,
+      message,
+      fields: safeFields,
+      pageUrl: clean(incoming.pageUrl, 1000) || url.pathname,
+      referrer: clean(incoming.referrer, 1000),
+      submittedAt: new Date().toISOString(),
+      userAgent: clean(request.headers.get("user-agent"), 300),
+    };
+
+    const upstream = await fetch(webhookUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "CREATE_ENQUIRY", token: secret, payload }),
+      redirect: "follow",
+    });
+
+    if (!upstream.ok) {
+      console.error("Vobels enquiry backend returned HTTP", upstream.status);
+      return json({ success: false, error: "We couldn't save your enquiry. Please try again." }, 502);
+    }
+
+    const result = await upstream.json() as { success?: boolean; saved?: boolean; recordId?: string };
+    if (result.success !== true || result.saved !== true) {
+      console.error("Vobels enquiry backend did not confirm a saved record.");
+      return json({ success: false, error: "We couldn't confirm that your enquiry was saved. Please try again." }, 502);
+    }
+
+    return json({ success: true, recordId: result.recordId });
+  } catch (error) {
+    console.error("Vobels enquiry submission failed:", error instanceof Error ? error.message : "Unknown error");
+    return json({ success: false, error: "Something went wrong while sending your enquiry. Please try again." }, 500);
+  }
+};
