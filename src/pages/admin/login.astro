@@ -1,64 +1,276 @@
 ---
 ---
 
-<div class="min-h-screen flex items-center justify-center bg-gray-100 px-4">
+<main class="admin-login">
+  <section class="login-aside" aria-label="Vobels operations">
+    <a class="brand" href="/" aria-label="Vobels home">
+      <span class="brand-mark" aria-hidden="true">V</span>
+      <span>VOBELS<span class="brand-period">.</span></span>
+    </a>
 
-  <div class="w-full max-w-md bg-white rounded-2xl shadow-lg p-8">
-
-    <div class="text-center mb-6">
-      <h1 class="text-2xl font-bold">Vobels Admin</h1>
-      <p class="text-gray-500 text-sm">Sign in to continue</p>
+    <div class="aside-copy">
+      <p class="eyebrow"><span></span> INTERNAL OPERATIONS</p>
+      <h1>Good work<br />starts with<br /><em>good oversight.</em></h1>
+      <p class="aside-description">One secure space to manage the work behind Vobels — from publishing to business operations.</p>
     </div>
 
-    <form id="loginForm" class="space-y-4">
+    <div class="aside-bottom">
+      <span class="aside-rule"></span>
+      <span>BUILD. MANAGE. SCALE.</span>
+      <span class="aside-year">VOBELS LIMITED</span>
+    </div>
+    <div class="aside-orbit orbit-one"></div>
+    <div class="aside-orbit orbit-two"></div>
+  </section>
 
-      <input
-        name="email"
-        placeholder="Email"
-        class="w-full p-3 border rounded-lg"
-        required
-      />
+  <section class="login-main">
+    <div class="login-topline">
+      <span class="mobile-brand"><span class="brand-mark">V</span> VOBELS<span class="brand-period">.</span></span>
+      <span class="secure-label"><span class="secure-dot"></span> SECURE ADMIN ACCESS</span>
+    </div>
 
-      <input
-        name="password"
-        type="password"
-        placeholder="Password"
-        class="w-full p-3 border rounded-lg"
-        required
-      />
+    <div class="login-content">
+      <div class="login-heading">
+        <p class="eyebrow"><span></span> WELCOME BACK</p>
+        <h2>Sign in to<br />your workspace.</h2>
+        <p class="login-intro">Enter your administrator credentials to continue.</p>
+      </div>
 
-      <button class="w-full bg-black text-white p-3 rounded-lg">
-        Sign In
-      </button>
+      <form id="loginForm" class="login-form">
+        <div class="field">
+          <label for="admin-email">Email address</label>
+          <input
+            id="admin-email"
+            name="email"
+            type="email"
+            placeholder="you@vobels.com.ng"
+            autocomplete="username"
+            autocapitalize="none"
+            spellcheck="false"
+            required
+          />
+        </div>
 
-      <p id="error" class="text-red-500 text-sm hidden"></p>
+        <div class="field">
+          <div class="field-label-row">
+            <label for="admin-password">Password</label>
+          </div>
+          <div class="password-wrap">
+            <input
+              id="admin-password"
+              name="password"
+              type="password"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              required
+            />
+            <button class="password-toggle" id="togglePassword" type="button" aria-label="Show password" aria-pressed="false">
+              <svg class="eye-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                <circle cx="12" cy="12" r="2.7" stroke="currentColor" stroke-width="1.6"/>
+              </svg>
+            </button>
+          </div>
+        </div>
 
-    </form>
+        <p id="error" class="form-message" role="alert" aria-live="polite" hidden></p>
 
-  </div>
+        <button class="submit-button" id="submitButton" type="submit">
+          <span class="button-label">Sign in to workspace</span>
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </form>
 
-</div>
+      <div class="login-footnote">
+        <span class="lock-icon" aria-hidden="true">
+          <svg viewBox="0 0 20 20" fill="none"><rect x="4" y="8" width="12" height="9" rx="2" stroke="currentColor" stroke-width="1.4"/><path d="M7 8V5.8a3 3 0 0 1 6 0V8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        </span>
+        <span>Authorised personnel only. Your session is protected.</span>
+      </div>
+    </div>
+
+    <footer class="login-footer">
+      <span>© <span id="currentYear"></span> Vobels Limited</span>
+      <a href="/">Back to vobels.com.ng <span aria-hidden="true">↗</span></a>
+    </footer>
+  </section>
+</main>
+
+<style>
+  :global(html), :global(body) { min-height: 100%; margin: 0; background: #fff; }
+  :global(body) { font-family: "DM Sans", Inter, ui-sans-serif, system-ui, sans-serif; }
+  :global(body > *) { min-height: 100vh; }
+  .admin-login {
+    --ink: #211827;
+    --muted: #77717e;
+    --purple: #5d2a86;
+    min-height: 100svh;
+    display: grid;
+    grid-template-columns: minmax(0, .92fr) minmax(440px, 1.08fr);
+    color: var(--ink);
+    background: #fff;
+  }
+  .login-aside {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 100svh;
+    padding: clamp(34px, 5vw, 72px);
+    color: #fff;
+    background: #211827;
+  }
+  .login-aside::before {
+    position: absolute; z-index: -1; content: ""; inset: 0;
+    background: radial-gradient(ellipse at 82% 76%, rgba(111,65,143,.38), transparent 48%),
+      linear-gradient(145deg, rgba(33,24,39,.98), rgba(33,24,39,.94));
+  }
+  .brand { display: inline-flex; align-items: center; gap: 12px; width: fit-content; color: #fff; text-decoration: none; font: 700 16px/1 "DM Sans", sans-serif; letter-spacing: .15em; }
+  .brand-mark {
+    display: inline-grid; place-items: center; width: 36px; height: 36px;
+    border: 1px solid rgba(255,255,255,.55); color: #fff;
+    font: 700 19px/1 "Syne", sans-serif; letter-spacing: -.08em;
+  }
+  .brand-period { color: #bd9bd2; }
+  .aside-copy { position: relative; z-index: 1; max-width: 550px; margin: auto 0; padding: 76px 0; }
+  .eyebrow { display: flex; align-items: center; gap: 10px; margin: 0; color: var(--purple); font-size: 10px; font-weight: 700; letter-spacing: .19em; }
+  .eyebrow > span { width: 24px; height: 1px; background: currentColor; }
+  .login-aside .eyebrow { color: #c9addb; }
+  .aside-copy h1 { margin: 30px 0 0; font: 600 clamp(3.4rem, 6vw, 6.1rem)/.98 "Syne", "DM Sans", sans-serif; letter-spacing: -.085em; }
+  .aside-copy h1 em { color: #c9addb; font-style: normal; }
+  .aside-description { max-width: 360px; margin: 28px 0 0; color: rgba(255,255,255,.64); font-size: 14px; line-height: 1.85; }
+  .aside-bottom { display: flex; align-items: center; gap: 13px; color: rgba(255,255,255,.55); font-size: 9px; font-weight: 700; letter-spacing: .15em; }
+  .aside-rule { width: 28px; height: 1px; background: #bd9bd2; }
+  .aside-year { margin-left: auto; color: rgba(255,255,255,.38); }
+  .aside-orbit { position: absolute; z-index: -1; width: min(43vw, 520px); aspect-ratio: 1; border: 1px solid rgba(207,178,226,.11); border-radius: 50%; pointer-events: none; }
+  .orbit-one { right: -25%; bottom: -20%; }
+  .orbit-two { right: -15%; bottom: -10%; width: min(32vw, 390px); }
+  .login-main { display: flex; flex-direction: column; justify-content: space-between; min-width: 0; min-height: 100svh; padding: 34px clamp(28px, 7vw, 104px) 26px; }
+  .login-topline { display: flex; align-items: center; justify-content: flex-end; min-height: 36px; }
+  .secure-label { display: inline-flex; align-items: center; gap: 9px; color: #827b89; font-size: 9px; font-weight: 700; letter-spacing: .13em; }
+  .secure-dot { width: 7px; height: 7px; border-radius: 50%; background: #6a9b79; box-shadow: 0 0 0 3px #eaf3ec; }
+  .mobile-brand { display: none; }
+  .login-content { width: 100%; max-width: 430px; margin: auto; padding: 64px 0; }
+  .login-heading h2 { margin: 22px 0 0; font: 600 clamp(2.65rem, 4.2vw, 4.15rem)/1.02 "Syne", "DM Sans", sans-serif; letter-spacing: -.075em; }
+  .login-intro { margin: 18px 0 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
+  .login-form { display: grid; gap: 23px; margin-top: 42px; }
+  .field { display: grid; gap: 9px; }
+  .field label { color: #39313f; font-size: 12px; font-weight: 700; letter-spacing: .01em; }
+  .field input {
+    display: block; box-sizing: border-box; width: 100%; height: 54px; padding: 0 16px;
+    border: 1px solid #e4dfe8; border-radius: 3px; outline: none; background: #fff;
+    color: #211827; font: 400 14px/1 "DM Sans", sans-serif; transition: border-color .18s, box-shadow .18s;
+  }
+  .field input::placeholder { color: #aaa3af; }
+  .field input:focus { border-color: var(--purple); box-shadow: 0 0 0 3px rgba(93,42,134,.1); }
+  .password-wrap { position: relative; }
+  .password-wrap input { padding-right: 54px; }
+  .password-toggle { position: absolute; top: 5px; right: 5px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: transparent; color: #817987; cursor: pointer; }
+  .password-toggle:hover { color: var(--purple); }
+  .password-toggle svg { width: 20px; height: 20px; }
+  .submit-button {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; min-height: 56px;
+    margin-top: 3px; padding: 0 19px; border: 1px solid var(--purple); border-radius: 3px;
+    background: var(--purple); color: #fff; font: 700 12px/1 "DM Sans", sans-serif; cursor: pointer;
+    transition: background .2s, border-color .2s, transform .2s;
+  }
+  .submit-button:hover:not(:disabled) { background: #452064; border-color: #452064; transform: translateY(-1px); }
+  .submit-button:focus-visible, .password-toggle:focus-visible, .login-footer a:focus-visible { outline: 3px solid rgba(93,42,134,.28); outline-offset: 3px; }
+  .submit-button svg { width: 19px; height: 19px; }
+  .submit-button:disabled { opacity: .7; cursor: wait; }
+  .form-message { margin: -5px 0 -4px; padding: 12px 14px; border-left: 2px solid #b43b46; background: #fff3f3; color: #8f2732; font-size: 12px; line-height: 1.6; }
+  .form-message[hidden] { display: none; }
+  .login-footnote { display: flex; align-items: center; gap: 10px; margin-top: 27px; color: #89828f; font-size: 11px; line-height: 1.6; }
+  .lock-icon { display: inline-grid; place-items: center; flex: 0 0 25px; width: 25px; height: 25px; border: 1px solid #e9e4ec; border-radius: 50%; color: #82768c; }
+  .lock-icon svg { width: 14px; height: 14px; }
+  .login-footer { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 20px; border-top: 1px solid #eeeaf0; color: #938c98; font-size: 10px; }
+  .login-footer a { color: #655b6d; text-decoration: none; font-weight: 600; }
+  .login-footer a:hover { color: var(--purple); }
+  .login-footer a span { margin-left: 4px; }
+  @media (max-width: 850px) {
+    .admin-login { grid-template-columns: minmax(0, .78fr) minmax(390px, 1.22fr); }
+    .login-aside { padding: 32px; }
+    .aside-copy h1 { font-size: clamp(3rem, 6.2vw, 4.7rem); }
+    .login-main { padding-right: 38px; padding-left: 38px; }
+  }
+  @media (max-width: 680px) {
+    .admin-login { display: flex; flex-direction: column; min-height: 100svh; }
+    .login-aside { display: none; }
+    .login-main { box-sizing: border-box; min-height: 100svh; padding: 22px 24px max(20px, env(safe-area-inset-bottom)); }
+    .login-topline { justify-content: space-between; }
+    .mobile-brand { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); font-size: 12px; font-weight: 800; letter-spacing: .12em; }
+    .mobile-brand .brand-mark { width: 30px; height: 30px; border-color: #d9cde2; color: var(--purple); font-size: 16px; }
+    .secure-label { font-size: 8px; letter-spacing: .09em; }
+    .login-content { max-width: 440px; padding: 52px 0; }
+    .login-heading h2 { font-size: clamp(2.8rem, 12vw, 3.6rem); }
+    .login-form { margin-top: 34px; gap: 21px; }
+    .login-footer { font-size: 9px; }
+  }
+  @media (max-width: 360px) {
+    .login-main { padding-right: 18px; padding-left: 18px; }
+    .secure-label { font-size: 7px; }
+    .login-footer { align-items: flex-start; flex-direction: column; gap: 8px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+  }
+</style>
 
 <script>
-  const form = document.getElementById("loginForm");
-  const errorBox = document.getElementById("error");
+  const form = document.getElementById("loginForm") as HTMLFormElement | null;
+  const errorBox = document.getElementById("error") as HTMLParagraphElement | null;
+  const submitButton = document.getElementById("submitButton") as HTMLButtonElement | null;
+  const passwordInput = document.getElementById("admin-password") as HTMLInputElement | null;
+  const togglePassword = document.getElementById("togglePassword") as HTMLButtonElement | null;
+  const buttonLabel = submitButton?.querySelector(".button-label");
 
-  form.addEventListener("submit", async (e) => {
-    e.preventDefault();
+  document.getElementById("currentYear")!.textContent = String(new Date().getFullYear());
 
-    const res = await fetch("/api/v1/admin/login", {
-      method: "POST",
-      body: new FormData(form),
-    });
+  togglePassword?.addEventListener("click", () => {
+    if (!passwordInput) return;
+    const showing = passwordInput.type === "password";
+    passwordInput.type = showing ? "text" : "password";
+    togglePassword.setAttribute("aria-label", showing ? "Hide password" : "Show password");
+    togglePassword.setAttribute("aria-pressed", String(showing));
+  });
 
-    const data = await res.json().catch(() => ({}));
+  form?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!form || !errorBox || !submitButton) return;
 
-    if (!res.ok) {
-      errorBox.textContent = data.message || "Login failed";
-      errorBox.classList.remove("hidden");
-      return;
+    errorBox.hidden = true;
+    errorBox.textContent = "";
+    submitButton.disabled = true;
+    if (buttonLabel) buttonLabel.textContent = "Verifying access…";
+
+    try {
+      const response = await fetch("/api/v1/admin/login", {
+        method: "POST",
+        body: new FormData(form),
+        headers: { "Accept": "application/json" },
+        credentials: "same-origin",
+      });
+      const data = await response.json().catch(() => ({}));
+
+      if (!response.ok || data.ok !== true) {
+        errorBox.textContent = data.message || (response.status === 429
+          ? "Too many attempts. Please wait a little before trying again."
+          : "We couldn't verify those details. Please try again.");
+        errorBox.hidden = false;
+        return;
+      }
+
+      window.location.assign("/admin");
+    } catch {
+      errorBox.textContent = "Unable to reach the sign-in service. Check your connection and try again.";
+      errorBox.hidden = false;
+    } finally {
+      submitButton.disabled = false;
+      if (buttonLabel) buttonLabel.textContent = "Sign in to workspace";
     }
-
-    window.location.href = "/admin";
   });
 </script>
