@@ -45,7 +45,10 @@ Rate limits currently use a shared fixed window keyed by a SHA-256 hash of the C
 - `GOOGLE_SHEET_URL` — existing Apps Script URL; retain its current value.
 - `VOBELS_ENQUIRY_SECRET` — same secret as the Apps Script property.
 - `VOBELS_WHATSAPP_NUMBER` — business WhatsApp number in international digits-only format.
+- `VOBELS_ADMIN_EMAIL` — admin login email.
+- `VOBELS_ADMIN_PASSWORD` — strong admin login password.
 - `VOBELS_ADMIN_SESSION_SECRET` — separate strong secret for admin session signing.
+- `PAYSTACK_SECRET_KEY` — existing Paystack secret; retain the current value.
 - D1 binding `VOBELS_DB` — persistent blog and rate-limit database.
 
 Do not configure `VOBELS_ENQUIRY_WEBHOOK_URL`; the website now reuses `GOOGLE_SHEET_URL`. Keep all secrets out of Git.
