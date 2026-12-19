@@ -1,12 +1,12 @@
 ---
-const popupTitle = "Free Business Growth Assessment";
-const popupDescription = "Not sure how to take your business from small to enterprise?";
+const popupTitle = "Get Your Free Business Growth E-book";
+const popupDescription = "A practical guide to help you understand the stages of business growth and plan your next steps.";
 const benefits = [
   "Personalized roadmap for your business stage",
   "Identify what's holding you back",
   "Actionable next steps you can implement"
 ];
-const buttonText = "Get My Free Assessment →";
+const buttonText = "Send Me the Free E-book →";
 const popupImage = "https://images.unsplash.com/photo-1557804506-669a67965ba0?w=400&h=200&fit=crop";
 ---
 
@@ -48,6 +48,10 @@ const popupImage = "https://images.unsplash.com/photo-1557804506-669a67965ba0?w=
           placeholder="Enter your business email" 
           class="w-full px-4 py-3 border border-zinc-200 rounded-lg focus:ring-2 focus:ring-black outline-none"
         />
+        <label class="flex items-start gap-2 text-xs text-zinc-600 leading-relaxed">
+          <input type="checkbox" id="popup-consent" name="consent" required class="mt-0.5" />
+          <span>Send me the free business growth e-book by email.</span>
+        </label>
         <button 
           type="submit" 
           id="popup-submit-btn"
@@ -157,9 +161,10 @@ const popupImage = "https://images.unsplash.com/photo-1557804506-669a67965ba0?w=
         e.preventDefault();
         
         const email = emailInput.value.trim();
+        const consent = document.getElementById('popup-consent').checked;
         
-        if (!email) {
-          alert('Please enter your email address');
+        if (!email || !consent) {
+          alert('Please enter your email address and confirm the e-book request.');
           return;
         }
         
@@ -177,11 +182,13 @@ const popupImage = "https://images.unsplash.com/photo-1557804506-669a67965ba0?w=
             body: JSON.stringify({ 
               email: email, 
               source: 'growth_popup',
-              timestamp: new Date().toISOString()
+              timestamp: new Date().toISOString(),
+              consent: consent
             })
           });
           
-          if (response.ok) {
+          const result = await response.json();
+          if (response.ok && result.success === true) {
             // Mark as permanently subscribed - NEVER show popup to this user again
             localStorage.setItem('popupSubscribed', 'true');
             
@@ -189,7 +196,7 @@ const popupImage = "https://images.unsplash.com/photo-1557804506-669a67965ba0?w=
             form.innerHTML = `
               <div class="text-center p-4 bg-green-50 rounded-lg">
                 <p class="text-green-700 font-semibold">Thank you!</p>
-                <p class="text-sm text-green-600 mt-1">Check your email for your free e-book.</p>
+                <p class="text-sm text-green-600 mt-1">${result.emailStatus === 'SENT' ? 'Check your email for your free e-book.' : 'Your request has been saved, but email delivery is delayed. Please contact our team if it does not arrive.'}</p>
               </div>
             `;
             

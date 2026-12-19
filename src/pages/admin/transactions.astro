@@ -1,7 +1,7 @@
 ---
 import AdminLayout from "../../layouts/AdminLayout.astro";
 
-const res = await fetch(new URL("/api/v1/admin/transactions", Astro.url));
+const res = await fetch(new URL("/api/v1/admin/transactions", Astro.url), { headers: { cookie: Astro.request.headers.get("cookie") || "" } });
 const data = await res.json();
 
 // Function to get display category

@@ -25,6 +25,7 @@ const identityProjects = [
     impact: "Established Vobels as a premium partner in the Lagos and international business ecosystem.",
   }
 ];
+import EnquiryFormHandler from "@/components/enquiry-form-handler.astro";
 ---
 
 <Layout title="Business Design & Identity | Vobels">
@@ -89,7 +90,7 @@ const identityProjects = [
 
             <details class="mt-6 group/details">
               <summary class="list-none cursor-pointer flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-zinc-500 hover:text-black transition-colors">
-                <span class="group-open/details:rotate-90 transition-transform">→</span> Brand Case Study
+                Brand Case Study
               </summary>
               <div class="mt-6 text-zinc-600 leading-relaxed grid md:grid-cols-2 gap-8 animate-in slide-in-from-top-2">
                 <div>
@@ -117,7 +118,7 @@ const identityProjects = [
             <p class="text-zinc-500 mt-2">Brief us on your vision to begin the creative architecture.</p>
         </div>
 
-        <form id="identityIntake" action="https://formspree.io/f/YOUR_ID" method="POST" class="space-y-8">
+        <form id="identityIntake" data-vobels-enquiry="service" data-service="identity" method="POST" class="space-y-8">
             <div class="p-6 bg-zinc-50 rounded-2xl border border-zinc-100">
                 <label class="block text-xs font-bold uppercase tracking-widest mb-4 text-black">What is the status of the brand?</label>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" id="brandSelector">
@@ -169,7 +170,7 @@ const identityProjects = [
         </form>
         <div class="mt-6 pt-6 border-t border-zinc-100 text-center">
         <a href="/business-pricing#identity" class="text-sm text-zinc-500 hover:text-black underline underline-offset-4 inline-flex items-center gap-1">
-            → Need only specific services? View individual pricing
+            Need only specific services? View individual pricing
         </a>
         </div>
     </div>
@@ -183,6 +184,7 @@ const identityProjects = [
     </div>
 
   </Container>
+  <EnquiryFormHandler />
 </Layout>
 
 <script is:inline>

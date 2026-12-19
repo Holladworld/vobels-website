@@ -1,0 +1,54 @@
+---
+import AdminLayout from "@/layouts/AdminLayout.astro";
+
+let customers: Array<{ name?: string; email?: string; total?: number; purchases?: number }> = [];
+let loadError = "";
+
+try {
+  const response = await fetch(new URL("/api/v1/admin/customers", Astro.url), {
+    headers: { cookie: Astro.request.headers.get("cookie") || "" },
+  });
+  if (!response.ok) throw new Error("Could not load customer records.");
+  const result = await response.json();
+  if (!Array.isArray(result)) throw new Error("Customer records returned an unexpected response.");
+  customers = result;
+} catch (error) {
+  loadError = error instanceof Error ? error.message : "Unable to load customers.";
+}
+---
+
+<AdminLayout title="Customers" current="customers">
+  <div class="mb-6">
+    <h2 class="text-lg font-semibold">Customer records</h2>
+    <p class="text-sm text-gray-500">Customers recorded through completed transactions.</p>
+  </div>
+
+  {loadError ? (
+    <p class="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700">{loadError}</p>
+  ) : customers.length === 0 ? (
+    <p class="py-8 text-center text-gray-500">No customer records found.</p>
+  ) : (
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm">
+        <thead>
+          <tr class="border-b text-left text-gray-500">
+            <th class="p-3">Customer</th>
+            <th class="p-3">Email</th>
+            <th class="p-3 text-right">Purchases</th>
+            <th class="p-3 text-right">Total spent</th>
+          </tr>
+        </thead>
+        <tbody>
+          {customers.map((customer) => (
+            <tr class="border-b">
+              <td class="p-3 font-medium">{customer.name || "—"}</td>
+              <td class="p-3">{customer.email || "—"}</td>
+              <td class="p-3 text-right">{Number(customer.purchases || 0).toLocaleString()}</td>
+              <td class="p-3 text-right font-medium">₦{Number(customer.total || 0).toLocaleString()}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )}
+</AdminLayout>

@@ -1,136 +1,64 @@
 ---
 import AdminLayout from "@/layouts/AdminLayout.astro";
-import { posts, initializePosts } from "@/lib/posts-store";
+import { getPostById } from "@/lib/posts-store";
 
-const { id } = Astro.params;
-await initializePosts();
-
-const post = posts.find(p => p.id == id && p.source === 'api');
-
-if (!post) {
-  return new Response("Post not found or cannot edit content posts", { status: 404 });
+const id = Astro.params.id || "";
+let post = null;
+try {
+  post = await getPostById(id);
+} catch (error) {
+  console.error("Unable to load post for editing:", error);
 }
+if (!post) return new Response("Post not found or blog storage is unavailable.", { status: 404 });
 ---
 
 <AdminLayout title={`Edit: ${post.title}`} current="blog">
-
-  <div class="max-w-4xl mx-auto mt-10">
-    <h1 class="text-2xl font-bold mb-6">Edit Post</h1>
-
+  <div class="mx-auto mt-10 max-w-4xl">
+    <h1 class="mb-6 text-2xl font-bold">Edit Post</h1>
     <form id="editForm" class="space-y-4">
-
-      <div>
-        <label class="block text-sm font-medium mb-1">Title *</label>
-        <input 
-          name="title" 
-          type="text"
-          value={post.title}
-          required 
-          class="border p-2 w-full rounded" 
-        />
-      </div>
-
-      <div>
-        <label class="block text-sm font-medium mb-1">Author</label>
-        <input 
-          name="author" 
-          type="text"
-          value={post.author}
-          class="border p-2 w-full rounded" 
-        />
-      </div>
-
-      <div>
-        <label class="block text-sm font-medium mb-1">Category</label>
-        <input 
-          name="category" 
-          type="text"
-          value={post.category}
-          class="border p-2 w-full rounded" 
-        />
-      </div>
-
-      <div>
-        <label class="block text-sm font-medium mb-1">Cover Image URL</label>
-        <input 
-          name="coverImage" 
-          type="url"
-          value={post.coverImage}
-          class="border p-2 w-full rounded" 
-        />
-      </div>
-
-      <div>
-        <label class="block text-sm font-medium mb-1">Content</label>
-        <textarea 
-          name="content" 
-          rows="20" 
-          class="border p-2 w-full rounded font-mono text-sm"
-        >{post.content}</textarea>
-        <p class="text-xs text-gray-500 mt-1">HTML supported. Use &amp;lt;p&amp;gt;, &amp;lt;h2&amp;gt;, &amp;lt;strong&amp;gt;, etc.</p>
-      </div>
-
+      <div><label class="mb-1 block text-sm font-medium">Title *</label><input name="title" value={post.title} required maxlength="180" class="w-full rounded border p-2" /></div>
+      <div><label class="mb-1 block text-sm font-medium">Author</label><input name="author" value={post.author} maxlength="120" class="w-full rounded border p-2" /></div>
+      <div><label class="mb-1 block text-sm font-medium">Category</label><input name="category" value={post.category} maxlength="100" class="w-full rounded border p-2" /></div>
+      <div><label class="mb-1 block text-sm font-medium">Cover Image URL</label><input name="coverImage" type="url" value={post.coverImage} class="w-full rounded border p-2" /></div>
+      <div><label class="mb-1 block text-sm font-medium">Content *</label><textarea name="content" required rows="20" class="w-full rounded border p-2 font-mono text-sm">{post.content}</textarea><p class="mt-1 text-xs text-gray-500">HTML is supported.</p></div>
       <div class="flex gap-3">
-        <button type="submit" class="bg-black text-white px-4 py-2 rounded hover:bg-gray-800">
-          Update Post
-        </button>
-        <a href="/admin/blog" class="bg-gray-300 text-gray-700 px-4 py-2 rounded hover:bg-gray-400">
-          Cancel
-        </a>
+        <button type="submit" class="rounded bg-black px-4 py-2 text-white">Save Changes</button>
+        <a href="/admin/blog" class="rounded bg-gray-200 px-4 py-2 text-gray-700">Cancel</a>
       </div>
-
     </form>
   </div>
-
 </AdminLayout>
 
 <script>
-  const form = document.getElementById('editForm');
-  const postId = window.location.pathname.split('/').pop();
-
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    
-    const submitBtn = form.querySelector('button[type="submit"]');
-    const originalText = submitBtn.textContent;
-    submitBtn.textContent = "Updating...";
-    submitBtn.disabled = true;
-
+  const form = document.getElementById("editForm") as HTMLFormElement;
+  const postId = window.location.pathname.split("/").pop();
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const previous = button.textContent;
+    button.disabled = true;
+    button.textContent = "Saving...";
     try {
-      const formData = new FormData(form);
-      
-      const data = {
-        title: formData.get('title')?.trim(),
-        author: formData.get('author')?.trim() || "Admin",
-        category: formData.get('category')?.trim() || "General",
-        coverImage: formData.get('coverImage')?.trim() || "/default-cover.jpg",
-        content: formData.get('content') || "",
-      };
-
-      const res = await fetch(`/api/v1/posts/${postId}`, {
-        method: 'PUT',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify(data)
+      const values = new FormData(form);
+      const response = await fetch(`/api/v1/posts/${postId}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          title: values.get("title"),
+          author: values.get("author"),
+          category: values.get("category"),
+          coverImage: values.get("coverImage"),
+          content: values.get("content"),
+        }),
       });
-
-      const result = await res.json();
-
-      if (res.ok && result.success) {
-        window.showToast("Post updated successfully!", "success");
-        setTimeout(() => {
-          window.location.href = '/admin/blog';
-        }, 1000);
-      } else {
-        window.showToast(result.error || "Failed to update", "error");
-      }
-    } catch (err) {
-      console.error('Error:', err);
-      window.showToast("Error: " + err.message, "error");
-    } finally {
-      submitBtn.textContent = originalText;
-      submitBtn.disabled = false;
+      const result = await response.json();
+      if (!response.ok || !result.success) throw new Error(result.error || "Unable to update post.");
+      window.showToast("Post updated successfully.", "success");
+      window.location.href = "/admin/blog";
+    } catch (error) {
+      window.showToast(error instanceof Error ? error.message : "Unable to update post.", "error");
+      button.disabled = false;
+      button.textContent = previous;
     }
   });
 </script>

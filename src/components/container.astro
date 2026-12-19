@@ -2,6 +2,21 @@
 const { class: className } = Astro.props;
 ---
 
-<div class:list={["max-w-(--breakpoint-xl) mx-auto px-5", className]}>
+<div class:list={["vobels-container max-w-(--breakpoint-xl) mx-auto px-5", className]}>
   <slot />
 </div>
+
+<style is:global>
+  .vobels-site .vobels-container {
+    width:100%;
+    max-width:1180px;
+    min-width:0;
+    margin-inline:auto;
+    padding-inline:clamp(20px,4vw,48px);
+    box-sizing:border-box;
+  }
+  .vobels-site .vobels-container > * { min-width:0; }
+  @media(max-width:640px) {
+    .vobels-site .vobels-container { padding-inline:20px; }
+  }
+</style>

@@ -1,29 +1,44 @@
 ---
 import Container from "@/components/container.astro";
 import Cta from "@/components/cta.astro";
-import Features from "@/components/features.astro";
 import Hero from "@/components/hero.astro";
-import HostSuite from "@/components/hostsuite.astro";
-import Logos from "@/components/logos.astro";
 import Layout from "@/layouts/Layout.astro";
-import Process from "@/components/process.astro";
 import Slider from "@/components/slider.astro";
-import Packages from "@/components/packages.astro";
-import CostEstimator from "@/components/cost-estimator.astro";
+import Ecosystem from "@/components/ecosystem.astro";
 ---
 
-<Layout title="" description="Vobels is a business enablement and growth partner. We help build, manage and scale businesses with the structure, strategy, systems and capabilities they need to grow.">
+<Layout
+  title="Business Services & Venture Partner"
+  description="Vobels helps businesses establish, organise and grow through practical business services, expertise and technology."
+>
   <div class="vobels-home">
     <Container>
       <Hero />
-      <Slider />
-      <Features />
-      <Process />
-      <HostSuite />
-      <Packages />
-      <CostEstimator />
-      <Logos />
+      <div data-motion="rise"><Slider /></div>
+      <Ecosystem />
       <Cta />
     </Container>
   </div>
 </Layout>
+
+<script>
+  const home = document.querySelector(".vobels-home");
+  const motionItems = document.querySelectorAll(".vobels-home [data-motion]");
+  home?.classList.add("motion-ready");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (reduceMotion || !("IntersectionObserver" in window)) {
+    motionItems.forEach((item) => item.classList.add("is-in-view"));
+  } else {
+    const observer = new IntersectionObserver((entries, activeObserver) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-in-view");
+          activeObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14, rootMargin: "0px 0px -35px 0px" });
+
+    motionItems.forEach((item) => observer.observe(item));
+  }
+</script>

@@ -27,5 +27,19 @@ jobs:
           cache: pnpm
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+      - name: Validate D1 migration SQL
+        run: |
+          python3 - <<'PY'
+          import pathlib, sqlite3
+          db = sqlite3.connect(":memory:")
+          db.executescript(pathlib.Path("migrations/0001_blog_and_rate_limits.sql").read_text())
+          tables = {row[0] for row in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+          assert {"blog_posts", "request_rate_limits"} <= tables, tables
+          print("D1 migration is valid:", ", ".join(sorted(tables)))
+          PY
+      - name: Check Apps Script JavaScript syntax
+        run: |
+          cp backend/apps-script/Code.gs /tmp/vobels-apps-script.js
+          node --check /tmp/vobels-apps-script.js
       - name: Build production site
         run: pnpm run build
