@@ -9,7 +9,7 @@ const json = (body: unknown, status = 200) => new Response(JSON.stringify(body),
 export const GET: APIRoute = async ({ params }) => {
   try {
     const post = await getPostById(params.id || "");
-    return post ? json({ post }) : json({ error: "Not found" }, 404);
+    return post && !post.draft ? json({ post }) : json({ error: "Not found" }, 404);
   } catch (error) {
     console.error("Blog post lookup failed:", error);
     return json({ error: "Blog storage is temporarily unavailable." }, 503);
