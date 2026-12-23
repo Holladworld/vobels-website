@@ -1080,10 +1080,13 @@ function subscribeWebsiteMarketing(data) {
   }
 
   let emailStatus = "FAILED";
+  let emailError = "";
   try {
     const result = sendWelcomeEmail(email, websiteText(data.source, 120));
     emailStatus = result && result.success ? "SENT" : "FAILED";
+    emailError = result && result.error ? String(result.error) : "";
   } catch (mailError) {
+    emailError = String(mailError);
     Logger.log("Subscriber saved; welcome email failed: " + mailError);
   }
   try {
@@ -1092,7 +1095,7 @@ function subscribeWebsiteMarketing(data) {
     Logger.log("Could not update welcome email status: " + statusError);
   }
   try {
-    upsertGrowthPopupLead(data, emailStatus, "");
+    upsertGrowthPopupLead(data, emailStatus, emailError);
   } catch (leadError) {
     // The subscriber record and welcome email remain valid even if the CRM mirror fails.
     Logger.log("Subscriber saved, but Leads sheet update failed: " + leadError);
