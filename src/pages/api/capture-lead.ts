@@ -51,10 +51,29 @@ export const POST: APIRoute = async ({ request }) => {
 
     if (body.consent !== true) return json({ success: false, error: "Please confirm that you want the requested e-book email." }, 400);
 
+    const allowedBusinessTypes = [
+      "Sole proprietorship", "Limited liability company", "Partnership",
+      "Startup", "Freelancer / personal brand", "Other",
+    ];
+    const allowedBusinessStages = [
+      "Idea stage", "Just starting", "Operating", "Growing", "Established",
+    ];
+    const allowedChallenges = [
+      "Getting customers and sales", "Business registration and compliance",
+      "Branding and digital presence", "Operations and business systems",
+      "Funding and cash flow", "Scaling the business", "Other",
+    ];
+    const optionalChoice = (value: unknown, allowed: string[]) =>
+      typeof value === "string" && allowed.includes(value) ? value : "";
     const payload = {
       email,
-      name: typeof body.name === "string" ? body.name.slice(0, 160) : "",
+      name: typeof body.name === "string" ? body.name.trim().slice(0, 160) : "",
+      whatsapp: typeof body.whatsapp === "string" ? body.whatsapp.trim().slice(0, 40) : "",
+      businessType: optionalChoice(body.businessType, allowedBusinessTypes),
+      businessStage: optionalChoice(body.businessStage, allowedBusinessStages),
+      biggestChallenge: optionalChoice(body.biggestChallenge, allowedChallenges),
       source: typeof body.source === "string" ? body.source.slice(0, 120) : "website",
+      timestamp: typeof body.timestamp === "string" ? body.timestamp.slice(0, 50) : new Date().toISOString(),
       consent: true,
     };
 
