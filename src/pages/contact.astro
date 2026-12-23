@@ -1,73 +1,52 @@
 ---
 import Contactform from "@/components/contactform.astro";
 import Container from "@/components/container.astro";
-import Sectionhead from "@/components/sectionhead.astro";
 import Layout from "@/layouts/Layout.astro";
 import { Icon } from "astro-icon/components";
-
 ---
 
-<Layout title="Contact | Vobels Venture Studio">
+<Layout
+  title="Start a Business or Technology Conversation | Vobels Limited"
+  description="Talk to Vobels about business advisory, operational challenges, technology decisions and transformation opportunities."
+>
   <Container>
-    <div class="mt-16">
-      <Sectionhead>
-        <Fragment slot="title">Business Inquiry</Fragment>
-        <Fragment slot="desc">
-          Whether you are looking for a technical audit, a full brand build, or a Venture Studio partnership, the dialogue begins here.
-        </Fragment>
-      </Sectionhead>
-    </div>
-
-    <div class="grid md:grid-cols-2 gap-16 mx-auto max-w-5xl mt-24 mb-24">
-      <div class="reveal-content">
-        <h2 class="font-bold text-3xl text-black uppercase tracking-tighter">Connect with Our Team</h2>
-        <p class="text-lg leading-relaxed text-zinc-500 mt-4">
-          Vobels operates as a remote-first consultancy. We prioritize deep work and high-impact systems, responding to all serious inquiries within 24 hours.
-        </p>
-        
-        
-        <div class="mt-10 space-y-6">
-          <div class="flex items-center space-x-4 text-zinc-700 group">
-            <div class="bg-zinc-100 p-3 rounded-full group-hover:bg-black group-hover:text-white transition-all">
-              <Icon class="w-5 h-5" name="uil:map-marker" />
-            </div>
-            <div class="flex flex-col">
-               <span class="text-[10px] font-bold uppercase tracking-widest text-zinc-400">HQ</span>
-               <span class="font-medium text-black">Remote / Lagos, NG</span>
-            </div>
-          </div>
-
-          <div class="flex items-center space-x-4 text-zinc-700 group">
-             <div class="bg-zinc-100 p-3 rounded-full group-hover:bg-black group-hover:text-white transition-all">
-              <Icon class="w-5 h-5" name="uil:envelope" />
-            </div>
-            <div class="flex flex-col">
-               <span class="text-[10px] font-bold uppercase tracking-widest text-zinc-400">Direct Correspondence</span>
-               <a href="mailto:vobels.co@gmail.com" class="font-medium text-black hover:underline underline-offset-4">vobels.co@gmail.com</a>
-            </div>
-          </div>
-
-          <div class="flex items-center space-x-4 text-zinc-700 group">
-             <div class="bg-zinc-100 p-3 rounded-full group-hover:bg-black group-hover:text-white transition-all">
-              <Icon class="w-5 h-5" name="uil:phone" />
-            </div>
-            <div class="flex flex-col">
-               <span class="text-[10px] font-bold uppercase tracking-widest text-zinc-400">Instant Access</span>
-               <a href="https://call.whatsapp.com/voice/N13O0AraUDOAeAlhFpOjUf" class="font-medium text-black hover:underline underline-offset-4">Speak with a Partner</a>
-            </div>
-          </div>
+    <section class="contact-hero">
+      <p class="eyebrow"><span></span> Start a conversation</p>
+      <h1>Let's understand what your business needs <em>next.</em></h1>
+      <p>Tell us what you are working towards, what is getting in the way or what decision you need to make. We will help you identify a sensible next step.</p>
+    </section>
+    <div class="contact-grid">
+      <section class="contact-details">
+        <h2>Talk with Vobels</h2>
+        <p>Whether the priority is business structure, operations, digital infrastructure, technology selection or growth, start with the challenge. We will work with you to understand the requirement and the right way forward.</p>
+        <div class="detail-row">
+          <span class="detail-icon"><Icon name="uil:envelope" /></span>
+          <div><small>Business enquiries</small><a href="mailto:hello@vobels.com.ng">hello@vobels.com.ng</a></div>
         </div>
-
-        <div class="mt-12 p-8 border border-zinc-100 rounded-3xl bg-zinc-50/50">
-          <p class="text-sm font-medium text-zinc-500 italic">
-            "We don't just build for you; we build with you. Every venture begins with a single conversation about structure and scale."
-          </p>
+        <div class="detail-row">
+          <span class="detail-icon"><Icon name="uil:map-marker" /></span>
+          <div><small>Our operating model</small><span>Remote-first · Nigeria · Serving clients across markets</span></div>
         </div>
-      </div>
-
-      <div class="bg-white border border-zinc-200 p-8 md:p-10 rounded-[2.5rem] shadow-sm">
-        <Contactform />
-      </div>
+        <div class="detail-row">
+          <span class="detail-icon"><Icon name="uil:comment-alt" /></span>
+          <div><small>Direct conversation</small><a href="https://call.whatsapp.com/voice/N13O0AraUDOAeAlhFpOjUf">Speak with Vobels on WhatsApp</a></div>
+        </div>
+        <div class="contact-note"><strong>A useful first conversation</strong><p>You do not need to arrive with a complete brief. A clear description of the business goal or problem is enough to begin.</p></div>
+      </section>
+      <section class="contact-form"><Contactform /></section>
     </div>
   </Container>
 </Layout>
+
+<style>
+  .contact-hero { max-width:850px; padding:clamp(60px,8vw,100px) 0 55px; }
+  .eyebrow { display:flex; align-items:center; gap:10px; color:#5D2A86; font-size:10px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; }.eyebrow span { width:20px; height:2px; background:#5D2A86; }
+  .contact-hero h1 { margin:20px 0; font:750 clamp(2.6rem,5.5vw,4.5rem)/1.04 var(--font-display); letter-spacing:-.07em; }.contact-hero h1 em { color:#5D2A86; font-style:normal; }
+  .contact-hero > p:last-child { max-width:690px; color:#625b6b; font-size:16px; line-height:1.85; }
+  .contact-grid { display:grid; grid-template-columns:.9fr 1.1fr; gap:clamp(35px,7vw,90px); max-width:1080px; margin:0 auto 75px; }
+  .contact-details h2 { margin:0 0 14px; font:700 25px var(--font-display); }.contact-details > p { margin:0 0 32px; color:#625b6b; font-size:14px; line-height:1.85; }
+  .detail-row { display:flex; align-items:center; gap:15px; margin:22px 0; }.detail-icon { display:flex; width:42px; height:42px; align-items:center; justify-content:center; background:#f5f1f8; color:#5D2A86; border-radius:50%; }.detail-row > div { display:flex; flex-direction:column; gap:5px; }.detail-row small { color:#8a8290; font-size:9px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; }.detail-row a,.detail-row div > span { color:#211827; font-size:13px; line-height:1.6; text-decoration:none; }.detail-row a:hover { color:#5D2A86; text-decoration:underline; }
+  .contact-note { margin-top:38px; padding:22px; border-left:3px solid #5D2A86; background:#faf8fc; }.contact-note strong { font:700 16px var(--font-display); }.contact-note p { margin:8px 0 0; color:#625b6b; font-size:12px; line-height:1.75; }
+  .contact-form { padding:clamp(24px,4vw,40px); border:1px solid #e7e2eb; background:#fff; box-shadow:0 12px 40px rgba(33,24,39,.04); }
+  @media(max-width:760px) { .contact-grid { grid-template-columns:1fr; gap:35px; }.contact-hero { padding-top:50px; } }
+</style>
