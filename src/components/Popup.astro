@@ -61,6 +61,7 @@ const popupImage = "https://images.unsplash.com/photo-1557804506-669a67965ba0?w=
         </button>
       </form>
       
+      <p id="popup-error" role="alert" aria-live="polite" class="hidden text-sm text-red-700 bg-red-50 border border-red-200 rounded-lg p-3 mt-3"></p>
       <p class="text-xs text-zinc-400 text-center mt-4">
         No spam. Unsubscribe anytime.
       </p>
@@ -187,7 +188,9 @@ const popupImage = "https://images.unsplash.com/photo-1557804506-669a67965ba0?w=
             })
           });
           
-          const result = await response.json();
+          const responseText = await response.text();
+          let result = {};
+          try { result = responseText ? JSON.parse(responseText) : {}; } catch { result = {}; }
           if (response.ok && result.success === true) {
             // Mark as permanently subscribed - NEVER show popup to this user again
             localStorage.setItem('popupSubscribed', 'true');
@@ -203,13 +206,26 @@ const popupImage = "https://images.unsplash.com/photo-1557804506-669a67965ba0?w=
             // Auto close after 3 seconds
             setTimeout(() => closePopup(false), 3000);
           } else {
-            throw new Error('Submission failed');
+            const errorPanel = document.getElementById('popup-error');
+            const message = typeof result.error === 'string' ? result.error : 'The server returned an unexpected response.';
+            const code = typeof result.errorCode === 'string' ? result.errorCode : 'HTTP_' + response.status;
+            const reference = typeof result.reference === 'string' ? result.reference : '';
+            if (errorPanel) {
+              errorPanel.textContent = message + ' (Code: ' + code + (reference ? ', reference: ' + reference : '') + '). You can try again.';
+              errorPanel.classList.remove('hidden');
+            }
+            submitBtn.innerHTML = originalText;
+            submitBtn.disabled = false;
           }
         } catch (error) {
-          console.error('Error:', error);
+          console.error('Popup submission network error:', error);
+          const errorPanel = document.getElementById('popup-error');
+          if (errorPanel) {
+            errorPanel.textContent = 'We could not reach the submission service. Check your connection and try again. (Code: NETWORK_ERROR)';
+            errorPanel.classList.remove('hidden');
+          }
           submitBtn.innerHTML = originalText;
           submitBtn.disabled = false;
-          alert('Something went wrong. Please try again.');
         }
       });
     }
