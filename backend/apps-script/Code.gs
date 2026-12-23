@@ -389,13 +389,19 @@ function sendWelcomeEmail(email, source) {
   `;
   
   try {
+    const pdfFile = DriveApp.getFileById(fileId);
+    if (pdfFile.getMimeType() !== MimeType.PDF) {
+      throw new Error("The configured e-book file is not a PDF.");
+    }
+    const pdfAttachment = pdfFile.getBlob().setName("Vobels-Business-Growth-Guide.pdf");
     GmailApp.sendEmail(
       email,
       subject,
       plainText,
       {
         htmlBody: htmlBody,
-        name: "Vobels Limited"
+        name: "Vobels Limited",
+        attachments: [pdfAttachment]
       }
     );
     
@@ -1019,13 +1025,39 @@ function subscribeWebsiteMarketing(data) {
   let row = 0;
   try {
     const ss = getOrCreateSpreadsheet();
-    sheet = getOrCreateWebsiteSheet(ss, "Marketing_Subscribers", [
-      "Email", "Name", "Source", "Consent", "Subscribed At", "Status", "Welcome Email Status"
-    ]);
+    const marketingHeaders = [
+      "Email", "Name", "Source", "Consent", "Subscribed At", "Status",
+      "Welcome Email Status", "WhatsApp", "Business Type", "Business Stage",
+      "Biggest Challenge", "Timestamp"
+    ];
+    sheet = getOrCreateWebsiteSheet(ss, "Marketing_Subscribers", marketingHeaders);
+    // Preserve the existing seven-column layout and append the new lead fields
+    // when upgrading an already-created Marketing_Subscribers sheet.
+    sheet.getRange(1, 1, 1, marketingHeaders.length).setValues([marketingHeaders]);
     const rows = sheet.getDataRange().getValues();
     for (let i = 1; i < rows.length; i++) {
       if (String(rows[i][0]).toLowerCase() === email) {
-        return json({ success: true, saved: true, alreadySubscribed: true, emailStatus: rows[i][6] || "UNKNOWN" });
+        const existingRow = i + 1;
+        const updates = [
+          websiteSheetValue(data.name, 160),
+          websiteSheetValue(data.whatsapp, 40),
+          websiteSheetValue(data.businessType, 80),
+          websiteSheetValue(data.businessStage, 80),
+          websiteSheetValue(data.biggestChallenge, 200),
+          websiteSheetValue(data.timestamp, 50) || new Date().toISOString()
+        ];
+        // Keep previously stored values when a returning subscriber leaves a field blank.
+        const columns = [2, 8, 9, 10, 11, 12];
+        updates.forEach((value, index) => {
+          if (value) sheet.getRange(existingRow, columns[index]).setValue(value);
+        });
+        const existingEmailStatus = rows[i][6] || "UNKNOWN";
+        try {
+          upsertGrowthPopupLead(data, existingEmailStatus, "");
+        } catch (leadError) {
+          Logger.log("Could not update Leads sheet for returning subscriber: " + leadError);
+        }
+        return json({ success: true, saved: true, alreadySubscribed: true, emailStatus: existingEmailStatus });
       }
     }
     sheet.appendRow([
@@ -1035,7 +1067,12 @@ function subscribeWebsiteMarketing(data) {
       "YES - REQUESTED FREE E-BOOK",
       new Date().toISOString(),
       "ACTIVE",
-      "PENDING"
+      "PENDING",
+      websiteSheetValue(data.whatsapp, 40),
+      websiteSheetValue(data.businessType, 80),
+      websiteSheetValue(data.businessStage, 80),
+      websiteSheetValue(data.biggestChallenge, 200),
+      websiteSheetValue(data.timestamp, 50) || new Date().toISOString()
     ]);
     row = sheet.getLastRow();
   } finally {
@@ -1043,10 +1080,13 @@ function subscribeWebsiteMarketing(data) {
   }
 
   let emailStatus = "FAILED";
+  let emailError = "";
   try {
     const result = sendWelcomeEmail(email, websiteText(data.source, 120));
     emailStatus = result && result.success ? "SENT" : "FAILED";
+    emailError = result && result.error ? String(result.error) : "";
   } catch (mailError) {
+    emailError = String(mailError);
     Logger.log("Subscriber saved; welcome email failed: " + mailError);
   }
   try {
@@ -1054,7 +1094,90 @@ function subscribeWebsiteMarketing(data) {
   } catch (statusError) {
     Logger.log("Could not update welcome email status: " + statusError);
   }
+  try {
+    upsertGrowthPopupLead(data, emailStatus, emailError);
+  } catch (leadError) {
+    // The subscriber record and welcome email remain valid even if the CRM mirror fails.
+    Logger.log("Subscriber saved, but Leads sheet update failed: " + leadError);
+  }
   return json({ success: true, saved: true, emailStatus: emailStatus });
+}
+
+function upsertGrowthPopupLead(data, emailStatus, emailError) {
+  const ss = getOrCreateSpreadsheet();
+  let sheet = ss.getSheetByName("Leads");
+  const requiredHeaders = [
+    "Timestamp", "Email", "Business Type", "Share Capital", "Source",
+    "Status", "Email Sent", "Email Error", "Name", "WhatsApp",
+    "Business Stage", "Biggest Challenge", "Consent"
+  ];
+
+  if (!sheet) {
+    sheet = ss.insertSheet("Leads");
+    sheet.appendRow(requiredHeaders);
+    sheet.getRange(1, 1, 1, requiredHeaders.length).setFontWeight("bold");
+    sheet.setFrozenRows(1);
+  } else if (sheet.getLastRow() === 0) {
+    sheet.appendRow(requiredHeaders);
+    sheet.getRange(1, 1, 1, requiredHeaders.length).setFontWeight("bold");
+    sheet.setFrozenRows(1);
+  } else {
+    const lastColumn = Math.max(sheet.getLastColumn(), 1);
+    const currentHeaders = sheet.getRange(1, 1, 1, lastColumn).getValues()[0].map(String);
+    const missingHeaders = requiredHeaders.filter(header => !currentHeaders.includes(header));
+    if (missingHeaders.length) {
+      sheet.getRange(1, lastColumn + 1, 1, missingHeaders.length).setValues([missingHeaders]);
+    }
+  }
+
+  const headers = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0].map(String);
+  const column = {};
+  headers.forEach((header, index) => { column[header] = index + 1; });
+  const email = websiteText(data.email, 254).toLowerCase();
+  const source = websiteText(data.source, 120) || "growth_popup";
+  let targetRow = 0;
+  if (sheet.getLastRow() > 1) {
+    const rows = sheet.getRange(2, 1, sheet.getLastRow() - 1, sheet.getLastColumn()).getValues();
+    for (let i = 0; i < rows.length; i++) {
+      const rowEmail = String(rows[i][column.Email - 1] || "").toLowerCase();
+      const rowSource = String(rows[i][column.Source - 1] || "");
+      if (rowEmail === email && rowSource === source) {
+        targetRow = i + 2;
+        break;
+      }
+    }
+  }
+
+  const values = {
+    "Timestamp": websiteText(data.timestamp, 50) || new Date().toISOString(),
+    "Email": email,
+    "Business Type": websiteSheetValue(data.businessType, 80),
+    "Share Capital": "",
+    "Source": websiteSheetValue(source, 120),
+    "Status": "new",
+    "Email Sent": emailStatus === "SENT" ? "sent" : emailStatus === "FAILED" ? "failed" : "pending",
+    "Email Error": websiteSheetValue(emailError, 500),
+    "Name": websiteSheetValue(data.name, 160),
+    "WhatsApp": websiteSheetValue(data.whatsapp, 40),
+    "Business Stage": websiteSheetValue(data.businessStage, 80),
+    "Biggest Challenge": websiteSheetValue(data.biggestChallenge, 200),
+    "Consent": data.consent === true ? "YES - REQUESTED FREE E-BOOK" : "NO"
+  };
+
+  if (!targetRow) {
+    const newRow = Array(headers.length).fill("");
+    Object.keys(values).forEach(header => { newRow[column[header] - 1] = values[header]; });
+    sheet.appendRow(newRow);
+  } else {
+    Object.keys(values).forEach(header => {
+      const value = values[header];
+      if (header === "Timestamp" || header === "Email" || header === "Source" ||
+          header === "Status" || header === "Email Sent" || header === "Email Error" ||
+          value !== "") {
+        sheet.getRange(targetRow, column[header]).setValue(value);
+      }
+    });
+  }
 }
 
 function getOrCreateWebsiteSheet(ss, name, headers) {
