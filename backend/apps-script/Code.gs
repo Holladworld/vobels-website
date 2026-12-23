@@ -389,13 +389,19 @@ function sendWelcomeEmail(email, source) {
   `;
   
   try {
+    const pdfFile = DriveApp.getFileById(fileId);
+    if (pdfFile.getMimeType() !== MimeType.PDF) {
+      throw new Error("The configured e-book file is not a PDF.");
+    }
+    const pdfAttachment = pdfFile.getBlob().setName("Vobels-Business-Growth-Guide.pdf");
     GmailApp.sendEmail(
       email,
       subject,
       plainText,
       {
         htmlBody: htmlBody,
-        name: "Vobels Limited"
+        name: "Vobels Limited",
+        attachments: [pdfAttachment]
       }
     );
     
@@ -1019,12 +1025,32 @@ function subscribeWebsiteMarketing(data) {
   let row = 0;
   try {
     const ss = getOrCreateSpreadsheet();
-    sheet = getOrCreateWebsiteSheet(ss, "Marketing_Subscribers", [
-      "Email", "Name", "Source", "Consent", "Subscribed At", "Status", "Welcome Email Status"
-    ]);
+    const marketingHeaders = [
+      "Email", "Name", "Source", "Consent", "Subscribed At", "Status",
+      "Welcome Email Status", "WhatsApp", "Business Type", "Business Stage",
+      "Biggest Challenge", "Timestamp"
+    ];
+    sheet = getOrCreateWebsiteSheet(ss, "Marketing_Subscribers", marketingHeaders);
+    // Preserve the existing seven-column layout and append the new lead fields
+    // when upgrading an already-created Marketing_Subscribers sheet.
+    sheet.getRange(1, 1, 1, marketingHeaders.length).setValues([marketingHeaders]);
     const rows = sheet.getDataRange().getValues();
     for (let i = 1; i < rows.length; i++) {
       if (String(rows[i][0]).toLowerCase() === email) {
+        const existingRow = i + 1;
+        const updates = [
+          websiteSheetValue(data.name, 160),
+          websiteSheetValue(data.whatsapp, 40),
+          websiteSheetValue(data.businessType, 80),
+          websiteSheetValue(data.businessStage, 80),
+          websiteSheetValue(data.biggestChallenge, 200),
+          websiteSheetValue(data.timestamp, 50) || new Date().toISOString()
+        ];
+        // Keep previously stored values when a returning subscriber leaves a field blank.
+        const columns = [2, 8, 9, 10, 11, 12];
+        updates.forEach((value, index) => {
+          if (value) sheet.getRange(existingRow, columns[index]).setValue(value);
+        });
         return json({ success: true, saved: true, alreadySubscribed: true, emailStatus: rows[i][6] || "UNKNOWN" });
       }
     }
@@ -1035,7 +1061,12 @@ function subscribeWebsiteMarketing(data) {
       "YES - REQUESTED FREE E-BOOK",
       new Date().toISOString(),
       "ACTIVE",
-      "PENDING"
+      "PENDING",
+      websiteSheetValue(data.whatsapp, 40),
+      websiteSheetValue(data.businessType, 80),
+      websiteSheetValue(data.businessStage, 80),
+      websiteSheetValue(data.biggestChallenge, 200),
+      websiteSheetValue(data.timestamp, 50) || new Date().toISOString()
     ]);
     row = sheet.getLastRow();
   } finally {
