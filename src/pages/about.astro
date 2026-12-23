@@ -1,254 +1,67 @@
 ---
-import { getCollection } from "astro:content";
-import { Picture } from "astro:assets";
 import Layout from "@/layouts/Layout.astro";
 import Container from "@/components/container.astro";
-import Sectionhead from "@/components/sectionhead.astro";
-import { Icon } from "astro-icon/components";
-
-// Filter team entries with 'draft: false' & date before current date
-const publishedTeamMembers = await getCollection("team", ({ data }) => {
-  return !data.draft && data.publishDate < new Date();
-});
-
-// Company stats - USING VALID BOXICONS
-const stats = [
-  { value: "200+", label: "Businesses Registered", icon: "bx:bxs-building" },
-  { value: "10+", label: "Countries Served", icon: "bx:bxs-map" }, // ✅ Changed from bxs-globe
-  { value: "100%", label: "Client Satisfaction", icon: "bx:bxs-star" },
-  { value: "30+", label: "Active Clients", icon: "bx:bxs-group" },
-];
-
-// Core values - USING VALID BOXICONS
-const values = [
-  {
-    title: "Integrity First",
-    description: "We believe in transparent pricing, honest communication, and doing what we promise.",
-    icon: "bx:bxs-shield" // ✅ Changed from bxs-shield-alt to bxs-shield
-  },
-  {
-    title: "Excellence Always",
-    description: "We don't just complete tasks; we deliver outcomes that exceed expectations.",
-    icon: "bx:bxs-trophy"
-  },
-  {
-    title: "Client-Centric",
-    description: "Your success is our success. We build solutions tailored to your unique needs.",
-    icon: "bx:bxs-user-check"
-  },
-  {
-    title: "Innovation Driven",
-    description: "We leverage technology and modern systems to give you a competitive edge.",
-    icon: "bx:bxs-bulb" // ✅ Changed from bxs-lightbulb to bxs-bulb
-  }
-];
-
-// Services overview (no icons here, so fine)
-const services = [
-  {
-    name: "Business Formation",
-    description: "CAC registration, legal compliance, and business structurings",
-    link: "/service/formation"
-  },
-  {
-    name: "Brand Identity",
-    description: "Logo design, brand guidelines, and corporate identity",
-    link: "/service/identity"
-  },
-  {
-    name: "Operations & Management",
-    description: "BizOS setup, workflow automation, and financial systems",
-    link: "/service/operations"
-  },
-  {
-    name: "Digital & Tech",
-    description: "Websites, custom applications, and API integrations",
-    link: "/service/technology"
-  },
-  {
-    name: "Growth & Expansion",
-    description: "Marketing strategy, lead generation, and market entry",
-    link: "/service/expansion"
-  },
-  {
-    name: "Global Business Access",
-    description: "DUNS numbers, US/UK registration, foreign company setup",
-    link: "/service/global"
-  }
-];
 ---
 
-<Layout title="About Vobels - Business Enablement & Growth Partner">
-  <Container>
-    <!-- Hero Section -->
-    <div class="mt-16 text-center max-w-4xl mx-auto">
-      <h1 class="text-4xl md:text-5xl font-black text-black tracking-tighter">
-        We Build Businesses That Matter
-      </h1>
-      <p class="text-lg md:text-xl text-zinc-600 mt-6 leading-relaxed">
-        Vobels Limited is a full-service business development and growth firm. 
-        We help entrepreneurs and companies transform ideas into market-leading institutions.
-      </p>
-    </div>
-
-    <!-- Stats Section -->
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 my-16">
-      {stats.map((stat) => (
-        <div class="text-center p-6 bg-zinc-50 rounded-2xl border border-zinc-100">
-          <Icon name={stat.icon} class="w-8 h-8 mx-auto text-black mb-3" />
-          <div class="text-2xl md:text-3xl font-bold text-black">{stat.value}</div>
-          <div class="text-xs text-zinc-500 mt-1">{stat.label}</div>
+<Layout
+  title="About Vobels | Business & Technology Transformation Partner"
+  description="Vobels Limited is a business and technology transformation partner helping organisations make progress through advisory, operational support and digital capabilities."
+>
+  <main class="about-page">
+    <Container>
+      <section class="about-hero">
+        <p class="eyebrow"><span></span> About Vobels Limited</p>
+        <h1>We help turn business ambition into <em>practical progress.</em></h1>
+        <p>Vobels is a business and technology transformation company. We work with organisations to strengthen the way they are established, operate and grow — connecting business priorities with the right services, systems and expertise.</p>
+      </section>
+      <section class="about-purpose">
+        <div><p class="eyebrow"><span></span> Our perspective</p><h2>Transformation is more than technology.</h2></div>
+        <div><p>Meaningful progress happens when strategy, people, processes and technology move in the same direction. A new platform will not fix an unclear process on its own. A growth plan needs the operational structure to support it. And a technology investment should solve a real business problem.</p><p>That is why Vobels looks at the wider picture before recommending a solution. We help clients understand what needs to change, what should be prioritised and how to move from intention to execution.</p></div>
+      </section>
+      <section class="about-capabilities">
+        <p class="eyebrow"><span></span> What we bring together</p>
+        <h2>Connected capabilities. <em>One business view.</em></h2>
+        <div class="capability-list">
+          <article><span>01</span><div><h3>Business advisory & operations</h3><p>Business formation, regulatory and corporate compliance support, investor readiness, process improvement and operational systems.</p></div></article>
+          <article><span>02</span><div><h3>Digital infrastructure & technology</h3><p>Digital presence, website operations, infrastructure planning, technology selection, systems integration and technical service coordination.</p></div></article>
+          <article><span>03</span><div><h3>Digital products & systems</h3><p>Purpose-built platforms and business systems designed to make important work more organised, visible and manageable.</p></div></article>
+          <article><span>04</span><div><h3>Growth & market development</h3><p>Brand and market positioning, customer acquisition support, business development and preparation for new opportunities.</p></div></article>
         </div>
-      ))}
-    </div>
-
-
-    <!-- Mission & Vision -->
-    <div class="grid md:grid-cols-2 gap-8 my-20">
-      <div class="bg-black text-white rounded-3xl p-8">
-        <Icon name="bx:bxs-rocket" class="w-10 h-10 text-white mb-4" />
-        <h2 class="text-2xl font-bold mb-4">Our Mission</h2>
-        <p class="text-zinc-300 leading-relaxed">
-          To empower businesses with the structure, systems, and strategies they need 
-          to scale from idea to maturity. We bridge the gap between vision and execution.
-        </p>
-      </div>
-      <div class="bg-zinc-50 rounded-3xl p-8 border border-zinc-200">
-        <Icon name="bx:bxs-show" class="w-10 h-10 text-black mb-4" /> {/* Changed from bxs-eye to bxs-show */}
-        <h2 class="text-2xl font-bold mb-4">Our Vision</h2>
-        <p class="text-zinc-600 leading-relaxed">
-          To become Africa's most trusted business enablement partner, helping 
-          companies across the continent access global markets and operate at world-class standards.
-        </p>
-      </div>
-    </div>
-
-    <!-- What We Do -->
-    <div class="my-20">
-      <Sectionhead>
-        <Fragment slot="title">What We Do</Fragment>
-        <Fragment slot="desc">
-          We deliver end-to-end business solutions across six core service of enablement.
-        </Fragment>
-      </Sectionhead>
-      
-      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mt-12">
-        {services.map((service) => (
-          <a href={service.link} class="group">
-            <div class="border border-zinc-200 rounded-2xl p-6 hover:shadow-lg transition-all hover:border-black">
-              <h3 class="font-bold text-lg text-black mb-2 group-hover:text-black">{service.name}</h3>
-              <p class="text-sm text-zinc-500 leading-relaxed">{service.description}</p>
-              <span class="inline-block mt-4 text-xs font-medium text-black opacity-0 group-hover:opacity-100 transition-opacity">
-                Learn more
-              </span>
-            </div>
-          </a>
-        ))}
-      </div>
-    </div>
-
-    <!-- Core Values -->
-    <div class="my-20">
-      <Sectionhead>
-        <Fragment slot="title">Our Core Values</Fragment>
-        <Fragment slot="desc">
-          The principles that guide everything we do.
-        </Fragment>
-      </Sectionhead>
-      
-      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mt-12">
-        {values.map((value) => (
-          <div class="text-center p-6">
-            <div class="w-16 h-16 bg-black rounded-full flex items-center justify-center mx-auto mb-4">
-              <Icon name={value.icon} class="w-8 h-8 text-white" />
-            </div>
-            <h3 class="font-bold text-black mb-2">{value.title}</h3>
-            <p class="text-sm text-zinc-500 leading-relaxed">{value.description}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-
-    <!-- Team Section (if team members exist) -->
-    <!-- {publishedTeamMembers.length > 0 && (
-      <div class="my-20">
-        <Sectionhead>
-          <Fragment slot="title">Meet Our Team</Fragment>
-          <Fragment slot="desc">
-            A passionate team of experts dedicated to your success.
-          </Fragment>
-        </Sectionhead>
-        
-        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-10 mt-12">
-          {publishedTeamMembers.map((teamMemberEntry) => (
-            <div class="group text-center">
-              <div class="w-full aspect-square rounded-2xl overflow-hidden bg-zinc-100">
-                <Picture
-                  src={teamMemberEntry.data.avatar.src}
-                  alt={teamMemberEntry.data.avatar.alt}
-                  sizes="(max-width: 800px) 100vw, 400px"
-                  width={400}
-                  height={400}
-                  class="w-full h-full object-cover object-center transition group-hover:scale-105 duration-300"
-                />
-              </div>
-              <div class="mt-4">
-                <h3 class="text-lg font-bold text-black">{teamMemberEntry.data.name}</h3>
-                <p class="text-sm text-zinc-500">{teamMemberEntry.data.title}</p>
-              </div>
-            </div>
-          ))}
+      </section>
+      <section class="about-method">
+        <p class="eyebrow eyebrow-light"><span></span> How we approach the work</p>
+        <h2>Understand the need. Align the pieces. <em>Move forward.</em></h2>
+        <div class="method-grid">
+          <article><span>01</span><h3>Understand</h3><p>We learn about the organisation, its goals, challenges and operating context.</p></article>
+          <article><span>02</span><h3>Shape</h3><p>We identify priorities and develop a practical direction grounded in the client's needs.</p></article>
+          <article><span>03</span><h3>Connect</h3><p>We bring together relevant Vobels capabilities, technology options and specialist expertise.</p></article>
+          <article><span>04</span><h3>Advance</h3><p>We support delivery, review progress and help clients plan the next stage.</p></article>
         </div>
-      </div>
-    )} -->
-
-    <!-- Why Choose Vobels -->
-    <div class="my-20 bg-black rounded-3xl p-8 md:p-12 text-white">
-      <div class="text-center mb-8">
-        <h2 class="text-3xl font-bold">Why Choose Vobels?</h2>
-        <p class="text-zinc-300 mt-2 max-w-2xl mx-auto">
-          We don't just provide services. We become your long-term business partner.
-        </p>
-      </div>
-      <div class="grid md:grid-cols-3 gap-8">
-        <div class="text-center">
-          <div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center mx-auto mb-3">
-            <Icon name="bx:bxs-check-circle" class="w-6 h-6 text-white" />
-          </div>
-          <h3 class="font-bold mb-2">Transparent Pricing</h3>
-          <p class="text-sm text-zinc-300">No hidden fees. No surprise charges. What you see is what you pay.</p>
+      </section>
+      <section class="about-ecosystem">
+        <div><p class="eyebrow"><span></span> Our ecosystem</p><h2>Products that support the work.</h2><p>Our platforms are part of a wider approach to business and technology enablement. They demonstrate how we turn recurring business needs into practical systems.</p></div>
+        <div class="ecosystem-links">
+          <a href="https://bizos.vobels.com.ng"><strong>BizOS Suite</strong><span>Business records, readiness and operational support.</span></a>
+          <a href="https://hostsuite.vobels.com.ng"><strong>HostSuite</strong><span>Website management, recovery and ongoing digital operations.</span></a>
         </div>
-        <div class="text-center">
-          <div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center mx-auto mb-3">
-            <Icon name="bx:bxs-hourglass" class="w-6 h-6 text-white" /> {/* Changed from bxs-timer to bxs-hourglass */}
-          </div>
-          <h3 class="font-bold mb-2">Fast Turnaround</h3>
-          <p class="text-sm text-zinc-300">CAC registration in 3-5 days. DUNS in 3-5 days. Global registration accelerated.</p>
-        </div>
-        <div class="text-center">
-          <div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center mx-auto mb-3">
-            <Icon name="bx:bxs-phone" class="w-6 h-6 text-white" /> {/* Changed from bxs-support to bxs-headphone */}
-          </div>
-          <h3 class="font-bold mb-2">Dedicated Support</h3>
-          <p class="text-sm text-zinc-300">WhatsApp, email, and call support. We're here when you need us.</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- CTA Section -->
-    <div class="my-20 text-center">
-      <h2 class="text-3xl font-bold text-black mb-4">Ready to Build Your Business?</h2>
-      <p class="text-zinc-500 max-w-2xl mx-auto mb-8">
-        Whether you're starting from scratch or looking to scale, we're here to help you succeed.
-      </p>
-      <div class="flex flex-col sm:flex-row gap-4 justify-center">
-        <a href="/contact" class="bg-black text-white px-8 py-3 rounded-full font-medium hover:bg-zinc-800 transition-all">
-          Start a Conversation
-        </a>
-        <a href="/pricing" class="border-2 border-black text-black px-8 py-3 rounded-full font-medium hover:bg-zinc-100 transition-all">
-          View Our Pricing
-        </a>
-      </div>
-    </div>
-  </Container>
+      </section>
+      <section class="about-commitment">
+        <h2>Independent thinking. Responsible delivery.</h2>
+        <p>We do not believe in recommending a provider, platform or service simply because it is familiar. We aim to understand the requirement, explain the options and be clear about the expertise needed. Where specialist implementation is required, delivery responsibilities are agreed with appropriately qualified professionals or partners. We do not claim certifications, provider endorsements or partnership status that we have not earned.</p>
+        <a href="/technology-advisory">Explore our technology advisory approach</a>
+      </section>
+      <section class="about-cta"><h2>Let's talk about what comes next.</h2><p>Whether you are strengthening operations, evaluating technology or preparing for growth, start with the challenge you want to solve.</p><a href="/contact">Start a conversation</a></section>
+    </Container>
+  </main>
 </Layout>
+<style>
+  .about-page { color:#17131b; }.eyebrow { display:flex; align-items:center; gap:10px; color:#5D2A86; font-size:10px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; }.eyebrow span { width:20px; height:2px; background:#5D2A86; }
+  .about-hero { max-width:900px; padding:clamp(65px,9vw,115px) 0 75px; }.about-hero h1 { margin:22px 0; font:750 clamp(2.7rem,6vw,5rem)/1.03 var(--font-display); letter-spacing:-.075em; }.about-hero h1 em,.about-capabilities h2 em { color:#5D2A86; font-style:normal; }.about-hero > p:last-child { max-width:720px; color:#625b6b; font-size:17px; line-height:1.85; }
+  .about-purpose { display:grid; grid-template-columns:.9fr 1.1fr; gap:clamp(30px,7vw,90px); padding:60px 0; border-top:1px solid #e7e2eb; }.about-purpose h2,.about-capabilities h2,.about-ecosystem h2 { margin:17px 0 0; font:750 clamp(2rem,3.5vw,3.2rem)/1.08 var(--font-display); letter-spacing:-.06em; }.about-purpose > div:last-child p,.about-ecosystem > div:first-child > p:last-child { margin:0 0 15px; color:#625b6b; font-size:14px; line-height:1.9; }
+  .about-capabilities { padding:65px 0 80px; border-top:1px solid #e7e2eb; }.about-capabilities h2 { margin-bottom:30px; }.capability-list { border-top:1px solid #e7e2eb; }.capability-list article { display:grid; grid-template-columns:55px 1fr; gap:20px; padding:24px 0; border-bottom:1px solid #e7e2eb; }.capability-list article > span { color:#5D2A86; font-size:11px; font-weight:800; }.capability-list h3 { margin:0 0 7px; font:700 20px var(--font-display); }.capability-list p { max-width:750px; margin:0; color:#6d6574; font-size:13px; line-height:1.8; }
+  .about-method { margin:10px calc(50% - 50vw) 75px; padding:clamp(40px,6vw,70px) max(24px,calc((100vw - 1180px)/2)); background:#211827; color:#fff; }.eyebrow-light { color:#d9c6e5; }.eyebrow-light span { background:#d9c6e5; }.about-method h2 { max-width:700px; margin:18px 0 35px; color:#fff; font:750 clamp(2rem,4vw,3.5rem)/1.08 var(--font-display); letter-spacing:-.06em; }.about-method h2 em { color:#d9c6e5; font-style:normal; }.method-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:24px; }.method-grid article { padding-top:18px; border-top:1px solid rgba(255,255,255,.25); }.method-grid span { color:#d9c6e5; font-size:10px; font-weight:800; }.method-grid h3 { margin:13px 0 8px; font:700 18px var(--font-display); }.method-grid p { margin:0; color:rgba(255,255,255,.7); font-size:12px; line-height:1.75; }
+  .about-ecosystem { display:grid; grid-template-columns:1fr 1fr; gap:45px; padding:10px 0 65px; }.about-ecosystem h2 { margin-bottom:15px; }.ecosystem-links { border-top:1px solid #e7e2eb; }.ecosystem-links a { display:flex; flex-direction:column; gap:7px; padding:20px 0; border-bottom:1px solid #e7e2eb; text-decoration:none; }.ecosystem-links strong { color:#17131b; font:700 20px var(--font-display); }.ecosystem-links span { color:#6d6574; font-size:12px; line-height:1.7; }
+  .about-commitment { padding:30px; border:1px solid #e7e2eb; background:#faf9fb; }.about-commitment h2 { margin:0 0 12px; font:700 23px var(--font-display); }.about-commitment p { margin:0; color:#625b6b; font-size:13px; line-height:1.85; }.about-commitment a { display:inline-block; margin-top:18px; color:#5D2A86; font-size:12px; font-weight:800; text-decoration:none; }
+  .about-cta { margin:70px calc(50% - 50vw) 0; padding:clamp(40px,6vw,70px) max(24px,calc((100vw - 1180px)/2)); background:#5D2A86; color:#fff; }.about-cta h2 { margin:0 0 12px; font:750 clamp(2rem,4vw,3.3rem)/1.08 var(--font-display); letter-spacing:-.06em; }.about-cta p { max-width:560px; color:rgba(255,255,255,.8); font-size:14px; line-height:1.8; }.about-cta a { display:inline-flex; min-height:46px; align-items:center; margin-top:12px; padding:0 20px; background:#fff; color:#5D2A86; font-size:12px; font-weight:800; text-decoration:none; }
+  @media(max-width:760px) { .about-purpose,.about-ecosystem { grid-template-columns:1fr; }.method-grid { grid-template-columns:1fr 1fr; }.about-hero { padding-top:55px; } }@media(max-width:480px) { .method-grid { grid-template-columns:1fr; } }
+</style>
