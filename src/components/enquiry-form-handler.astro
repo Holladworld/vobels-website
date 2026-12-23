@@ -63,8 +63,18 @@
             referrer: document.referrer,
           }),
         });
-        const result = await response.json();
-        if (!response.ok || result.success !== true) throw new Error(result.error || "We couldn't send your enquiry.");
+        let result: Record<string, unknown> = {};
+        try {
+          result = await response.json() as Record<string, unknown>;
+        } catch {
+          result = {};
+        }
+        if (!response.ok || result.success !== true) {
+          const message = typeof result.error === "string" ? result.error : "The server returned an unexpected response.";
+          const code = typeof result.errorCode === "string" ? " (Code: " + result.errorCode + ")" : " (HTTP " + response.status + ")";
+          const reference = typeof result.reference === "string" ? " Reference: " + result.reference + "." : "";
+          throw new Error(message + code + reference + " You can retry.");
+        }
 
         status.textContent = result.whatsappUrl
           ? "Your enquiry has been saved. You can continue the conversation with our team on WhatsApp."
@@ -84,7 +94,9 @@
         }
         form.reset();
       } catch (error) {
-        status.textContent = error instanceof Error ? error.message : "We couldn't send your enquiry. Please try again.";
+        status.textContent = error instanceof Error
+          ? error.message
+          : "We couldn't reach the submission service. Check your connection and retry. (Code: NETWORK_ERROR)";
         status.className = "mt-4 text-sm text-red-600";
       } finally {
         if (submit) {
