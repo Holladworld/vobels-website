@@ -453,7 +453,7 @@ function saveLead(data) {
 
 function sendContactEmail(data) {
   const subject = `New Contact Form Message from ${data.name}`;
-  const recipientEmail = "vobels.co@gmail.com";
+  const recipientEmail = "hello@vobels.com.ng,support@vobels.com.ng";
   
   // FIRST: Save to Contacts/Inquiries sheet
   const ss = getOrCreateSpreadsheet();
@@ -979,7 +979,7 @@ function createWebsiteEnquiry(data) {
   let notificationStatus = "NOT_CONFIGURED";
   try {
     const properties = PropertiesService.getScriptProperties();
-    const notifyTo = properties.getProperty("VOBELS_ENQUIRY_NOTIFY_EMAIL") || "vobels.co@gmail.com";
+    const notifyTo = "hello@vobels.com.ng,support@vobels.com.ng";
     const subject = "New Vobels enquiry: " + websiteText(data.service || data.kind, 100);
     const notification = [
       "A new website enquiry has been saved.",
