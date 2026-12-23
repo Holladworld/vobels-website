@@ -36,7 +36,13 @@ export const POST: APIRoute = async ({ request, url }) => {
       console.error("Enquiry configuration error: VOBELS_DB binding is missing.", reference);
       return failure("The enquiry service is not connected to its rate-limit database. Please contact Vobels support.", "RATE_LIMIT_DB_BINDING_MISSING", 503, reference);
     }
-    const rate = await enforceRateLimit(rateDb, "enquiry", request.headers.get("cf-connecting-ip") || "unknown", 8, 900);
+    let rate: Awaited<ReturnType<typeof enforceRateLimit>>;
+    try {
+      rate = await enforceRateLimit(rateDb, "enquiry", request.headers.get("cf-connecting-ip") || "unknown", 8, 900);
+    } catch (error) {
+      console.error("Enquiry rate-limit database query failed:", error instanceof Error ? error.message : "Unknown D1 error", reference);
+      return failure("The enquiry rate-limit database failed. Please share the error code with Vobels support.", "RATE_LIMIT_DATABASE_QUERY_FAILED", 503, reference);
+    }
     if (!rate.allowed) {
       return new Response(JSON.stringify({ success: false, error: "Too many submissions. Please try again later." }), {
         status: 429,
