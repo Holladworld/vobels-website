@@ -23,7 +23,13 @@ export const POST: APIRoute = async ({ request }) => {
       console.error("Marketing signup configuration error: VOBELS_DB binding is missing.", reference);
       return failure("The signup service is not connected to its rate-limit database. Please contact Vobels support.", "RATE_LIMIT_DB_BINDING_MISSING", 503, reference);
     }
-    const rate = await enforceRateLimit(rateDb, "marketing-signup", request.headers.get("cf-connecting-ip") || "unknown", 5, 900);
+    let rate: Awaited<ReturnType<typeof enforceRateLimit>>;
+    try {
+      rate = await enforceRateLimit(rateDb, "marketing-signup", request.headers.get("cf-connecting-ip") || "unknown", 5, 900);
+    } catch (error) {
+      console.error("Marketing signup rate-limit database query failed:", error instanceof Error ? error.message : "Unknown D1 error", reference);
+      return failure("The signup rate-limit database failed. Please share the error code with Vobels support.", "RATE_LIMIT_DATABASE_QUERY_FAILED", 503, reference);
+    }
     if (!rate.allowed) {
       return new Response(JSON.stringify({ success: false, error: "Too many signup attempts. Please try again later." }), {
         status: 429,
