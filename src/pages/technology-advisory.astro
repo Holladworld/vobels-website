@@ -1,0 +1,111 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Container from "@/components/container.astro";
+---
+
+<Layout
+  title="Technology Advisory & Cloud Strategy | Vobels Limited"
+  description="Independent technology advisory from Vobels. Assess business needs, compare cloud and technology options, plan transformation and coordinate capable delivery partners."
+>
+  <main class="advisory-page">
+    <Container>
+      <section class="advisory-hero">
+        <p class="eyebrow"><span></span> Technology advisory & transformation</p>
+        <h1>Choose the right technology. <em>Make it work for your business.</em></h1>
+        <p class="lead">Technology decisions shape cost, resilience, security and the way an organisation works. Vobels helps you make those decisions with the business outcome in view — not because one platform happens to be fashionable.</p>
+        <div class="actions"><a class="primary" href="/contact">Discuss a technology need</a><a class="secondary" href="/services">Explore our capabilities</a></div>
+      </section>
+
+      <section class="advisory-intro">
+        <div><p class="eyebrow"><span></span> Our role</p><h2>Start with the challenge, <em>not the vendor.</em></h2></div>
+        <div class="intro-copy">
+          <p>We work with business owners and leadership teams to understand what needs to improve, assess the options and shape a practical path forward. That may involve cloud infrastructure, business applications, cybersecurity, data, automation or a combination of services and systems.</p>
+          <p>Our recommendations are platform-aware and needs-led. Depending on the requirements, a suitable option may include Google Cloud, Microsoft Azure, Amazon Web Services or another provider. We explain the trade-offs and help you identify the right next step.</p>
+        </div>
+      </section>
+
+      <section class="capabilities">
+        <p class="eyebrow"><span></span> Advisory areas</p>
+        <h2>Clarity before commitment.</h2>
+        <div class="capability-grid">
+          <article><span>01</span><h3>Technology strategy</h3><p>Translate business goals into technology priorities, investment decisions and a realistic roadmap.</p></article>
+          <article><span>02</span><h3>Cloud strategy & selection</h3><p>Compare cloud platforms, hosting models and architectures against workload, cost, security and operational needs.</p></article>
+          <article><span>03</span><h3>Digital transformation</h3><p>Identify opportunities to improve customer experience, internal processes and service delivery through technology.</p></article>
+          <article><span>04</span><h3>Systems & integration</h3><p>Review how applications, data and business workflows fit together, and where integration or modernisation may help.</p></article>
+          <article><span>05</span><h3>Infrastructure & resilience</h3><p>Assess reliability, continuity, access, security practices and operational risks across digital environments.</p></article>
+          <article><span>06</span><h3>Delivery planning</h3><p>Define scope, requirements, delivery phases and the specialist expertise needed to execute responsibly.</p></article>
+        </div>
+      </section>
+
+      <section class="platform-choice">
+        <div><p class="eyebrow eyebrow-light"><span></span> Platform-neutral thinking</p><h2>Different businesses need <em>different foundations.</em></h2><p>There is no universal best cloud. The right choice depends on existing systems, workloads, compliance obligations, team capability, geography, budget and the experience the organisation wants to create.</p></div>
+        <div class="platform-list">
+          <div><strong>Google Cloud</strong><span>Consider for data and analytics, AI/ML, cloud-native applications and Google ecosystem needs.</span></div>
+          <div><strong>Microsoft Azure</strong><span>Consider for Microsoft-centric environments, identity and productivity integration, hybrid infrastructure and enterprise workloads.</span></div>
+          <div><strong>Other platforms</strong><span>Where another provider or architecture is a better fit, we will include it in the assessment rather than force a predetermined answer.</span></div>
+        </div>
+      </section>
+
+      <section class="delivery">
+        <p class="eyebrow"><span></span> From recommendation to delivery</p>
+        <h2>Good advice should lead to <em>clear action.</em></h2>
+        <div class="delivery-steps">
+          <article><span>01</span><h3>Understand</h3><p>Clarify the business objective, current environment, constraints and what success should look like.</p></article>
+          <article><span>02</span><h3>Assess</h3><p>Compare options, identify risks and dependencies, and recommend a proportionate solution.</p></article>
+          <article><span>03</span><h3>Plan</h3><p>Define scope, budget considerations, milestones, ownership and the skills required.</p></article>
+          <article><span>04</span><h3>Coordinate</h3><p>Support the next stage with Vobels capabilities and, where specialist implementation is required, appropriately qualified delivery partners.</p></article>
+        </div>
+      </section>
+
+      <section class="integrity">
+        <h2>Clear about what we do — and who delivers it.</h2>
+        <p>Vobels provides business and technology advisory and coordinates delivery around client needs. Specialist implementation is undertaken by Vobels personnel with the relevant capability or by qualified delivery partners, with responsibilities agreed before work begins. We do not claim provider certifications, partner status or technical specialisations we have not earned.</p>
+      </section>
+
+      <section class="closing">
+        <p class="eyebrow eyebrow-light"><span></span> Start with a conversation</p>
+        <h2>Have a business or technology decision to make?</h2>
+        <p>Tell us what you are trying to achieve. We can help you frame the problem and work out a sensible next step.</p>
+        <a class="primary light" href="/contact">Talk to Vobels</a>
+      </section>
+    </Container>
+  </main>
+</Layout>
+
+<style>
+  .advisory-page { color:#17131b; }
+  .eyebrow { display:flex; align-items:center; gap:10px; color:#5D2A86; font-size:10px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; }
+  .eyebrow span { width:20px; height:2px; background:#5D2A86; }
+  .advisory-hero { max-width:900px; padding:clamp(65px,9vw,115px) 0 75px; }
+  .advisory-hero h1 { max-width:850px; margin:22px 0; font:750 clamp(2.7rem,6vw,5rem)/1.03 var(--font-display); letter-spacing:-.075em; }
+  .advisory-hero h1 em,.advisory-intro h2 em,.platform-choice h2 em,.delivery h2 em { color:#5D2A86; font-style:normal; }
+  .lead { max-width:730px; color:#625b6b; font-size:clamp(16px,1.5vw,19px); line-height:1.85; }
+  .actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:30px; }
+  .primary,.secondary { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0 21px; font-size:12px; font-weight:700; text-decoration:none; }
+  .primary { background:#5D2A86; color:#fff; }.secondary { border:1px solid #5D2A86; color:#5D2A86; }
+  .advisory-intro { display:grid; grid-template-columns:.9fr 1.1fr; gap:clamp(30px,7vw,90px); padding:65px 0; border-top:1px solid #e7e2eb; }
+  .advisory-intro h2,.platform-choice h2,.delivery h2 { margin:17px 0 0; font:750 clamp(2rem,3.5vw,3.2rem)/1.08 var(--font-display); letter-spacing:-.06em; }
+  .intro-copy p { margin:0 0 17px; color:#625b6b; font-size:14px; line-height:1.9; }
+  .capabilities { padding:65px 0 80px; border-top:1px solid #e7e2eb; }
+  .capabilities > h2 { margin:16px 0 30px; font:750 clamp(2rem,3.5vw,3.1rem)/1.1 var(--font-display); letter-spacing:-.06em; }
+  .capability-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border-top:1px solid #e7e2eb; border-left:1px solid #e7e2eb; }
+  .capability-grid article { min-height:205px; padding:25px; border-right:1px solid #e7e2eb; border-bottom:1px solid #e7e2eb; }
+  .capability-grid article > span,.delivery-steps article > span { color:#5D2A86; font-size:10px; font-weight:800; letter-spacing:.12em; }
+  .capability-grid h3,.delivery-steps h3 { margin:18px 0 9px; font:700 19px/1.2 var(--font-display); letter-spacing:-.03em; }
+  .capability-grid p,.delivery-steps p { margin:0; color:#6d6574; font-size:13px; line-height:1.75; }
+  .platform-choice { display:grid; grid-template-columns:1fr 1fr; gap:clamp(30px,6vw,75px); margin:20px calc(50% - 50vw) 75px; padding:clamp(40px,6vw,75px) max(24px,calc((100vw - 1180px)/2)); background:#211827; color:#fff; }
+  .eyebrow-light { color:#d9c6e5; }.eyebrow-light span { background:#d9c6e5; }
+  .platform-choice h2 { max-width:520px; color:#fff; }.platform-choice h2 em { color:#d9c6e5; }
+  .platform-choice > div:first-child > p:last-child { max-width:510px; color:rgba(255,255,255,.72); font-size:13px; line-height:1.85; }
+  .platform-list { border-top:1px solid rgba(255,255,255,.25); }
+  .platform-list > div { display:flex; flex-direction:column; gap:8px; padding:19px 0; border-bottom:1px solid rgba(255,255,255,.25); }
+  .platform-list strong { font:700 17px var(--font-display); }.platform-list span { color:rgba(255,255,255,.7); font-size:12px; line-height:1.7; }
+  .delivery { padding:10px 0 75px; }.delivery > h2 { max-width:600px; margin-bottom:30px; }
+  .delivery-steps { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:20px; padding-top:25px; border-top:1px solid #e7e2eb; }
+  .integrity { padding:30px; border:1px solid #e7e2eb; background:#faf9fb; }.integrity h2 { margin:0 0 12px; font:700 22px var(--font-display); }.integrity p { margin:0; color:#625b6b; font-size:13px; line-height:1.8; }
+  .closing { margin:75px calc(50% - 50vw) 0; padding:clamp(40px,6vw,70px) max(24px,calc((100vw - 1180px)/2)); background:#5D2A86; color:#fff; }
+  .closing h2 { max-width:650px; margin:18px 0; color:#fff; font:750 clamp(2rem,4vw,3.5rem)/1.08 var(--font-display); letter-spacing:-.06em; }.closing > p:not(.eyebrow) { max-width:560px; color:rgba(255,255,255,.82); font-size:14px; line-height:1.8; }
+  .primary.light { margin-top:12px; background:#fff; color:#5D2A86; }
+  @media(max-width:760px) { .advisory-intro,.platform-choice { grid-template-columns:1fr; }.capability-grid { grid-template-columns:1fr 1fr; }.delivery-steps { grid-template-columns:1fr 1fr; }.advisory-hero { padding-top:55px; } }
+  @media(max-width:480px) { .capability-grid,.delivery-steps { grid-template-columns:1fr; }.capability-grid article { min-height:0; } }
+</style>
