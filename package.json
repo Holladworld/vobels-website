@@ -8,7 +8,8 @@
     "build": "astro build --config astro.config.mjs",
     "preview": "astro preview",
     "astro": "astro",
-    "deploy": "pnpm run build:cloudflare && wrangler pages deploy dist --project-name=vobels-website"
+    "deploy": "pnpm run build:cloudflare && wrangler pages deploy dist --project-name=vobels-website",
+    "build:global": "astro build --config astro.global.config.mjs"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^13.5.2",
