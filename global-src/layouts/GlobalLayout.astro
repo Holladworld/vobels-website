@@ -1,0 +1,71 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).toString();
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>{title} | Vobels</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Vobels" />
+    <meta property="og:title" content={title + " | Vobels"} />
+    <meta property="og:description" content={description} />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="wordmark" href="/" aria-label="Vobels home">VOBELS<span></span></a>
+      <nav aria-label="Main navigation">
+        <a href="/#services">Services</a>
+        <a href="/#products">Our products</a>
+        <a href="/partners">Partner picks</a>
+        <a href="/about">About</a>
+      </nav>
+      <a class="header-cta" href="/contact">Talk to us</a>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <a class="wordmark wordmark-light" href="/">VOBELS<span></span></a>
+          <p>Business support, technology and practical progress.</p>
+        </div>
+        <div class="footer-column">
+          <strong>Explore</strong>
+          <a href="/#services">Services</a>
+          <a href="/#products">Vobels products</a>
+          <a href="/partners">Partner picks</a>
+          <a href="/about">About Vobels</a>
+        </div>
+        <div class="footer-column">
+          <strong>Information</strong>
+          <a href="/contact">Contact</a>
+          <a href="/affiliate-disclosure">Affiliate disclosure</a>
+          <a href="https://vobels.com.ng">Vobels Nigeria</a>
+        </div>
+        <div class="footer-column">
+          <strong>Vobels ecosystem</strong>
+          <a href="https://hostsuite.vobels.com.ng">HostSuite</a>
+          <a href="https://bizos.vobels.com.ng">BizOS Suite</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© {new Date().getFullYear()} Vobels Limited. All rights reserved.</span>
+        <span>Global services · Nigeria roots</span>
+      </div>
+    </footer>
+  </body>
+</html>
